@@ -793,7 +793,7 @@ def main():
     parser = argparse.ArgumentParser(description="Complementary Sequential GRU4Rec Model")
     parser.add_argument("--train", default=str(projectRoot / "data" / "train.csv"), help="Path to train.csv")
     parser.add_argument("--evaluation", default=str(projectRoot / "data" / "evaluation.csv"), help="Path to evaluation.csv")
-    parser.add_argument("--out", default="submission.csv", help="Output submission CSV path")
+    parser.add_argument("--out", default="sequentialModelSubmission.csv", help="Output submission CSV path")
     parser.add_argument("--sampleEvents", type=int, default=80000, help="Number of sample events")
     args = parser.parse_args()
 
