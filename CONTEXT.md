@@ -9,16 +9,16 @@
 - **Solution Notebooks & Submission Outputs:**
   - `src/TwoStageHybridSolution/`:
     - Notebook: `twoStageHybridSolution.ipynb` (Two-Stage Exposure-Corrected SVD + Single HistGradientBoostingClassifier ranker).
-    - Submission: `src/TwoStageHybridSolution/submission.csv` (529,390 rows, verified).
+    - Submission: `src/TwoStageHybridSolution/submission.csv` (529,390 rows, verified) and `submission.csv.zip`.
   - `src/ChoiceAwareEnsembleSolution/`:
     - Notebook: `choiceAwareEnsembleSolution.ipynb` (High-Accuracy Choice-Aware Two-Stage Ensemble: Stage 1 Exposure-Corrected SVD + Stage 2 Discrete-Choice Softmax (τ=0.20), distance from max ($s_i - \max(s)$), history recency ($1/(1+\Delta\text{pos})$), repeat indicator, item degree priors + Stage 3 Committee of 3 Diverse GBDTs).
-    - Submission: `src/ChoiceAwareEnsembleSolution/submission.csv` (529,390 rows, verified).
-- **Evaluation Accuracy Checker UI (`src/evaluationComparisonUi/`):**
-  - Architecture: Separated into `ComparisonService` (domain logic, evaluation dataset verification, ranking and accuracy calculation) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
-  - Features: Ultra-simple and focused accuracy dashboard. Allows choosing presets or uploading any submission CSV to immediately inspect Pooled ROC AUC (86.09%), Slate Recommendation Accuracy (Top-1 through Top-5), Mean Reciprocal Rank (0.6650), Candidate Binary Accuracy (85.95%), and Balanced Accuracy (78.52%).
+    - Submission: `src/ChoiceAwareEnsembleSolution/submission.csv` (529,390 rows, verified) and `submission.csv.zip`.
+- **Competition Submissions & Scoring Portal (`src/evaluationComparisonUi/`):**
+  - Architecture: Separated into `ComparisonService` (domain logic, 5-point INSTRUCTIONS.md verification, zip handling, ROC AUC scoring) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
+  - Features: Faithfully matches the official competition portal interface ("Your submissions" with red underline, DATE, STATUS with Scored and Best badges, 6-decimal ROC AUC SCORE, large red `SUBMIT YOUR .CSV OR .ZIP` button, and daily submission limit counter). Supports live evaluation scoring upon file upload (CSV or ZIP).
   - Standalone Artifact: `evaluationComparisonDashboard.html`.
 - **Validated Results (Choice-Aware Committee Ensemble):**
-  - Pooled ROC AUC: **0.86089** (Benchmark > 85% achieved, +0.251 over starter heuristic).
+  - Pooled ROC AUC: **0.860892** (Benchmark > 85% achieved, +0.251 over starter heuristic).
   - Average Precision (PR-AUC): **0.34399**.
   - Top-1 Recommendation Accuracy: **48.52%** (vs 10.0% random baseline).
   - Top-2 Recommendation Accuracy: **69.26%** (vs 20.0% random baseline).

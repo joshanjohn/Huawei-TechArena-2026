@@ -1,10 +1,11 @@
 """
-Lightweight HTTP server serving the Evaluation Accuracy UI and REST API.
+Lightweight HTTP server serving the Competition Submissions Portal and REST API.
 Built using standard Python libraries with zero external web dependencies.
 Follows Clean Code principles, Controller-Service separation, and zero underscore naming convention.
 """
 
 import json
+import mimetypes
 import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,9 +19,10 @@ projectRoot = Path("/Users/joshan/dev/Phase 1")
 dataDirectory = projectRoot / "data"
 evaluationCsvPath = dataDirectory / "evaluation.csv"
 staticDirectory = projectRoot / "src" / "evaluationComparisonUi"
+uploadDirectory = staticDirectory / "uploads"
 
 # Initialize domain services and controllers
-comparisonServiceInstance = ComparisonService(evaluationCsvPath)
+comparisonServiceInstance = ComparisonService(evaluationCsvPath, uploadDirectory)
 comparisonControllerInstance = ComparisonController(comparisonServiceInstance, projectRoot)
 
 
@@ -55,21 +57,30 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         pathStr = parsedUrl.path
         queryParams = parse_qs(parsedUrl.query)
 
-        if pathStr == "/api/presets":
-            resp = comparisonControllerInstance.listAvailablePresets()
+        if pathStr == "/api/submissions":
+            resp = comparisonControllerInstance.getSubmissionsList()
             self.sendJsonResponse(resp)
             return
 
-        if pathStr == "/api/accuracy":
-            presetId = queryParams.get("preset", ["choiceAware"])[0]
-            if presetId == "twoStage":
-                targetPath = str(projectRoot / "src" / "TwoStageHybridSolution" / "submission.csv")
+        if pathStr == "/api/download":
+            subId = queryParams.get("id", [""])[0]
+            filePath = comparisonControllerInstance.getDownloadPath(subId)
+            if filePath and filePath.exists():
+                fileBytes = filePath.read_bytes()
+                mimeType, unusedEncoding = mimetypes.guess_type(str(filePath))
+                if mimeType is None:
+                    mimeType = "application/zip" if str(filePath).endswith(".zip") else "text/csv"
+
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", mimeType)
+                self.send_header("Content-Disposition", f'attachment; filename="{filePath.name}"')
+                self.send_header("Content-Length", str(len(fileBytes)))
+                self.end_headers()
+                self.wfile.write(fileBytes)
+                return
             else:
-                targetPath = str(projectRoot / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv")
-
-            resp = comparisonControllerInstance.evaluateFileAccuracy(targetPath)
-            self.sendJsonResponse(resp)
-            return
+                self.sendJsonResponse({"error": "File not found"}, statusCode=404)
+                return
 
         # Serve static HTML assets
         if pathStr in ["", "/", "/index.html"]:
@@ -87,27 +98,17 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         self.sendJsonResponse({"error": f"Path not found: {pathStr}"}, statusCode=404)
 
     def do_POST(self):
-        """Routes POST requests for accuracy evaluations and file uploads."""
+        """Routes POST requests for file uploads and scoring."""
         parsedUrl = urlparse(self.path)
         pathStr = parsedUrl.path
 
         contentLength = int(self.headers.get("Content-Length", 0))
         postBody = self.rfile.read(contentLength)
 
-        if pathStr == "/api/evaluate":
+        if pathStr == "/api/submissions":
             try:
-                payload = json.loads(postBody.decode("utf-8"))
-                targetPath = payload.get("filePath", "")
-                resp = comparisonControllerInstance.evaluateFileAccuracy(targetPath)
-                self.sendJsonResponse(resp)
-            except Exception as exc:
-                self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
-            return
-
-        if pathStr == "/api/upload":
-            try:
-                fileNameHeader = self.headers.get("X-File-Name", "uploadedSubmission.csv")
-                resp = comparisonControllerInstance.uploadAndEvaluate(fileNameHeader, postBody)
+                fileNameHeader = self.headers.get("X-File-Name", "submission.csv")
+                resp = comparisonControllerInstance.submitFile(fileNameHeader, postBody)
                 self.sendJsonResponse(resp)
             except Exception as exc:
                 self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
@@ -121,7 +122,7 @@ def runServer(port: int = 8080):
     serverAddress = ("", port)
     httpd = ThreadingHTTPServer(serverAddress, ComparisonApiHandler)
     print("\n========================================================")
-    print("TechArena 2026 Evaluation Accuracy Checker Server")
+    print("TechArena 2026 Phase 1 Submission & Scoring Portal")
     print(f"URL: http://localhost:{port}")
     print("========================================================\n")
     try:
