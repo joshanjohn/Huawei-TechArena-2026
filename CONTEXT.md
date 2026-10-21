@@ -7,6 +7,10 @@
   - Training: `data/train.csv` (686,824 events × 10 candidates = 6,868,240 rows; ≤1 click per event; history = last ≤20 clicks).
   - Evaluation: `data/evaluation.csv` (52,939 events × 10 candidates = 529,390 rows).
 - **Solution Notebooks & Submission Outputs:**
+  - `src/HierarchicalMultiScaleChoiceRanker/`:
+    - Notebook: `hierarchicalMultiScaleChoiceRanker.ipynb` (Hierarchical Multi-Scale Choice-Aware Ranker: Stage 1 Dual-Scale Exposure-Corrected SVD $k_1=9$ and $k_2=12$ with unit-normalized blended representations achieving **0.86291** Stage 1 ROC AUC + Stage 2 27-feature Choice-Aware engineering including continuous history semantic similarity, margins to runner-up/leader, dual-temperature softmax at $\tau=0.10$ and $\tau=0.20$, slate z-scores and spread, exact repeat indicators, and 9 coordinate cross-products + Stage 3 Diverse 4-Model Heterogeneous GBDT Committee achieving **0.87454** committee ROC AUC and **0.87493** blended validation ROC AUC at `0.92 / 0.08` with logistic calibration).
+    - Diagnostic Suite: `src/HierarchicalMultiScaleChoiceRanker/evaluationMetricsDashboard.png` (4-panel diagnostic dashboard with ROC curve, Precision-Recall curve, Confusion Matrix heatmap at Youden cutoff $0.069$, and Event-Level Top-K bar chart).
+    - Submission Output: `src/HierarchicalMultiScaleChoiceRanker/submission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
   - `src/TwoStageHybridSolution/`:
     - Notebook: `twoStageHybridSolution.ipynb` (Two-Stage Exposure-Corrected SVD + Single HistGradientBoostingClassifier ranker).
     - Submission: `src/TwoStageHybridSolution/two_stage_hybrid_submission.csv` (529,390 rows, verified).
