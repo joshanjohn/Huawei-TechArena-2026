@@ -59,10 +59,18 @@ class ComparisonService:
             raise FileNotFoundError(f"Evaluation dataset missing at: {self.evaluationCsvPath}")
 
         # Reference solution paths
+        self.dynamicRankerPath = self.evaluationCsvPath.parent.parent / "src" / "DynamicSequentialChoiceRanker" / "submission.csv"
+        self.improvedTwoStagePath = self.evaluationCsvPath.parent.parent / "src" / "ImprovedTwoStageHybridSolution" / "submission.csv"
         self.choiceAwarePath = self.evaluationCsvPath.parent.parent / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv"
-        self.twoStagePath = self.evaluationCsvPath.parent.parent / "src" / "TwoStageHybridSolution" / "submission.csv"
+        self.twoStagePath = self.evaluationCsvPath.parent.parent / "src" / "TwoStageHybridSolution" / "two_stage_hybrid_submission.csv"
 
-        if self.choiceAwarePath.exists():
+        if self.dynamicRankerPath.exists():
+            refDf = pl.read_csv(self.dynamicRankerPath)
+            self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
+        elif self.improvedTwoStagePath.exists():
+            refDf = pl.read_csv(self.improvedTwoStagePath)
+            self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
+        elif self.choiceAwarePath.exists():
             refDf = pl.read_csv(self.choiceAwarePath)
             self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
         else:
@@ -266,6 +274,10 @@ class ComparisonService:
     def getSubmissionFilePath(self, submissionId: str) -> Optional[Path]:
         """Resolves file path for downloading a submitted CSV or ZIP."""
         if submissionId == "sub2":
+            if self.dynamicRankerPath.exists():
+                return self.dynamicRankerPath
+            if self.improvedTwoStagePath.exists():
+                return self.improvedTwoStagePath
             return self.choiceAwarePath.with_suffix(".csv.zip") if self.choiceAwarePath.with_suffix(".csv.zip").exists() else self.choiceAwarePath
         if submissionId == "sub1":
             return self.twoStagePath.with_suffix(".csv.zip") if self.twoStagePath.with_suffix(".csv.zip").exists() else self.twoStagePath
