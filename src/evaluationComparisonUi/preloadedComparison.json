@@ -1,0 +1,5233 @@
+{
+  "overview": {
+    "evaluationDataset": "evaluation.csv",
+    "totalRows": 529390,
+    "totalEvents": 52939,
+    "totalUsers": 52939,
+    "totalItems": 49892,
+    "candidatesPerSlate": 10,
+    "expectedHeader": "rowid,predicted_probability"
+  },
+  "choiceAware": {
+    "fileName": "submission.csv",
+    "fileSizeBytes": 24351968,
+    "complianceAudit": {
+      "passed": true,
+      "totalRows": 529390,
+      "expectedRows": 529390,
+      "validHeader": true,
+      "detectedHeader": "rowid,predicted_probability",
+      "nullCount": 0,
+      "nanCount": 0,
+      "minProbability": 0.06292,
+      "maxProbability": 0.135075,
+      "strictlyBounded": true,
+      "uniqueRowIds": true,
+      "duplicateCount": 0,
+      "statusMessage": "PASSED: File complies with all competition rules."
+    },
+    "distribution": {
+      "minVal": 0.06292,
+      "maxVal": 0.135075,
+      "meanVal": 0.072851307510531,
+      "medianVal": 0.069803,
+      "stdVal": 0.00883565111349299,
+      "iqrVal": 0.005650000000000002,
+      "p10Val": 0.066833,
+      "p25Val": 0.068011,
+      "p75Val": 0.073661,
+      "p90Val": 0.082914,
+      "histogramBins": [
+        0.06292,
+        0.06652775,
+        0.0701355,
+        0.07374325000000001,
+        0.077351,
+        0.08095875,
+        0.0845665,
+        0.08817425000000001,
+        0.091782,
+        0.09538975,
+        0.0989975,
+        0.10260525000000001,
+        0.106213,
+        0.10982075,
+        0.1134285,
+        0.11703625000000001,
+        0.120644,
+        0.12425175,
+        0.12785950000000001,
+        0.13146725,
+        0.135075
+      ],
+      "histogramCounts": [
+        38371,
+        246046,
+        114006,
+        46109,
+        23743,
+        13937,
+        11580,
+        8926,
+        6316,
+        4830,
+        3788,
+        3230,
+        2423,
+        2185,
+        1431,
+        822,
+        987,
+        377,
+        228,
+        55
+      ]
+    },
+    "repeatMetrics": {
+      "totalRepeatCandidates": 13467,
+      "totalNovelCandidates": 515923,
+      "repeatCandidatePercentage": 2.543871248040197,
+      "averageRepeatProbability": 0.09222406088958197,
+      "averageNovelProbability": 0.07234562571352701,
+      "repeatScoreLiftPercentage": 27.477038148469756
+    },
+    "sampleSlates": [
+      {
+        "eventId": "evt_53d7381a3dca27bf2cebdf4eaa9722a9",
+        "userId": "usr_42d9a87b1c962400835e8153ffe14fa2",
+        "timestamp": 1737936000,
+        "maxProbability": 0.095384,
+        "minProbability": 0.066798,
+        "spreadMargin": 0.028586,
+        "topCandidateMargin": 0.0019860000000000017,
+        "candidates": [
+          {
+            "positionIndex": 8,
+            "rankInSlate": 1,
+            "rowId": "row_0ac0420d006c8ee91b621dba23e781fc",
+            "itemId": "itm_1bb13c1d9a7994f960225ff729fd063b",
+            "predictedProbability": 0.095384,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_9c4c6eafae1f24f92c9bd748b5bdddac",
+            "itemId": "itm_b70402f8a976f622c7945f64fc18ae8c",
+            "predictedProbability": 0.093398,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0019860000000000017
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 3,
+            "rowId": "row_aef8265c60c764cad92e144121e79d39",
+            "itemId": "itm_75ae390e82f59f7f375abb3b121c7854",
+            "predictedProbability": 0.072522,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022861999999999993
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_4ba616ef837bd39bff2d62b8bf347441",
+            "itemId": "itm_37b36e27a58f894b89fe1d33bad3834f",
+            "predictedProbability": 0.071605,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023778999999999995
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_5a1371c55bd03540674997a176ba493c",
+            "itemId": "itm_9146b015219d2baf0cd4c84f5cc2a89d",
+            "predictedProbability": 0.070984,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02439999999999999
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_5612378b37dd1708ce4a009bd9f94692",
+            "itemId": "itm_baa1d37e0205d641d6f7b888730bb106",
+            "predictedProbability": 0.070457,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02492699999999999
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 7,
+            "rowId": "row_fa9215e840b18b0cdca93d722e7e0340",
+            "itemId": "itm_43b95ab18a2be6b3fbec8dc53aa907b7",
+            "predictedProbability": 0.068597,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02678699999999999
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 8,
+            "rowId": "row_e7fac381380db823900ef78b5f5b0f83",
+            "itemId": "itm_13b0d7e762b9946475966494fcf8812c",
+            "predictedProbability": 0.067197,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02818699999999999
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 9,
+            "rowId": "row_87c1138c76b153885bb95316c3d22c2d",
+            "itemId": "itm_9cc54381aee57ad85f7a94f4c115b2c2",
+            "predictedProbability": 0.067122,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.028261999999999995
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_cc27c47eac23dc1f98893ce0529e53aa",
+            "itemId": "itm_1200415c10801aa4e524d6e70f7b37ea",
+            "predictedProbability": 0.066798,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.028586
+          }
+        ]
+      },
+      {
+        "eventId": "evt_03af45062bce7a76525d8e6b7e52c5b2",
+        "userId": "usr_2c7b6607641db7e795d184dec9d65c78",
+        "timestamp": 1737936000,
+        "maxProbability": 0.078301,
+        "minProbability": 0.066061,
+        "spreadMargin": 0.012240000000000001,
+        "topCandidateMargin": 0.0007159999999999944,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_d0ea4a85f31a4c35e4e372202d1030f9",
+            "itemId": "itm_103e7eaf32b94116512b73f763f6efa8",
+            "predictedProbability": 0.078301,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 2,
+            "rowId": "row_0009e8d8c8c6b0774fd33949fca46b85",
+            "itemId": "itm_7d5f92f907a3da8453d89608fdba45a6",
+            "predictedProbability": 0.077585,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0007159999999999944
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 3,
+            "rowId": "row_6f726c4c933ed15e71f03b4c2f4d9adf",
+            "itemId": "itm_37f7287cdb4a97c0d4dec7cc244dbd4b",
+            "predictedProbability": 0.076589,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0017119999999999913
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_342df5e6f2b480d449f025a2f10f8427",
+            "itemId": "itm_e898216a9827e975501c4e35970bc977",
+            "predictedProbability": 0.075587,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.002713999999999994
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 5,
+            "rowId": "row_c7a1417b1a9baf7ee8af527b1573dd8f",
+            "itemId": "itm_a4caa3d9982413dfb406b332d9df4592",
+            "predictedProbability": 0.070283,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.008017999999999997
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_200f199e24fa91dd11c4c23124abc59b",
+            "itemId": "itm_e6406b0f160a0e62135d4ef1e6ef227e",
+            "predictedProbability": 0.069992,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.008308999999999997
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 7,
+            "rowId": "row_f7a383de35ddfebbeb689ef9527a5839",
+            "itemId": "itm_5a47300f3143a3c91f0ddb967f92d6a0",
+            "predictedProbability": 0.068273,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.010027999999999995
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_c938928e9b9fd0e8f19e43ff2a6309ef",
+            "itemId": "itm_13d1adcced94b52bc82df07512db6a2c",
+            "predictedProbability": 0.068074,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.010227
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 9,
+            "rowId": "row_48b12ee8effe63c6fba57676401883fa",
+            "itemId": "itm_b1e4cacaed2e280f61aa8263af80b299",
+            "predictedProbability": 0.068065,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.010235999999999995
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 10,
+            "rowId": "row_2f6168f8a070d65a422849c16ad74b82",
+            "itemId": "itm_e57b088168859f349c0f77d0e5d515a0",
+            "predictedProbability": 0.066061,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.012240000000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_65da6df9d91a58dcfbf8fd2d0de091c4",
+        "userId": "usr_9ca9b562ea571637a1c4643e960a5f3b",
+        "timestamp": 1737936000,
+        "maxProbability": 0.094516,
+        "minProbability": 0.067815,
+        "spreadMargin": 0.026701000000000003,
+        "topCandidateMargin": 0.003909999999999997,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_b86b85cfefc04bd0c56ceb84d39afb8c",
+            "itemId": "itm_df496aa46ab047ea3e583b2b8d07019c",
+            "predictedProbability": 0.094516,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 2,
+            "rowId": "row_224d1953804489120ccfcd96854dfa39",
+            "itemId": "itm_16a024d9c6ff137e913434a1e18204ce",
+            "predictedProbability": 0.090606,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.003909999999999997
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 3,
+            "rowId": "row_f761fe093d0b8fb330760d4165dd35a5",
+            "itemId": "itm_796ea101d5e5097bbfc05dd5bb67968e",
+            "predictedProbability": 0.084573,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.009943000000000007
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_c0fc207dfc8d1d0718da67b3490d3e95",
+            "itemId": "itm_332f824a7940c7ed74bb526423a1215f",
+            "predictedProbability": 0.078682,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.015834
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 5,
+            "rowId": "row_8f223cd2b5bd7e2d6ad2544af23910f8",
+            "itemId": "itm_acebaef4200a2d00f0d4a8ebc98d96c9",
+            "predictedProbability": 0.073407,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021109000000000003
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 6,
+            "rowId": "row_360a39db009102eca0dc3d406c20190f",
+            "itemId": "itm_996429faa6d5aacc7119dacda6f06593",
+            "predictedProbability": 0.070436,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.024080000000000004
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_613d517550d51f038c6c07450818cea7",
+            "itemId": "itm_65482526395e45183ed48dbd7c7926f3",
+            "predictedProbability": 0.069918,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02459800000000001
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 8,
+            "rowId": "row_62530a48bb1589803a0441d39eee542f",
+            "itemId": "itm_d97d2ea6f90d8a23c8eef0c60879fca6",
+            "predictedProbability": 0.068365,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026151000000000008
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 9,
+            "rowId": "row_7afd343f4d51f9d185be60c4cee382ad",
+            "itemId": "itm_70997524765bc0284b5216a9020f6f04",
+            "predictedProbability": 0.068156,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02636000000000001
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_d726c1b4bc414d5a70ab706fd4df33a6",
+            "itemId": "itm_34aa2f466b8520660da1dc8c41a13dc7",
+            "predictedProbability": 0.067815,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026701000000000003
+          }
+        ]
+      },
+      {
+        "eventId": "evt_5a73b0e8014d2c81aad10908c93a1b66",
+        "userId": "usr_19935568139bfa4bd52baf6d82dec394",
+        "timestamp": 1737936000,
+        "maxProbability": 0.08754,
+        "minProbability": 0.065303,
+        "spreadMargin": 0.022237000000000007,
+        "topCandidateMargin": 0.008978,
+        "candidates": [
+          {
+            "positionIndex": 0,
+            "rankInSlate": 1,
+            "rowId": "row_b4db6d5ce2f5f175e07c543c8ef3cb9c",
+            "itemId": "itm_b224f2c07e81a3ac960f8aba5cd5ad9c",
+            "predictedProbability": 0.08754,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_42ccdb19f54251c23a8b3a658dcbc15a",
+            "itemId": "itm_d7bf185d8458390912b4d44563799425",
+            "predictedProbability": 0.078562,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.008978
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 3,
+            "rowId": "row_5bafccd6bc68e00d29efb6ef65fcd136",
+            "itemId": "itm_8594e98b8a9593d762cdd695a699b716",
+            "predictedProbability": 0.07352,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.014020000000000005
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_42ae218584cadbe67421cb64dc521370",
+            "itemId": "itm_0354615ceb7215d655d16368dc6fad67",
+            "predictedProbability": 0.07281,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.014730000000000007
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_5544baaa16862b208e018df1d9504c3b",
+            "itemId": "itm_0e1b6f62233b0dad221c5b5d482798d5",
+            "predictedProbability": 0.070402,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017138
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 6,
+            "rowId": "row_53ae508adc9e92e05cc6f5fa948e41dc",
+            "itemId": "itm_ba5954a7acbdbb9a105f150363aeebb2",
+            "predictedProbability": 0.07,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.01754
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_8f2de4ac8cb4a39e44ce7c25ad9e2927",
+            "itemId": "itm_f74b4edf528a0eabce5a5a013b880f95",
+            "predictedProbability": 0.069869,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017671000000000006
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_6baee608e17913c3f753ff88f2805075",
+            "itemId": "itm_431d0314fd1d146647050ef386c44a4b",
+            "predictedProbability": 0.067413,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020127000000000006
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 9,
+            "rowId": "row_02f583cd2df4631ab9a7db8e38f86fc9",
+            "itemId": "itm_9a2fafa909e93ec6d42a8d29b3e53ab5",
+            "predictedProbability": 0.066326,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02121400000000001
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 10,
+            "rowId": "row_370f8cdba6e3a7409bdd050cf69affd1",
+            "itemId": "itm_b3387ee9c359fa6b1aa787408b63eb56",
+            "predictedProbability": 0.065303,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022237000000000007
+          }
+        ]
+      },
+      {
+        "eventId": "evt_9515c811ed9941d8406b0a1d9410e6bd",
+        "userId": "usr_338bfdc911c0ed1bed4d51d7745658c9",
+        "timestamp": 1737936000,
+        "maxProbability": 0.115841,
+        "minProbability": 0.067124,
+        "spreadMargin": 0.048716999999999996,
+        "topCandidateMargin": 0.038632,
+        "candidates": [
+          {
+            "positionIndex": 5,
+            "rankInSlate": 1,
+            "rowId": "row_8f24245a4c2f47ae2928c0efa16fbb89",
+            "itemId": "itm_f1309f09783f3b245b45464808edff17",
+            "predictedProbability": 0.115841,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 2,
+            "rowId": "row_150855b99ca79feddd75cf4499a9f2cb",
+            "itemId": "itm_c847859c29940511a0b8df06afa5a07b",
+            "predictedProbability": 0.077209,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.038632
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_072af1a8aca3e146ebd5f8dcbaef0c2c",
+            "itemId": "itm_433993cb462c5fca29454559d4f19965",
+            "predictedProbability": 0.070714,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.045127
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_847dcc6de823f8d205f396e9cea5a240",
+            "itemId": "itm_fa0249aa016ce50d548b59dc86f9811c",
+            "predictedProbability": 0.070114,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.045727000000000004
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 5,
+            "rowId": "row_f860c3d2d77be4d90bc8bb018cb085fe",
+            "itemId": "itm_7e5323e440dfe2366cd97bcf2a682c29",
+            "predictedProbability": 0.069851,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04599
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_7aec602727cc9b7641474c4c40134e61",
+            "itemId": "itm_4b007fe0d1baa991714a68e18aab5b50",
+            "predictedProbability": 0.069591,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04625
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_dbbbdc4bcab9c184a57f954cac913222",
+            "itemId": "itm_4116585d619cd6746708c69cb0a39eca",
+            "predictedProbability": 0.069014,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.046826999999999994
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_9efeac1dfe20b7820bbb930310c60f59",
+            "itemId": "itm_34ae39f82b7d81f756eefb68b6feaf16",
+            "predictedProbability": 0.067873,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.047968
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_3ae117564661907b98099e79e8a9cb6b",
+            "itemId": "itm_475c2860533519d8ae65767ab7c5fc7c",
+            "predictedProbability": 0.067851,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.047990000000000005
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 10,
+            "rowId": "row_2cffb38bdc455dba37324949dd54ce66",
+            "itemId": "itm_cf35b17d5bc906dfa24733d5ea7e5aed",
+            "predictedProbability": 0.067124,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.048716999999999996
+          }
+        ]
+      },
+      {
+        "eventId": "evt_787887410f445d5a937d597b9cfaa344",
+        "userId": "usr_ce56fdabbbf987935c9ea17d2ea26294",
+        "timestamp": 1737936000,
+        "maxProbability": 0.105396,
+        "minProbability": 0.065499,
+        "spreadMargin": 0.039897,
+        "topCandidateMargin": 0.028978000000000004,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_826206e9c70dad281e62048fb56ce7e3",
+            "itemId": "itm_5c4166f795716af5715c1eec93bc48b0",
+            "predictedProbability": 0.105396,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_1d72821d068b533dfb61d856b6a0631a",
+            "itemId": "itm_b4e3cba035ceb51076a5fff89d012d8b",
+            "predictedProbability": 0.076418,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.028978000000000004
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_6822f03919e3c7cdb0aff82a86f1cceb",
+            "itemId": "itm_500acdba61dcf76a04333eede1ef387e",
+            "predictedProbability": 0.069827,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.035569
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_5b5bd3a8ad834e5c4771f94c9294f84d",
+            "itemId": "itm_22f540dcc76716be62747203247fdaa8",
+            "predictedProbability": 0.069446,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03595000000000001
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 5,
+            "rowId": "row_234124883119d6a033fc93277833b02a",
+            "itemId": "itm_7c65470f5623da31905d760c8fda410e",
+            "predictedProbability": 0.068093,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.037303
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_9969d7c7de09892fb95da3b70cf34987",
+            "itemId": "itm_a5578130e2cf35a2c1805cfacaa89ee7",
+            "predictedProbability": 0.067724,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.037672
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 7,
+            "rowId": "row_08ad2a2b5cc53041226f2421ebe8edc1",
+            "itemId": "itm_a7ffa6cbccd99b6813cbea827859a56c",
+            "predictedProbability": 0.067651,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.037745
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 8,
+            "rowId": "row_4e5cb196a94ad2cbe18066bdd5abe1ee",
+            "itemId": "itm_b3dfa67696dd9bcae8f432146d27ad9c",
+            "predictedProbability": 0.06761,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.037786
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_2acdbe9adb66f77744e2f4ffcf6907dd",
+            "itemId": "itm_c9f357b4d8be1c0275813fc11ca7c2cc",
+            "predictedProbability": 0.067398,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.037998000000000004
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 10,
+            "rowId": "row_02993a48a7ecf23fd9ea49b6c583cfcd",
+            "itemId": "itm_f0ca7985051f6b96e292f0fcc9f83bdb",
+            "predictedProbability": 0.065499,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.039897
+          }
+        ]
+      },
+      {
+        "eventId": "evt_026c485936d7fb727fb6a32cbc73f137",
+        "userId": "usr_0aaf59b09054034005b3a21d544ed460",
+        "timestamp": 1737936000,
+        "maxProbability": 0.090711,
+        "minProbability": 0.066832,
+        "spreadMargin": 0.023878999999999997,
+        "topCandidateMargin": 0.004063999999999998,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_209bdfbf05af1d78307b6bbd122f7943",
+            "itemId": "itm_903be47489a67d9adc56680f50d22ccf",
+            "predictedProbability": 0.090711,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_331018e10de1671977a115aeddf11ee2",
+            "itemId": "itm_13038199d17abae37fd7ba0807243cec",
+            "predictedProbability": 0.086647,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.004063999999999998
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_ccc784c4384f6594166f24a4b2560de3",
+            "itemId": "itm_8bc559a94cea801b991db22f01cbac24",
+            "predictedProbability": 0.075392,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.015319
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_85cd03b886ca379fc9b68228c835e7e7",
+            "itemId": "itm_bbc3b71680e91be4650aaf1321f20f11",
+            "predictedProbability": 0.074548,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016162999999999997
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 5,
+            "rowId": "row_ef0d9f03cd9d07d7f830e2da93b6a412",
+            "itemId": "itm_2f68165a294b0d7d6503dbfdbecc025a",
+            "predictedProbability": 0.073784,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016926999999999998
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_21fdc62009e1ade80f9c3edd03959ad1",
+            "itemId": "itm_052f4f8dbd55ca4c7649ff7f946c1617",
+            "predictedProbability": 0.071863,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.018848000000000004
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_137aec24b8521ae9587f85ed1bd5091c",
+            "itemId": "itm_f03bdd734cb589fa3601f5d8db151c17",
+            "predictedProbability": 0.06934,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021371
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 8,
+            "rowId": "row_820bf409140f9b92e719dceecdf1d842",
+            "itemId": "itm_322b3ed4f9e06ebc69494a4230bdcda8",
+            "predictedProbability": 0.067698,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023013000000000006
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 9,
+            "rowId": "row_8af518bb1066b2f72656e1eb2ea4debd",
+            "itemId": "itm_8e40afe457b73332bb9042fd255cd889",
+            "predictedProbability": 0.067426,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023285
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_ecfa0c5e0cd094e68240f94f3db4a531",
+            "itemId": "itm_8d00d5591ee374a5cb84573109ec453c",
+            "predictedProbability": 0.066832,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023878999999999997
+          }
+        ]
+      },
+      {
+        "eventId": "evt_3ed5cea12e119a9bf454be79dac04f18",
+        "userId": "usr_8e42fbaa7c7b27213aedec07e0fe76b6",
+        "timestamp": 1737936000,
+        "maxProbability": 0.090584,
+        "minProbability": 0.067893,
+        "spreadMargin": 0.022691000000000003,
+        "topCandidateMargin": 0.007691000000000003,
+        "candidates": [
+          {
+            "positionIndex": 8,
+            "rankInSlate": 1,
+            "rowId": "row_2574b043a99b24453ad34048144b999f",
+            "itemId": "itm_0e4d6e5c7cc889cf3c16b76d1055a2c1",
+            "predictedProbability": 0.090584,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_ffa8c4ec628d94c6464601070a687775",
+            "itemId": "itm_d8f2dc94e11ee47aae10f35a5abe84ac",
+            "predictedProbability": 0.082893,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.007691000000000003
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_d9bbfe816cd1ad5272190223e9785d48",
+            "itemId": "itm_fe2ed8a58de55df5304a38bdf234ea95",
+            "predictedProbability": 0.081712,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.008871999999999991
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_990a55d587b31e392509c226e98c068d",
+            "itemId": "itm_66d5d72f3bad92c99d032feb38e26fa8",
+            "predictedProbability": 0.077109,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.013475
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_1de29f58e555289e2266a020ef213041",
+            "itemId": "itm_e4f5123834aa5b42cc2ea01e26fd2841",
+            "predictedProbability": 0.072543,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.018041
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 6,
+            "rowId": "row_34b2264fecdc11b01fae0a2e48f1edae",
+            "itemId": "itm_8054073a5b0adc3302a6425cc7c1c8c9",
+            "predictedProbability": 0.070562,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020021999999999998
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_9f334f631e68f293308227b705df0b8a",
+            "itemId": "itm_3d6d881f56a33e3b6e5a8b76df00e4a2",
+            "predictedProbability": 0.069127,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021457000000000004
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_81afbecc1c370584041222e7ac2ea1a6",
+            "itemId": "itm_0cf3359714e114b93b9383a4bbc11c32",
+            "predictedProbability": 0.068218,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022365999999999997
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_70ab9dccd6e014f2c51670524c289ea6",
+            "itemId": "itm_b24bd8d2558d2c0d3139dc0d73bcc808",
+            "predictedProbability": 0.068171,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022413000000000002
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 10,
+            "rowId": "row_7695b38a2e1075544ac955f4ae3c6d35",
+            "itemId": "itm_6eb2fe8ffce8697a197b2a30448e5177",
+            "predictedProbability": 0.067893,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022691000000000003
+          }
+        ]
+      },
+      {
+        "eventId": "evt_6c47d22ac6d592d721c7fe492e3bd421",
+        "userId": "usr_1e3d0a3b4199141fd5ca7dc54434e6c4",
+        "timestamp": 1737936000,
+        "maxProbability": 0.087168,
+        "minProbability": 0.068738,
+        "spreadMargin": 0.018430000000000002,
+        "topCandidateMargin": 0.00852399999999999,
+        "candidates": [
+          {
+            "positionIndex": 2,
+            "rankInSlate": 1,
+            "rowId": "row_092fee595404d9a7a5ee5139c1b9b143",
+            "itemId": "itm_b565045c82734a7e16ca56e7bb908da0",
+            "predictedProbability": 0.087168,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 2,
+            "rowId": "row_8284036ec435b45b547e9c030b09e7c7",
+            "itemId": "itm_83362b80b218fbf2b4566a1bdc08472a",
+            "predictedProbability": 0.078644,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.00852399999999999
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 3,
+            "rowId": "row_2c799011c006596626bf82145a1cf1a8",
+            "itemId": "itm_d9c1f59a78daebd061f7f6b9185f73e5",
+            "predictedProbability": 0.073714,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.013453999999999994
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 4,
+            "rowId": "row_5f54e1d7d1bbdafbf800d1ca23964eb2",
+            "itemId": "itm_b761e10f6cf3df845ae9b0e3731b72c1",
+            "predictedProbability": 0.072608,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.01455999999999999
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 5,
+            "rowId": "row_b5bc5d7b155cb01f9494a2f7fdb7d792",
+            "itemId": "itm_1a64e5bb01382b03ed1b18be4811aa12",
+            "predictedProbability": 0.072171,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.014996999999999996
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 6,
+            "rowId": "row_41ab1a0c5dfdcad56ee4746f3b33caed",
+            "itemId": "itm_e0220c417990e8432c6742efd5491b7a",
+            "predictedProbability": 0.071928,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.01523999999999999
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 7,
+            "rowId": "row_1708887a2ed2143af609438e4a2d0a66",
+            "itemId": "itm_219e19c58c7e2a37053c20f4d778c65b",
+            "predictedProbability": 0.070363,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016805
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 8,
+            "rowId": "row_29885ef2f26a4fda7f82493de235297a",
+            "itemId": "itm_5e1f324dfdfef42cf44860f347638f4a",
+            "predictedProbability": 0.069303,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017864999999999992
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 9,
+            "rowId": "row_c534f2e19f588a54a00c8cdc8db1a03c",
+            "itemId": "itm_8bde70c3b2141360ce2db6dddb46c689",
+            "predictedProbability": 0.068824,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.018344
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_6705b5ed7eb26dd05cbd1ec0db49e669",
+            "itemId": "itm_9c9d9060beabaaadcce0e2cf58249f88",
+            "predictedProbability": 0.068738,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.018430000000000002
+          }
+        ]
+      },
+      {
+        "eventId": "evt_41282fd08227bbbb59dce1fa9af288bf",
+        "userId": "usr_4591d8bad4e39c10c8c28107ccf5120e",
+        "timestamp": 1737936000,
+        "maxProbability": 0.094293,
+        "minProbability": 0.067308,
+        "spreadMargin": 0.026984999999999995,
+        "topCandidateMargin": 0.010806999999999997,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_56310eb3d0022caa04c52467d3df1894",
+            "itemId": "itm_96fe7b41100b7e8f5ff9c0fa157388d0",
+            "predictedProbability": 0.094293,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 2,
+            "rowId": "row_eb4264e9d2cee4e107d854b626fd0960",
+            "itemId": "itm_eceff53e49365eab33dfa8e61bec0a1e",
+            "predictedProbability": 0.083486,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.010806999999999997
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_40ff03b3c490afc9921aa465c9e4065c",
+            "itemId": "itm_14880ef801bebd58aa841c5f4a9e8247",
+            "predictedProbability": 0.073234,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02105900000000001
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 4,
+            "rowId": "row_6459eb38793659838fceec5208cd5cc8",
+            "itemId": "itm_2a871287f3f468eb4b68b73297f04c52",
+            "predictedProbability": 0.072652,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021641000000000007
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_1a3afba0ca87bdf06adfb72c105a05bd",
+            "itemId": "itm_17938c6fb48fd718c989dedae8b076df",
+            "predictedProbability": 0.07037,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023923
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 6,
+            "rowId": "row_a671374b61b52e9169c10153f4398d57",
+            "itemId": "itm_8b4ab729978e8ccddd13076b12049227",
+            "predictedProbability": 0.069059,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.025234000000000006
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 7,
+            "rowId": "row_b2e2c82a0a034ee913b3bd73fb38ff0a",
+            "itemId": "itm_4385e19b22d0e5fedc6f9824ba1c8ac3",
+            "predictedProbability": 0.068933,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.025360000000000008
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 8,
+            "rowId": "row_09dfb62f9b3747ac01468fd6c8fedca0",
+            "itemId": "itm_8b292fca8efc16afef2e3a9fe7fb96ec",
+            "predictedProbability": 0.068922,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.025371000000000005
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 9,
+            "rowId": "row_df0e1c8263ea122b6b82c04c7e060c07",
+            "itemId": "itm_2ef596645143ce26e91b14b09ca34570",
+            "predictedProbability": 0.067429,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026864
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_7a0c73574a5906e31bbffe77a3cb6831",
+            "itemId": "itm_d5316303d053050bb9ee9760cdfc5d01",
+            "predictedProbability": 0.067308,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026984999999999995
+          }
+        ]
+      },
+      {
+        "eventId": "evt_3758a2e956b1ad161b9f7f5717235690",
+        "userId": "usr_84679978edd31b578f6de8b5df09489f",
+        "timestamp": 1737936000,
+        "maxProbability": 0.110873,
+        "minProbability": 0.067125,
+        "spreadMargin": 0.043747999999999995,
+        "topCandidateMargin": 0.032347,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_1b3e8627286c6bb3d16b2a089d4214d0",
+            "itemId": "itm_824af894a06c825ae2170cf2c91f7854",
+            "predictedProbability": 0.110873,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 2,
+            "rowId": "row_a658b6c1a900e4f9a0f2246e7d031c85",
+            "itemId": "itm_5e79ae99ef4c67c7fa14867ecd054b22",
+            "predictedProbability": 0.078526,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.032347
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_5bf720826f38eb9b6a7f0e69842a3948",
+            "itemId": "itm_073e20dfdb624fc81563f36a9197c43c",
+            "predictedProbability": 0.072845,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.038028000000000006
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_179fe1c88a040e045ea0a16ecf5ef453",
+            "itemId": "itm_45e8572b9fa0627f1ec5f492b67e8c77",
+            "predictedProbability": 0.070794,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.040079000000000004
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_858a860d9bbe7c15d5203ae6d14fdfb7",
+            "itemId": "itm_de21ef81f49ffadc754b438ae09537cb",
+            "predictedProbability": 0.070449,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.040424
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 6,
+            "rowId": "row_8554ce2d289218705eb9193c13c6df8d",
+            "itemId": "itm_4b3e27c00b89b947921dd58da8690352",
+            "predictedProbability": 0.068899,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.041974
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_0843723afabc8d6d9c9398e2ecc0629d",
+            "itemId": "itm_d29edd6220a2bb34a64ee2be34216b3f",
+            "predictedProbability": 0.068254,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.042619000000000004
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_5bcbefc58f1e054c7d700ba4b665b0b8",
+            "itemId": "itm_fa24b496930d1dc6ebbfc01354d32b51",
+            "predictedProbability": 0.067956,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.042917
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_973a98759833639001e3d1d4545c6759",
+            "itemId": "itm_0b8003830fbd3752914694af90612854",
+            "predictedProbability": 0.067723,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.043149999999999994
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 10,
+            "rowId": "row_9d3222dccf0682784837bd580ba1f6c6",
+            "itemId": "itm_fb2280ad6df70a38fe9c270389371adb",
+            "predictedProbability": 0.067125,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.043747999999999995
+          }
+        ]
+      },
+      {
+        "eventId": "evt_96e627de60a5b5a1e96f870c0fa033ab",
+        "userId": "usr_d68b782131b47584bfe00cdd9c94a71c",
+        "timestamp": 1737936000,
+        "maxProbability": 0.081193,
+        "minProbability": 0.068638,
+        "spreadMargin": 0.012554999999999997,
+        "topCandidateMargin": 2.2000000000008124e-05,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_e01e45a92ba9f342e57b8df1d7d46ff0",
+            "itemId": "itm_1937271df3c9a8c3bb79ee822bf2734c",
+            "predictedProbability": 0.081193,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_dbc390cb3e0000f5226f4ef7e76fd45f",
+            "itemId": "itm_324da81e48f91ab7d1f649e5d02cf3ff",
+            "predictedProbability": 0.081171,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 2.2000000000008124e-05
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_95b73ca9e49232ff7969ba0de11f0aaa",
+            "itemId": "itm_3ada06a1929d03069793b87f6aaee9f1",
+            "predictedProbability": 0.078467,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.002726000000000006
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_5ce6fc53e362d8dd990b4c0b0d13c9ea",
+            "itemId": "itm_1edfe67b1d902f6371bd4220433301a0",
+            "predictedProbability": 0.075359,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.005834000000000006
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_eab5449e5826b5ab2047174d24271575",
+            "itemId": "itm_bf4f87216d12ea372102183822c5012c",
+            "predictedProbability": 0.073858,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.007335000000000008
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 6,
+            "rowId": "row_6e2696a21336a577df981f725a53484e",
+            "itemId": "itm_0ba1e69a011ad5f7d9e5e984e1737a92",
+            "predictedProbability": 0.073632,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.007560999999999998
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 7,
+            "rowId": "row_838f37d3ee173fa0856a9978ffeacebd",
+            "itemId": "itm_ffac7ca5c808c6d905ee82481718bf16",
+            "predictedProbability": 0.069751,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.011442000000000008
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_f0369bf652e434b30c6cff72521f3d14",
+            "itemId": "itm_e9e3ebd5f0e76865df5f9d785d462e23",
+            "predictedProbability": 0.069343,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.01185
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_04ffa86415e2be177c86358ae823bc8b",
+            "itemId": "itm_6ce24200b0e894564aa129ffa0b908b2",
+            "predictedProbability": 0.068834,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.012358999999999995
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_eb2016bf2541eb19ecb924dee0c4708b",
+            "itemId": "itm_fa58c256830db54d7d803281898c345f",
+            "predictedProbability": 0.068638,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.012554999999999997
+          }
+        ]
+      },
+      {
+        "eventId": "evt_9e5161867fdb0d064a2fbb48a5c28462",
+        "userId": "usr_fc1c9e998b06e3d25c18112b12deeeda",
+        "timestamp": 1737936000,
+        "maxProbability": 0.079272,
+        "minProbability": 0.065672,
+        "spreadMargin": 0.013600000000000001,
+        "topCandidateMargin": 0.00013499999999999623,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_21c7c382decc703fcd7bfce140a45ed6",
+            "itemId": "itm_23f9e56070d7ebaa3fc1f04bd75ab5ce",
+            "predictedProbability": 0.079272,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 2,
+            "rowId": "row_45a3591d2fe4f61506bdbcc30de7e58c",
+            "itemId": "itm_5bc8adb1140a428f4ca04408e81e21e1",
+            "predictedProbability": 0.079137,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.00013499999999999623
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 3,
+            "rowId": "row_7c62e052250448a4a17ac1ab6cb5e24f",
+            "itemId": "itm_ecabc640b2f6ab56ccd51aee2b232713",
+            "predictedProbability": 0.076235,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.003036999999999998
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 4,
+            "rowId": "row_00e6b3a89d312057d5b8d9658aeae565",
+            "itemId": "itm_48975350bb510f04118c29b0920688ec",
+            "predictedProbability": 0.076108,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.003164
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 5,
+            "rowId": "row_02ce23c6954b404db28da6ebc8302a85",
+            "itemId": "itm_a7bbade808d5e6f4ec31e63a1f28c7b2",
+            "predictedProbability": 0.074504,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0047679999999999945
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_022105993bff3d75f49addd5cf4955e6",
+            "itemId": "itm_b4f62b7a864cbe57dffa73f7b0e60c2c",
+            "predictedProbability": 0.069885,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.009386999999999993
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 7,
+            "rowId": "row_41d447ce1312e9959e8c64f39648bada",
+            "itemId": "itm_a657ca76e0733c2b4ef3c618d125877a",
+            "predictedProbability": 0.069785,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.009486999999999995
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_ef29f62d15f00a809d6eb3ecca47a78a",
+            "itemId": "itm_6f409f70a70fdb93dd436bb53deb4af1",
+            "predictedProbability": 0.068898,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.010373999999999994
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 9,
+            "rowId": "row_a416a9cee6e7aec8acd73ab60fbe640c",
+            "itemId": "itm_39c6d9e00eeed29b0f2850b85f3f2364",
+            "predictedProbability": 0.067957,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.011314999999999992
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_f0fc8d129c40417712bab354c3c4edf0",
+            "itemId": "itm_e1aaa1ebb097b5bb2441fff9ed960fd7",
+            "predictedProbability": 0.065672,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.013600000000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_023edae74753289cb0d6a430adaecf9b",
+        "userId": "usr_36d688a9341771a67cff8717373e111e",
+        "timestamp": 1737936000,
+        "maxProbability": 0.074958,
+        "minProbability": 0.065077,
+        "spreadMargin": 0.009881000000000001,
+        "topCandidateMargin": 0.0029769999999999935,
+        "candidates": [
+          {
+            "positionIndex": 5,
+            "rankInSlate": 1,
+            "rowId": "row_948ebed816734758ddd87bbe4b20f6d3",
+            "itemId": "itm_8a9a350d672f5c9d9ea3574792650be6",
+            "predictedProbability": 0.074958,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 2,
+            "rowId": "row_6b89bd41dc533bc28baa9f60881fc84d",
+            "itemId": "itm_38b0e85994bd53b10d73dcca9810a52c",
+            "predictedProbability": 0.071981,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0029769999999999935
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_c1069094f00628332b9dc07754d830e3",
+            "itemId": "itm_f1d2657b11669afc6fd663c88a26b1ab",
+            "predictedProbability": 0.069715,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.005242999999999998
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_15ea5e99029b8c90b3a4d78f579e1602",
+            "itemId": "itm_cf96a25e8c4986b3076b87cf723907b3",
+            "predictedProbability": 0.069549,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.005408999999999997
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 5,
+            "rowId": "row_f4b19f32c419b39259f4e83bc04ff562",
+            "itemId": "itm_34b7377280cd361392ec007455ed08c0",
+            "predictedProbability": 0.069059,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0058990000000000015
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 6,
+            "rowId": "row_1aae0e19d6561279c0eb696476ed0b4d",
+            "itemId": "itm_9168146ae2649a81bb9c4f7c709dc33c",
+            "predictedProbability": 0.068879,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.006079000000000001
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_401e65ec95de2fa7491623430bd98bb6",
+            "itemId": "itm_4955e4332590abf4a4a584d43b0b01a4",
+            "predictedProbability": 0.068664,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.006293999999999994
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_bf86030e476c68c51286ae736d51025d",
+            "itemId": "itm_2dd5f6efe38ecac1a7f6b7e00334fa03",
+            "predictedProbability": 0.068445,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.006512999999999991
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 9,
+            "rowId": "row_7e5431d71f1279ee171fe932a64c18b1",
+            "itemId": "itm_10a816228f82561a9802395a26d165d7",
+            "predictedProbability": 0.066766,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.008191999999999991
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 10,
+            "rowId": "row_93f9fc034cd6a86f0980fb0cc43d30fc",
+            "itemId": "itm_4ec3d7f3333aa7c2e9f98cf322998363",
+            "predictedProbability": 0.065077,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.009881000000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_5d9be1b57ed20a02703e8bd6d7763324",
+        "userId": "usr_fdf6cb97ea35cce8a9657edd9315b9fb",
+        "timestamp": 1737936000,
+        "maxProbability": 0.101234,
+        "minProbability": 0.06622,
+        "spreadMargin": 0.035014,
+        "topCandidateMargin": 0.021529000000000006,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_c885bd0ad9e660e73c3b1a4a321f9806",
+            "itemId": "itm_7c76735d66a7a7a66d3aaca1a68254ec",
+            "predictedProbability": 0.101234,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 2,
+            "rowId": "row_9f0f53c86caed68fb816b85420c0e1d5",
+            "itemId": "itm_19b0c932e255648c2695b4bf22a2aeae",
+            "predictedProbability": 0.079705,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021529000000000006
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 3,
+            "rowId": "row_2c800413a6811754f15bf75143121012",
+            "itemId": "itm_e50ed766521ebebcf352fd4639dead8a",
+            "predictedProbability": 0.076323,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.024911000000000003
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 4,
+            "rowId": "row_fcc07e0cc2bca3fae661e4d1d94c2de1",
+            "itemId": "itm_ea9a4abe97de4875a317602c7fab3701",
+            "predictedProbability": 0.075013,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026221000000000008
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 5,
+            "rowId": "row_f17a495ca867f678c9625e4265fb084e",
+            "itemId": "itm_24550eaccb20b368df9344b5597f2c8c",
+            "predictedProbability": 0.074112,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.027122000000000007
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_20edc31bddc6c10b549a83c73ce332f4",
+            "itemId": "itm_6be687633fdeb24bbacb9a992e1a4987",
+            "predictedProbability": 0.071659,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.029575000000000004
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_f11059e77d5e7a9abf55651315ab3fc7",
+            "itemId": "itm_8dfc16f139d2a6e36f9439ddccdde585",
+            "predictedProbability": 0.069259,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.031975
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 8,
+            "rowId": "row_21a4db3c02373533e273021a4d2a2fe5",
+            "itemId": "itm_2da77e6be662c2b1cfc3379712c4434a",
+            "predictedProbability": 0.068072,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03316200000000001
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 9,
+            "rowId": "row_af823ce3468e6c062885e072b0a19bc9",
+            "itemId": "itm_ba01e11cc3efa08d7c208f8628cd9181",
+            "predictedProbability": 0.068044,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03319000000000001
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_a63e803ca0aa321b259d497cd8c2b395",
+            "itemId": "itm_7c8b2c7cc8c8109ef5f326efa0323904",
+            "predictedProbability": 0.06622,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.035014
+          }
+        ]
+      },
+      {
+        "eventId": "evt_3aa3e09128483f5706f032e064eed37a",
+        "userId": "usr_e66f90dddf0e15b15f0f3dd8f9eb5a38",
+        "timestamp": 1737936000,
+        "maxProbability": 0.092079,
+        "minProbability": 0.068084,
+        "spreadMargin": 0.02399499999999999,
+        "topCandidateMargin": 0.00860699999999999,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_94d61c6cbf36c36d070fd83f6d7d4c2d",
+            "itemId": "itm_604b9f1a60a8fd19fa06d055e637b00a",
+            "predictedProbability": 0.092079,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_27f767d2abcbcc4c61a4490602f453b3",
+            "itemId": "itm_ec012ce3f935255a399dc65f799e9317",
+            "predictedProbability": 0.083472,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.00860699999999999
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 3,
+            "rowId": "row_1fb2e5d52197c6c7ae67b890de929c42",
+            "itemId": "itm_71df55a5bbeb7130e4b16979ff91edc1",
+            "predictedProbability": 0.079104,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.012975
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_4fd852936de6f27cf2a97484b514a52c",
+            "itemId": "itm_2789d36e48fbc3b55c06ccca9cdfb896",
+            "predictedProbability": 0.077846,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.014232999999999996
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_2bb2cff8ff3665f49db6accf99d9e068",
+            "itemId": "itm_64470da3c7324196058612f1f9a601ee",
+            "predictedProbability": 0.07149,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020588999999999996
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 6,
+            "rowId": "row_b7514825d9ef729cfe1648470db421e1",
+            "itemId": "itm_28d20d5a2dd1c0f5069de2d0f5161526",
+            "predictedProbability": 0.070974,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021105
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 7,
+            "rowId": "row_3c48fbbf817fee949d58d78d9274547e",
+            "itemId": "itm_71541c05e2ea11924c3744d20db1fa97",
+            "predictedProbability": 0.070438,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021640999999999994
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_5b9d1aafff1907ef53e80a701a07a613",
+            "itemId": "itm_9d8468291f87b2e0e657f8c7bbeb7a39",
+            "predictedProbability": 0.070046,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022032999999999997
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_0fece15ae5f72a4e3fe3dcb17bfab5c7",
+            "itemId": "itm_482d12390bc5ffe95beb7bb7d034332c",
+            "predictedProbability": 0.068515,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023563999999999988
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 10,
+            "rowId": "row_65debecf7e625412881651c21f2cbe0d",
+            "itemId": "itm_ae66f76e86f62b44cc10a48707e5dc24",
+            "predictedProbability": 0.068084,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02399499999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_55940feb8dfa2641e427a404e562681f",
+        "userId": "usr_7f875633d41304bb21415da00a3f3808",
+        "timestamp": 1737936000,
+        "maxProbability": 0.100232,
+        "minProbability": 0.06702,
+        "spreadMargin": 0.033212000000000005,
+        "topCandidateMargin": 0.025238999999999998,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_83c3773063c8719b95b015a75b8917b8",
+            "itemId": "itm_f1591a4c8fbb1e1a9a8c134a10210670",
+            "predictedProbability": 0.100232,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 2,
+            "rowId": "row_509045c262af4d6c868c7d47967bfa40",
+            "itemId": "itm_b0bcf1783a8a5b7855cfda33257150a3",
+            "predictedProbability": 0.074993,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.025238999999999998
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_963a3377ed8e058b49621ee5d0738f01",
+            "itemId": "itm_8768595f65f12c9597da2d5d7ca623a7",
+            "predictedProbability": 0.0725,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.027732000000000007
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_6fa81698ccef93e7ba2e35303df0f202",
+            "itemId": "itm_4558f1ad8f3200811555a43cf3649b32",
+            "predictedProbability": 0.072461,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.027771000000000004
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_2478a19221105828e0c2af80321756bf",
+            "itemId": "itm_fd8b9b620c94b78fe3c7aada35690836",
+            "predictedProbability": 0.071952,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02828
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 6,
+            "rowId": "row_aa631170848bb3d43a9193f248542a58",
+            "itemId": "itm_c5bbc957311653e4f056760901e2b6f8",
+            "predictedProbability": 0.071116,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.029116000000000003
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 7,
+            "rowId": "row_b1754b86545893268bbf5f2af52b8839",
+            "itemId": "itm_9c7224b7ff37f479819c51b656381db0",
+            "predictedProbability": 0.068303,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.031929
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 8,
+            "rowId": "row_b4929833263241c2cc9de22f10a0b5d6",
+            "itemId": "itm_2dece136ddba276849778d60aa4cafe7",
+            "predictedProbability": 0.06791,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.032322000000000004
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 9,
+            "rowId": "row_d11e153a7beb0c73662a5dfb566c361e",
+            "itemId": "itm_fa5d83d1c2469105aea2045ee2dd2d7b",
+            "predictedProbability": 0.067886,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.032346
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 10,
+            "rowId": "row_43afe760b3361cb9d4e0cafba4f0e52e",
+            "itemId": "itm_09b9a8ee4d95c52a2135419ab517069b",
+            "predictedProbability": 0.06702,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.033212000000000005
+          }
+        ]
+      },
+      {
+        "eventId": "evt_f7165ce460f61a0a0d26de4e2f891fa1",
+        "userId": "usr_5347c51adb5d3b8662afaac66b0027b6",
+        "timestamp": 1737936000,
+        "maxProbability": 0.081859,
+        "minProbability": 0.066717,
+        "spreadMargin": 0.015142000000000003,
+        "topCandidateMargin": 0.005833000000000005,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_3d77a6a6b823d18390cb76cefb9a7bdb",
+            "itemId": "itm_9ba0b4dcb9a4e2117a7e98af31a257ca",
+            "predictedProbability": 0.081859,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_7e9e08123742a67cd84c66340269b318",
+            "itemId": "itm_fc1df9f8ce044d732d2e32b112e40b17",
+            "predictedProbability": 0.076026,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.005833000000000005
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 3,
+            "rowId": "row_eacfe3c96458ff3d4fcdfe831b3326b1",
+            "itemId": "itm_b71747dca9595ad34eb0ce13000c16ec",
+            "predictedProbability": 0.075533,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.006325999999999998
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_f048cb8f7152922d2c2b9b24ef9454eb",
+            "itemId": "itm_d1bcc4559913ad3b2016d0a1db17b08e",
+            "predictedProbability": 0.073816,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.008042999999999995
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 5,
+            "rowId": "row_5d222e33d7b2838a053c8f362affa03f",
+            "itemId": "itm_782d9921bcfcdd8b05e42aaa9f070127",
+            "predictedProbability": 0.072598,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.009261000000000005
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 6,
+            "rowId": "row_360e4bf472840ddcb67d45e2aecd073b",
+            "itemId": "itm_69f349c57cf45d43ba65cca42f550108",
+            "predictedProbability": 0.069036,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.012823000000000001
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_a51779c0e61692071b4202a06bd0eae8",
+            "itemId": "itm_8fbb5da66cf3f184eed7afbf1ad99e2d",
+            "predictedProbability": 0.068854,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.013005000000000003
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 8,
+            "rowId": "row_ea54e090b2a15db268a79729f20c4ce6",
+            "itemId": "itm_e207dde06a8f6cd5470f09573f871e33",
+            "predictedProbability": 0.06878,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.013079000000000007
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 9,
+            "rowId": "row_944d006c74eace3f3d1db5350ea814ef",
+            "itemId": "itm_e5e1add84c2da438d4ba992940d52410",
+            "predictedProbability": 0.067427,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.014432
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 10,
+            "rowId": "row_157ac0121dca2cdb1552d81ffadbba9e",
+            "itemId": "itm_de56b787ca59d2d0e0ec2ae3a0099227",
+            "predictedProbability": 0.066717,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.015142000000000003
+          }
+        ]
+      },
+      {
+        "eventId": "evt_98368ff9d1b2bea9ecd8e8ca62577590",
+        "userId": "usr_6eb5095a6c3d996491401855798f6c31",
+        "timestamp": 1737936000,
+        "maxProbability": 0.094341,
+        "minProbability": 0.066646,
+        "spreadMargin": 0.027694999999999997,
+        "topCandidateMargin": 0.014481999999999995,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_79c4c4a2b3bf619accb46a82fa966d0f",
+            "itemId": "itm_27583915d0f278fc92465c8663bf3259",
+            "predictedProbability": 0.094341,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 2,
+            "rowId": "row_a9662bdea9046535fa7c05f5176fd70b",
+            "itemId": "itm_f8e4d0b06c16b2298cc414a917ac8eae",
+            "predictedProbability": 0.079859,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.014481999999999995
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_1e8e9029aa65a4551d459ae6144e52a3",
+            "itemId": "itm_aaea5f39d32b508cce36d181b19cfee7",
+            "predictedProbability": 0.078705,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.015635999999999997
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_5e48a6b1602c5532e6413ed2af502f65",
+            "itemId": "itm_34dd12216812b41cacd100d0407f555e",
+            "predictedProbability": 0.077726,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.01661499999999999
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_382f05ea69d787755c020335bacc040b",
+            "itemId": "itm_8b8b8135a0be7fe9a52f415a56c18c61",
+            "predictedProbability": 0.071969,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02237199999999999
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 6,
+            "rowId": "row_359e7c80527aea82de6f07027c1bbd82",
+            "itemId": "itm_bfaa8d0625290a0d5b75403d241f87a9",
+            "predictedProbability": 0.069656,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.024685
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_feed274c0e189b3d1239b685826400f6",
+            "itemId": "itm_4047fa4766616e894903b949a5918d33",
+            "predictedProbability": 0.068333,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02600799999999999
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 8,
+            "rowId": "row_9dcf549d64e7b974d7bf35176fe90887",
+            "itemId": "itm_43d127d1fc516b10785b58f0bcf9877d",
+            "predictedProbability": 0.067925,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026415999999999995
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_2f7d09bc20727c87b5fc16b3ca303f93",
+            "itemId": "itm_fad83395fa59348b072667ef5471602e",
+            "predictedProbability": 0.067583,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02675799999999999
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 10,
+            "rowId": "row_0243e5b80b0b0be1da30e8a7618eead5",
+            "itemId": "itm_4f58171449f93d1a6c8aa8844f500a9d",
+            "predictedProbability": 0.066646,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.027694999999999997
+          }
+        ]
+      },
+      {
+        "eventId": "evt_7652014445a50c8ca018fb67adfb5ef2",
+        "userId": "usr_0c9ee06b209eeec32f7587840d85fe8f",
+        "timestamp": 1737936000,
+        "maxProbability": 0.102709,
+        "minProbability": 0.067028,
+        "spreadMargin": 0.03568099999999999,
+        "topCandidateMargin": 0.020598999999999992,
+        "candidates": [
+          {
+            "positionIndex": 2,
+            "rankInSlate": 1,
+            "rowId": "row_741aeb3ef7007e3046fc2bbe0a8ba597",
+            "itemId": "itm_9bee11b073c06993b1a7a8bbbbcb2135",
+            "predictedProbability": 0.102709,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 2,
+            "rowId": "row_59df355e3b50e4b1d53e0ad9c3c3dc78",
+            "itemId": "itm_a56705d2b2307972b9b6f05aac0c0835",
+            "predictedProbability": 0.08211,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020598999999999992
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_aabcef2f53d1adb845eacd8f2711cf78",
+            "itemId": "itm_479728cf404deca41e2a30347752e060",
+            "predictedProbability": 0.076944,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.025764999999999996
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 4,
+            "rowId": "row_18c1b1222b2ce1d5a4e1dca17a785f18",
+            "itemId": "itm_12fd1e85c823fedffd41f794e4e9e39c",
+            "predictedProbability": 0.073567,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.029142
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_d7081b533a963201f25259ac6661e956",
+            "itemId": "itm_a2e1848f23805004aefdfe981bd396e0",
+            "predictedProbability": 0.070841,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.031867999999999994
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_a080b55deeaeba86b01ce28b0dd9e2ce",
+            "itemId": "itm_a9722b3093580ee0f09c6d70fc9c6e67",
+            "predictedProbability": 0.070392,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.032317
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_28782ffdbd068581fb04cb5a98f9fd87",
+            "itemId": "itm_af121c31907092d7e8f281a6d6c30a7c",
+            "predictedProbability": 0.070124,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03258499999999999
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_2a865ecbb9f35e56338e4eba5e552392",
+            "itemId": "itm_fc9f1585adb04d61ab565b4afded403a",
+            "predictedProbability": 0.068665,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03404399999999999
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 9,
+            "rowId": "row_3d6f897378e5358b1a5a407c4c0282c7",
+            "itemId": "itm_41d54460c9a3e220cae9071e2e475c82",
+            "predictedProbability": 0.067885,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.034823999999999994
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_749d6a0e6d40ec523ecddad99964f7bb",
+            "itemId": "itm_254fe66c9b62b0ff4d916ee291ffa80e",
+            "predictedProbability": 0.067028,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03568099999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_c7d9491d61873689266114e3cfae6742",
+        "userId": "usr_a339be4407011fae61f3c849e63fcd46",
+        "timestamp": 1737936060,
+        "maxProbability": 0.078695,
+        "minProbability": 0.067598,
+        "spreadMargin": 0.011096999999999996,
+        "topCandidateMargin": 0.0002500000000000002,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_85e3243076c420a95b4a70031f4ee8df",
+            "itemId": "itm_532a02af1eae36c3d13fa97a47d3c999",
+            "predictedProbability": 0.078695,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_96d0b2a95dea0e027a3aaac58ea523ac",
+            "itemId": "itm_559f63aec76def429c51bf4592ca240a",
+            "predictedProbability": 0.078445,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0002500000000000002
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 3,
+            "rowId": "row_3382877288da04fde5ef98cfc5f76e3d",
+            "itemId": "itm_2ef8dc990679c232a0f7f932dd2e59df",
+            "predictedProbability": 0.072861,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.005834000000000006
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 4,
+            "rowId": "row_b15da826f1323ab62f94a429123e2fa7",
+            "itemId": "itm_7ec0575ebe8abf013e14565472f3826a",
+            "predictedProbability": 0.072855,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.005839999999999998
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 5,
+            "rowId": "row_27f21390c8445cee240ead7465df3b9f",
+            "itemId": "itm_fa57e1211cd4a6169ac9cdd399fcff9c",
+            "predictedProbability": 0.072172,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.006523000000000001
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 6,
+            "rowId": "row_bd9c9b59afa7d07e3c920014144ee9ef",
+            "itemId": "itm_bb6c8c9b3f310ada10be74b6c724fb3d",
+            "predictedProbability": 0.071944,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.006751000000000007
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_a41a7024888fed396bb3480e5d6f411e",
+            "itemId": "itm_6bde24ccb47069dccb9b73f02c462f4e",
+            "predictedProbability": 0.071689,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.007005999999999998
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 8,
+            "rowId": "row_81c82c3f288e206bc2163c70d5988ae1",
+            "itemId": "itm_10b87a198392d342d38f5b7ace14eec6",
+            "predictedProbability": 0.068723,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.009971999999999995
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 9,
+            "rowId": "row_429c37b70c6e9002759a328f3cb5ad6d",
+            "itemId": "itm_708b59565804653375c9b600bbab574d",
+            "predictedProbability": 0.068624,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.010070999999999997
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_911ba03f4c212cbb0e1be206b5713b42",
+            "itemId": "itm_03fafa9b04fc84a74946bf5a00086917",
+            "predictedProbability": 0.067598,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.011096999999999996
+          }
+        ]
+      },
+      {
+        "eventId": "evt_864b16d40d68aa8af40ecaa8cda9346c",
+        "userId": "usr_7c28ad357e14b02a862dc87e9fe74445",
+        "timestamp": 1737936060,
+        "maxProbability": 0.089323,
+        "minProbability": 0.06631,
+        "spreadMargin": 0.023013000000000006,
+        "topCandidateMargin": 0.016933000000000004,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_bd685c461961e2690432f682fa3560c9",
+            "itemId": "itm_11885c8a9f6d5ae6be0630d3d2ba7a48",
+            "predictedProbability": 0.089323,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 2,
+            "rowId": "row_12358333241c8af7674bdb841f27a410",
+            "itemId": "itm_07741bc89d1674961f76d2d89c26e598",
+            "predictedProbability": 0.07239,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016933000000000004
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_6952c104919064497315cf2618fc737e",
+            "itemId": "itm_1c12dac48036a447adb0408f2296f19f",
+            "predictedProbability": 0.071748,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017574999999999993
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_2374c5a16275dff0010489f0ca0766c5",
+            "itemId": "itm_acb358ef840b7e7ecda3fe7726e697d9",
+            "predictedProbability": 0.071405,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017918000000000003
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 5,
+            "rowId": "row_39a5037cce0ffbbc03ce9c00beb0b97a",
+            "itemId": "itm_cb389274e0017c174007f17d62dd1589",
+            "predictedProbability": 0.069661,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.019662
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 6,
+            "rowId": "row_8bfbb2b96ff5bb9c19902929fb93a59c",
+            "itemId": "itm_d0a1fa36c87eee0ca518d53a4d819b29",
+            "predictedProbability": 0.068998,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020324999999999996
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 7,
+            "rowId": "row_9dda5f463c597b88dc0ef74357733ab7",
+            "itemId": "itm_1d8416c9e56ebfd4e0788f3f45c3fa66",
+            "predictedProbability": 0.068852,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020471000000000003
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_b06368cceffd3a5dee8174a8c6250d94",
+            "itemId": "itm_ac3cc478efde267f51cdddaa63aa1b9c",
+            "predictedProbability": 0.06689,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022432999999999995
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_9945dace2d2500cb2ae5bb3647b6efa0",
+            "itemId": "itm_4263a1bd4f3777a6c922445c4026dc81",
+            "predictedProbability": 0.066608,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022715
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_cfcb90e9129970e233ea629b270929ae",
+            "itemId": "itm_c3ff79f9cadbc88c481e06210eaaa56d",
+            "predictedProbability": 0.06631,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023013000000000006
+          }
+        ]
+      },
+      {
+        "eventId": "evt_be74764bdc69308ef460e9b5de1fa4ae",
+        "userId": "usr_a49679a659bd9f3b9f2a98e04a9297b1",
+        "timestamp": 1737936060,
+        "maxProbability": 0.114571,
+        "minProbability": 0.067104,
+        "spreadMargin": 0.04746700000000001,
+        "topCandidateMargin": 0.04406500000000001,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_a579ccc24cdda2a76e85eb2ec3fbd8da",
+            "itemId": "itm_bba71191aace40635a9c37cfc5a945bd",
+            "predictedProbability": 0.114571,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 2,
+            "rowId": "row_80272e20b2e2140162864a9bc5b2399e",
+            "itemId": "itm_c5d81cdc423d3f5d78b649a1b017c83c",
+            "predictedProbability": 0.070506,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04406500000000001
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_fc7ec6ca1bf3f1df9664f17d8f7c04cf",
+            "itemId": "itm_2dc595a76e4ec25fc1e777e92b0d6b56",
+            "predictedProbability": 0.070264,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04430700000000001
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 4,
+            "rowId": "row_d10cc61e638b9497b750ca5bab440782",
+            "itemId": "itm_e49ff606e5f4093a50e0859b96f3667c",
+            "predictedProbability": 0.069433,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04513800000000001
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 5,
+            "rowId": "row_9028acfc7a5bb893402f54dcf13266d0",
+            "itemId": "itm_91415ecfa500ab7b349b25424e980589",
+            "predictedProbability": 0.0689,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.045671
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 6,
+            "rowId": "row_494e86fb9bc04847aa3c073ea73d1ad8",
+            "itemId": "itm_aa30a81876d7753aedc8a9b86c0ce5b9",
+            "predictedProbability": 0.068492,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04607900000000001
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 7,
+            "rowId": "row_5f0563ce94fcf7d784dd370ecd7e8007",
+            "itemId": "itm_d64226c1c2a1ac48e226d6126567cd56",
+            "predictedProbability": 0.067718,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.046853000000000006
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 8,
+            "rowId": "row_805450861c9064c37cd546d3f1d10d9b",
+            "itemId": "itm_7d206487f21538d9fa8467a5f481e4c2",
+            "predictedProbability": 0.067394,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04717700000000001
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 9,
+            "rowId": "row_6a93aba94d47c0c86e274821fc398723",
+            "itemId": "itm_006f3c9ebf473c8e43fb31db0f029998",
+            "predictedProbability": 0.067376,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.047195
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 10,
+            "rowId": "row_2165537d94de73ab196488951fd52772",
+            "itemId": "itm_83a7f98f5b42fbe7dafd15f709e35363",
+            "predictedProbability": 0.067104,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.04746700000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_b3b263bf7e6e748ed67f8094bd70a54d",
+        "userId": "usr_3039d97465ebc57bceb5d89c5ee23d6f",
+        "timestamp": 1737936060,
+        "maxProbability": 0.087769,
+        "minProbability": 0.067022,
+        "spreadMargin": 0.020747,
+        "topCandidateMargin": 0.001120999999999997,
+        "candidates": [
+          {
+            "positionIndex": 6,
+            "rankInSlate": 1,
+            "rowId": "row_dadd8772a9cccd652af5e2a77b024c9d",
+            "itemId": "itm_a4257298ab86e5f822cf424ee5c6a031",
+            "predictedProbability": 0.087769,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_86176ceb930c7d0bef499b07d67edbf0",
+            "itemId": "itm_1ac3c345c60a7522e3d3c399e405c60c",
+            "predictedProbability": 0.086648,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.001120999999999997
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_0c20c3de7c50d94797d7dcd3f278b507",
+            "itemId": "itm_4e8ddd8083533b01d0bca475971534b8",
+            "predictedProbability": 0.071555,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016214000000000006
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_25b4befec8c62ef611faf2e6ec81e7a2",
+            "itemId": "itm_e773d3e75e373a40e43cf918dd5c7857",
+            "predictedProbability": 0.070831,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016937999999999995
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_dfc821d85ab7ee85dd2bf77fd0aeb4a5",
+            "itemId": "itm_33f3ff5c2d83efdfef36ec9d58e58d44",
+            "predictedProbability": 0.070777,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.016991999999999993
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 6,
+            "rowId": "row_59f75223243746de5e81831b3d4099f0",
+            "itemId": "itm_b763f494e05f53622f8c50f7bd298a64",
+            "predictedProbability": 0.070099,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017670000000000005
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 7,
+            "rowId": "row_44fb2ace9ab4c0bb19da8f56c26b1d75",
+            "itemId": "itm_a0f59b94521b3fdccdbab7c2d77f7801",
+            "predictedProbability": 0.069709,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.018060000000000007
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 8,
+            "rowId": "row_2ade71d4fa3c69269d50a80ad4951e1d",
+            "itemId": "itm_896df015a36cbd554c7edce9716f1df2",
+            "predictedProbability": 0.068899,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.018869999999999998
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_56df2d4aa35d15d66a9b329204a54914",
+            "itemId": "itm_1c5c6d67df8347ebf68d8c13c006ed39",
+            "predictedProbability": 0.06845,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.019319000000000003
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_d555058e902a1a1202d9dbc284eb5de7",
+            "itemId": "itm_154e9690c95f25639559e762cc276196",
+            "predictedProbability": 0.067022,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020747
+          }
+        ]
+      },
+      {
+        "eventId": "evt_766f37eb98dd68fa3145d35183157630",
+        "userId": "usr_64aaf7a4c784a5e0a71bd68afa305219",
+        "timestamp": 1737936060,
+        "maxProbability": 0.09181,
+        "minProbability": 0.067462,
+        "spreadMargin": 0.02434800000000001,
+        "topCandidateMargin": 0.017091999999999996,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_7f1432760116d3166eb71198945fe1c6",
+            "itemId": "itm_6a64fc8928d71ff3d45c707b85b14db2",
+            "predictedProbability": 0.09181,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 2,
+            "rowId": "row_eb2059c2fd39456c6aee7018b99f897b",
+            "itemId": "itm_741ff9398c1e60adbb124d4bf9b4d888",
+            "predictedProbability": 0.074718,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.017091999999999996
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_396971ef72737e427cd64cab8e4cede3",
+            "itemId": "itm_489d5501c7766e809cd0cd946cd285ed",
+            "predictedProbability": 0.072212,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.019598000000000004
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_d649e46b51fbd3c92465ac01e19d3340",
+            "itemId": "itm_60f64d0d610673fa65ab68a41e9b9919",
+            "predictedProbability": 0.069841,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021969000000000002
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 5,
+            "rowId": "row_c88d67bd4238f80af8b2c498ff8d9dae",
+            "itemId": "itm_24a1e3f79174d34105fecd6d8528023f",
+            "predictedProbability": 0.069545,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022265000000000007
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 6,
+            "rowId": "row_eb9eae3657157970b9820603759e0f32",
+            "itemId": "itm_b4601814d5b43cb0e1c4c486bc29ed4f",
+            "predictedProbability": 0.069452,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022358000000000003
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 7,
+            "rowId": "row_153dee4fed767ac71442b207b8e9ff0a",
+            "itemId": "itm_9179c2ec41790e50235a5b00b9fd7bf1",
+            "predictedProbability": 0.069076,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022734000000000004
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_1ea945b21fc93292ba979c9d159b343c",
+            "itemId": "itm_76b95ba8fa91ab9b0a1b4fae4663dffb",
+            "predictedProbability": 0.069055,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022754999999999997
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 9,
+            "rowId": "row_39d7291a865b026205ba36ffe93bb016",
+            "itemId": "itm_99df4f6889ce1de1659c80cbfcff3d8f",
+            "predictedProbability": 0.068371,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.023439
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_c2976abfc2ef92ad3fa99eca51d2a149",
+            "itemId": "itm_6cc4a534b10ec992ad36ccce0ebbe857",
+            "predictedProbability": 0.067462,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.02434800000000001
+          }
+        ]
+      }
+    ]
+  },
+  "twoStage": {
+    "fileName": "submission.csv",
+    "fileSizeBytes": 24351968,
+    "complianceAudit": {
+      "passed": true,
+      "totalRows": 529390,
+      "expectedRows": 529390,
+      "validHeader": true,
+      "detectedHeader": "rowid,predicted_probability",
+      "nullCount": 0,
+      "nanCount": 0,
+      "minProbability": 0.018247,
+      "maxProbability": 0.933518,
+      "strictlyBounded": true,
+      "uniqueRowIds": true,
+      "duplicateCount": 0,
+      "statusMessage": "PASSED: File complies with all competition rules."
+    },
+    "distribution": {
+      "minVal": 0.018247,
+      "maxVal": 0.933518,
+      "meanVal": 0.09023409819037004,
+      "medianVal": 0.047741,
+      "stdVal": 0.12837778083956036,
+      "iqrVal": 0.035741999999999996,
+      "p10Val": 0.031057,
+      "p25Val": 0.037243,
+      "p75Val": 0.072985,
+      "p90Val": 0.17492210000000039,
+      "histogramBins": [
+        0.018247,
+        0.06401055,
+        0.1097741,
+        0.15553765000000003,
+        0.2013012,
+        0.24706475,
+        0.29282830000000004,
+        0.33859185,
+        0.3843554,
+        0.43011895,
+        0.4758825,
+        0.52164605,
+        0.5674096000000001,
+        0.6131731500000001,
+        0.6589367,
+        0.70470025,
+        0.7504638,
+        0.79622735,
+        0.8419909,
+        0.88775445,
+        0.933518
+      ],
+      "histogramCounts": [
+        370887,
+        76377,
+        23430,
+        12048,
+        7844,
+        5763,
+        4576,
+        3905,
+        3634,
+        2894,
+        2638,
+        2703,
+        2314,
+        2016,
+        1825,
+        1844,
+        1553,
+        1631,
+        1027,
+        481
+      ]
+    },
+    "repeatMetrics": {
+      "totalRepeatCandidates": 13467,
+      "totalNovelCandidates": 515923,
+      "repeatCandidatePercentage": 2.543871248040197,
+      "averageRepeatProbability": 0.3652234628350785,
+      "averageNovelProbability": 0.08305612439647009,
+      "repeatScoreLiftPercentage": 339.7309235038188
+    },
+    "sampleSlates": [
+      {
+        "eventId": "evt_53d7381a3dca27bf2cebdf4eaa9722a9",
+        "userId": "usr_42d9a87b1c962400835e8153ffe14fa2",
+        "timestamp": 1737936000,
+        "maxProbability": 0.503893,
+        "minProbability": 0.030181,
+        "spreadMargin": 0.473712,
+        "topCandidateMargin": 0.16834500000000002,
+        "candidates": [
+          {
+            "positionIndex": 8,
+            "rankInSlate": 1,
+            "rowId": "row_0ac0420d006c8ee91b621dba23e781fc",
+            "itemId": "itm_1bb13c1d9a7994f960225ff729fd063b",
+            "predictedProbability": 0.503893,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_9c4c6eafae1f24f92c9bd748b5bdddac",
+            "itemId": "itm_b70402f8a976f622c7945f64fc18ae8c",
+            "predictedProbability": 0.335548,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.16834500000000002
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 3,
+            "rowId": "row_aef8265c60c764cad92e144121e79d39",
+            "itemId": "itm_75ae390e82f59f7f375abb3b121c7854",
+            "predictedProbability": 0.068095,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.435798
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 4,
+            "rowId": "row_5a1371c55bd03540674997a176ba493c",
+            "itemId": "itm_9146b015219d2baf0cd4c84f5cc2a89d",
+            "predictedProbability": 0.061396,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.44249700000000003
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 5,
+            "rowId": "row_4ba616ef837bd39bff2d62b8bf347441",
+            "itemId": "itm_37b36e27a58f894b89fe1d33bad3834f",
+            "predictedProbability": 0.059042,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.44485100000000005
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_5612378b37dd1708ce4a009bd9f94692",
+            "itemId": "itm_baa1d37e0205d641d6f7b888730bb106",
+            "predictedProbability": 0.048018,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.45587500000000003
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 7,
+            "rowId": "row_fa9215e840b18b0cdca93d722e7e0340",
+            "itemId": "itm_43b95ab18a2be6b3fbec8dc53aa907b7",
+            "predictedProbability": 0.040746,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.46314700000000003
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 8,
+            "rowId": "row_e7fac381380db823900ef78b5f5b0f83",
+            "itemId": "itm_13b0d7e762b9946475966494fcf8812c",
+            "predictedProbability": 0.03174,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.47215300000000004
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 9,
+            "rowId": "row_87c1138c76b153885bb95316c3d22c2d",
+            "itemId": "itm_9cc54381aee57ad85f7a94f4c115b2c2",
+            "predictedProbability": 0.031647,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.47224600000000005
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_cc27c47eac23dc1f98893ce0529e53aa",
+            "itemId": "itm_1200415c10801aa4e524d6e70f7b37ea",
+            "predictedProbability": 0.030181,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.473712
+          }
+        ]
+      },
+      {
+        "eventId": "evt_03af45062bce7a76525d8e6b7e52c5b2",
+        "userId": "usr_2c7b6607641db7e795d184dec9d65c78",
+        "timestamp": 1737936000,
+        "maxProbability": 0.115087,
+        "minProbability": 0.02815,
+        "spreadMargin": 0.08693699999999999,
+        "topCandidateMargin": 0.012232999999999994,
+        "candidates": [
+          {
+            "positionIndex": 7,
+            "rankInSlate": 1,
+            "rowId": "row_6f726c4c933ed15e71f03b4c2f4d9adf",
+            "itemId": "itm_37f7287cdb4a97c0d4dec7cc244dbd4b",
+            "predictedProbability": 0.115087,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 2,
+            "rowId": "row_d0ea4a85f31a4c35e4e372202d1030f9",
+            "itemId": "itm_103e7eaf32b94116512b73f763f6efa8",
+            "predictedProbability": 0.102854,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.012232999999999994
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 3,
+            "rowId": "row_0009e8d8c8c6b0774fd33949fca46b85",
+            "itemId": "itm_7d5f92f907a3da8453d89608fdba45a6",
+            "predictedProbability": 0.094568,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.020518999999999996
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_342df5e6f2b480d449f025a2f10f8427",
+            "itemId": "itm_e898216a9827e975501c4e35970bc977",
+            "predictedProbability": 0.089019,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.026067999999999994
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 5,
+            "rowId": "row_c7a1417b1a9baf7ee8af527b1573dd8f",
+            "itemId": "itm_a4caa3d9982413dfb406b332d9df4592",
+            "predictedProbability": 0.054796,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.060291
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_200f199e24fa91dd11c4c23124abc59b",
+            "itemId": "itm_e6406b0f160a0e62135d4ef1e6ef227e",
+            "predictedProbability": 0.049518,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.06556899999999999
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 7,
+            "rowId": "row_c938928e9b9fd0e8f19e43ff2a6309ef",
+            "itemId": "itm_13d1adcced94b52bc82df07512db6a2c",
+            "predictedProbability": 0.038289,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.076798
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 8,
+            "rowId": "row_48b12ee8effe63c6fba57676401883fa",
+            "itemId": "itm_b1e4cacaed2e280f61aa8263af80b299",
+            "predictedProbability": 0.035855,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.079232
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 9,
+            "rowId": "row_f7a383de35ddfebbeb689ef9527a5839",
+            "itemId": "itm_5a47300f3143a3c91f0ddb967f92d6a0",
+            "predictedProbability": 0.031883,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.083204
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 10,
+            "rowId": "row_2f6168f8a070d65a422849c16ad74b82",
+            "itemId": "itm_e57b088168859f349c0f77d0e5d515a0",
+            "predictedProbability": 0.02815,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.08693699999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_65da6df9d91a58dcfbf8fd2d0de091c4",
+        "userId": "usr_9ca9b562ea571637a1c4643e960a5f3b",
+        "timestamp": 1737936000,
+        "maxProbability": 0.628952,
+        "minProbability": 0.035927,
+        "spreadMargin": 0.5930249999999999,
+        "topCandidateMargin": 0.37048299999999995,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_b86b85cfefc04bd0c56ceb84d39afb8c",
+            "itemId": "itm_df496aa46ab047ea3e583b2b8d07019c",
+            "predictedProbability": 0.628952,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_f761fe093d0b8fb330760d4165dd35a5",
+            "itemId": "itm_796ea101d5e5097bbfc05dd5bb67968e",
+            "predictedProbability": 0.258469,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.37048299999999995
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_c0fc207dfc8d1d0718da67b3490d3e95",
+            "itemId": "itm_332f824a7940c7ed74bb526423a1215f",
+            "predictedProbability": 0.153401,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.47555099999999995
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_224d1953804489120ccfcd96854dfa39",
+            "itemId": "itm_16a024d9c6ff137e913434a1e18204ce",
+            "predictedProbability": 0.149039,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.4799129999999999
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 5,
+            "rowId": "row_8f223cd2b5bd7e2d6ad2544af23910f8",
+            "itemId": "itm_acebaef4200a2d00f0d4a8ebc98d96c9",
+            "predictedProbability": 0.086858,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.542094
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 6,
+            "rowId": "row_360a39db009102eca0dc3d406c20190f",
+            "itemId": "itm_996429faa6d5aacc7119dacda6f06593",
+            "predictedProbability": 0.057675,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5712769999999999
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_613d517550d51f038c6c07450818cea7",
+            "itemId": "itm_65482526395e45183ed48dbd7c7926f3",
+            "predictedProbability": 0.050597,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.578355
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 8,
+            "rowId": "row_62530a48bb1589803a0441d39eee542f",
+            "itemId": "itm_d97d2ea6f90d8a23c8eef0c60879fca6",
+            "predictedProbability": 0.040943,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.588009
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 9,
+            "rowId": "row_7afd343f4d51f9d185be60c4cee382ad",
+            "itemId": "itm_70997524765bc0284b5216a9020f6f04",
+            "predictedProbability": 0.038959,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.589993
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_d726c1b4bc414d5a70ab706fd4df33a6",
+            "itemId": "itm_34aa2f466b8520660da1dc8c41a13dc7",
+            "predictedProbability": 0.035927,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5930249999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_5a73b0e8014d2c81aad10908c93a1b66",
+        "userId": "usr_19935568139bfa4bd52baf6d82dec394",
+        "timestamp": 1737936000,
+        "maxProbability": 0.436909,
+        "minProbability": 0.023681,
+        "spreadMargin": 0.413228,
+        "topCandidateMargin": 0.308856,
+        "candidates": [
+          {
+            "positionIndex": 0,
+            "rankInSlate": 1,
+            "rowId": "row_b4db6d5ce2f5f175e07c543c8ef3cb9c",
+            "itemId": "itm_b224f2c07e81a3ac960f8aba5cd5ad9c",
+            "predictedProbability": 0.436909,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_42ccdb19f54251c23a8b3a658dcbc15a",
+            "itemId": "itm_d7bf185d8458390912b4d44563799425",
+            "predictedProbability": 0.128053,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.308856
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 3,
+            "rowId": "row_5bafccd6bc68e00d29efb6ef65fcd136",
+            "itemId": "itm_8594e98b8a9593d762cdd695a699b716",
+            "predictedProbability": 0.066286,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.370623
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_42ae218584cadbe67421cb64dc521370",
+            "itemId": "itm_0354615ceb7215d655d16368dc6fad67",
+            "predictedProbability": 0.06424,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.372669
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_5544baaa16862b208e018df1d9504c3b",
+            "itemId": "itm_0e1b6f62233b0dad221c5b5d482798d5",
+            "predictedProbability": 0.050024,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.386885
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 6,
+            "rowId": "row_8f2de4ac8cb4a39e44ce7c25ad9e2927",
+            "itemId": "itm_f74b4edf528a0eabce5a5a013b880f95",
+            "predictedProbability": 0.049772,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.387137
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 7,
+            "rowId": "row_53ae508adc9e92e05cc6f5fa948e41dc",
+            "itemId": "itm_ba5954a7acbdbb9a105f150363aeebb2",
+            "predictedProbability": 0.047434,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.389475
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_6baee608e17913c3f753ff88f2805075",
+            "itemId": "itm_431d0314fd1d146647050ef386c44a4b",
+            "predictedProbability": 0.033853,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.40305599999999997
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 9,
+            "rowId": "row_02f583cd2df4631ab9a7db8e38f86fc9",
+            "itemId": "itm_9a2fafa909e93ec6d42a8d29b3e53ab5",
+            "predictedProbability": 0.027002,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.40990699999999997
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 10,
+            "rowId": "row_370f8cdba6e3a7409bdd050cf69affd1",
+            "itemId": "itm_b3387ee9c359fa6b1aa787408b63eb56",
+            "predictedProbability": 0.023681,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.413228
+          }
+        ]
+      },
+      {
+        "eventId": "evt_9515c811ed9941d8406b0a1d9410e6bd",
+        "userId": "usr_338bfdc911c0ed1bed4d51d7745658c9",
+        "timestamp": 1737936000,
+        "maxProbability": 0.828453,
+        "minProbability": 0.029168,
+        "spreadMargin": 0.799285,
+        "topCandidateMargin": 0.743979,
+        "candidates": [
+          {
+            "positionIndex": 5,
+            "rankInSlate": 1,
+            "rowId": "row_8f24245a4c2f47ae2928c0efa16fbb89",
+            "itemId": "itm_f1309f09783f3b245b45464808edff17",
+            "predictedProbability": 0.828453,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 2,
+            "rowId": "row_150855b99ca79feddd75cf4499a9f2cb",
+            "itemId": "itm_c847859c29940511a0b8df06afa5a07b",
+            "predictedProbability": 0.084474,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.743979
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_072af1a8aca3e146ebd5f8dcbaef0c2c",
+            "itemId": "itm_433993cb462c5fca29454559d4f19965",
+            "predictedProbability": 0.05355,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.774903
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_847dcc6de823f8d205f396e9cea5a240",
+            "itemId": "itm_fa0249aa016ce50d548b59dc86f9811c",
+            "predictedProbability": 0.047837,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.780616
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 5,
+            "rowId": "row_f860c3d2d77be4d90bc8bb018cb085fe",
+            "itemId": "itm_7e5323e440dfe2366cd97bcf2a682c29",
+            "predictedProbability": 0.047651,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.780802
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 6,
+            "rowId": "row_dbbbdc4bcab9c184a57f954cac913222",
+            "itemId": "itm_4116585d619cd6746708c69cb0a39eca",
+            "predictedProbability": 0.044253,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.7842
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 7,
+            "rowId": "row_7aec602727cc9b7641474c4c40134e61",
+            "itemId": "itm_4b007fe0d1baa991714a68e18aab5b50",
+            "predictedProbability": 0.04419,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.784263
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 8,
+            "rowId": "row_3ae117564661907b98099e79e8a9cb6b",
+            "itemId": "itm_475c2860533519d8ae65767ab7c5fc7c",
+            "predictedProbability": 0.036703,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.79175
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 9,
+            "rowId": "row_9efeac1dfe20b7820bbb930310c60f59",
+            "itemId": "itm_34ae39f82b7d81f756eefb68b6feaf16",
+            "predictedProbability": 0.033423,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.79503
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 10,
+            "rowId": "row_2cffb38bdc455dba37324949dd54ce66",
+            "itemId": "itm_cf35b17d5bc906dfa24733d5ea7e5aed",
+            "predictedProbability": 0.029168,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.799285
+          }
+        ]
+      },
+      {
+        "eventId": "evt_787887410f445d5a937d597b9cfaa344",
+        "userId": "usr_ce56fdabbbf987935c9ea17d2ea26294",
+        "timestamp": 1737936000,
+        "maxProbability": 0.496424,
+        "minProbability": 0.027728,
+        "spreadMargin": 0.468696,
+        "topCandidateMargin": 0.41724799999999995,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_826206e9c70dad281e62048fb56ce7e3",
+            "itemId": "itm_5c4166f795716af5715c1eec93bc48b0",
+            "predictedProbability": 0.496424,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_1d72821d068b533dfb61d856b6a0631a",
+            "itemId": "itm_b4e3cba035ceb51076a5fff89d012d8b",
+            "predictedProbability": 0.079176,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.41724799999999995
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_6822f03919e3c7cdb0aff82a86f1cceb",
+            "itemId": "itm_500acdba61dcf76a04333eede1ef387e",
+            "predictedProbability": 0.048064,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.44836
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_5b5bd3a8ad834e5c4771f94c9294f84d",
+            "itemId": "itm_22f540dcc76716be62747203247fdaa8",
+            "predictedProbability": 0.041121,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.45530299999999996
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 5,
+            "rowId": "row_234124883119d6a033fc93277833b02a",
+            "itemId": "itm_7c65470f5623da31905d760c8fda410e",
+            "predictedProbability": 0.039398,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.457026
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 6,
+            "rowId": "row_08ad2a2b5cc53041226f2421ebe8edc1",
+            "itemId": "itm_a7ffa6cbccd99b6813cbea827859a56c",
+            "predictedProbability": 0.037208,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.45921599999999996
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 7,
+            "rowId": "row_9969d7c7de09892fb95da3b70cf34987",
+            "itemId": "itm_a5578130e2cf35a2c1805cfacaa89ee7",
+            "predictedProbability": 0.036131,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.46029299999999995
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 8,
+            "rowId": "row_4e5cb196a94ad2cbe18066bdd5abe1ee",
+            "itemId": "itm_b3dfa67696dd9bcae8f432146d27ad9c",
+            "predictedProbability": 0.033121,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.46330299999999996
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_2acdbe9adb66f77744e2f4ffcf6907dd",
+            "itemId": "itm_c9f357b4d8be1c0275813fc11ca7c2cc",
+            "predictedProbability": 0.031004,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.46542
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 10,
+            "rowId": "row_02993a48a7ecf23fd9ea49b6c583cfcd",
+            "itemId": "itm_f0ca7985051f6b96e292f0fcc9f83bdb",
+            "predictedProbability": 0.027728,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.468696
+          }
+        ]
+      },
+      {
+        "eventId": "evt_026c485936d7fb727fb6a32cbc73f137",
+        "userId": "usr_0aaf59b09054034005b3a21d544ed460",
+        "timestamp": 1737936000,
+        "maxProbability": 0.444504,
+        "minProbability": 0.031414,
+        "spreadMargin": 0.41309,
+        "topCandidateMargin": 0.22609400000000002,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_209bdfbf05af1d78307b6bbd122f7943",
+            "itemId": "itm_903be47489a67d9adc56680f50d22ccf",
+            "predictedProbability": 0.444504,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 2,
+            "rowId": "row_331018e10de1671977a115aeddf11ee2",
+            "itemId": "itm_13038199d17abae37fd7ba0807243cec",
+            "predictedProbability": 0.21841,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.22609400000000002
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_ccc784c4384f6594166f24a4b2560de3",
+            "itemId": "itm_8bc559a94cea801b991db22f01cbac24",
+            "predictedProbability": 0.141799,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.302705
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_85cd03b886ca379fc9b68228c835e7e7",
+            "itemId": "itm_bbc3b71680e91be4650aaf1321f20f11",
+            "predictedProbability": 0.09159,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.352914
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 5,
+            "rowId": "row_ef0d9f03cd9d07d7f830e2da93b6a412",
+            "itemId": "itm_2f68165a294b0d7d6503dbfdbecc025a",
+            "predictedProbability": 0.075976,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.368528
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_21fdc62009e1ade80f9c3edd03959ad1",
+            "itemId": "itm_052f4f8dbd55ca4c7649ff7f946c1617",
+            "predictedProbability": 0.057913,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.386591
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_137aec24b8521ae9587f85ed1bd5091c",
+            "itemId": "itm_f03bdd734cb589fa3601f5d8db151c17",
+            "predictedProbability": 0.045693,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.398811
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 8,
+            "rowId": "row_820bf409140f9b92e719dceecdf1d842",
+            "itemId": "itm_322b3ed4f9e06ebc69494a4230bdcda8",
+            "predictedProbability": 0.034894,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.40961000000000003
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 9,
+            "rowId": "row_8af518bb1066b2f72656e1eb2ea4debd",
+            "itemId": "itm_8e40afe457b73332bb9042fd255cd889",
+            "predictedProbability": 0.033053,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.411451
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_ecfa0c5e0cd094e68240f94f3db4a531",
+            "itemId": "itm_8d00d5591ee374a5cb84573109ec453c",
+            "predictedProbability": 0.031414,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.41309
+          }
+        ]
+      },
+      {
+        "eventId": "evt_3ed5cea12e119a9bf454be79dac04f18",
+        "userId": "usr_8e42fbaa7c7b27213aedec07e0fe76b6",
+        "timestamp": 1737936000,
+        "maxProbability": 0.343951,
+        "minProbability": 0.033709,
+        "spreadMargin": 0.310242,
+        "topCandidateMargin": 0.10617000000000001,
+        "candidates": [
+          {
+            "positionIndex": 8,
+            "rankInSlate": 1,
+            "rowId": "row_2574b043a99b24453ad34048144b999f",
+            "itemId": "itm_0e4d6e5c7cc889cf3c16b76d1055a2c1",
+            "predictedProbability": 0.343951,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 2,
+            "rowId": "row_d9bbfe816cd1ad5272190223e9785d48",
+            "itemId": "itm_fe2ed8a58de55df5304a38bdf234ea95",
+            "predictedProbability": 0.237781,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.10617000000000001
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 3,
+            "rowId": "row_ffa8c4ec628d94c6464601070a687775",
+            "itemId": "itm_d8f2dc94e11ee47aae10f35a5abe84ac",
+            "predictedProbability": 0.201883,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.142068
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 4,
+            "rowId": "row_990a55d587b31e392509c226e98c068d",
+            "itemId": "itm_66d5d72f3bad92c99d032feb38e26fa8",
+            "predictedProbability": 0.095756,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.248195
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_1de29f58e555289e2266a020ef213041",
+            "itemId": "itm_e4f5123834aa5b42cc2ea01e26fd2841",
+            "predictedProbability": 0.059471,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.28448
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 6,
+            "rowId": "row_34b2264fecdc11b01fae0a2e48f1edae",
+            "itemId": "itm_8054073a5b0adc3302a6425cc7c1c8c9",
+            "predictedProbability": 0.046147,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.297804
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 7,
+            "rowId": "row_70ab9dccd6e014f2c51670524c289ea6",
+            "itemId": "itm_b24bd8d2558d2c0d3139dc0d73bcc808",
+            "predictedProbability": 0.04336,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.300591
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_81afbecc1c370584041222e7ac2ea1a6",
+            "itemId": "itm_0cf3359714e114b93b9383a4bbc11c32",
+            "predictedProbability": 0.042203,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.301748
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 9,
+            "rowId": "row_9f334f631e68f293308227b705df0b8a",
+            "itemId": "itm_3d6d881f56a33e3b6e5a8b76df00e4a2",
+            "predictedProbability": 0.041019,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.302932
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 10,
+            "rowId": "row_7695b38a2e1075544ac955f4ae3c6d35",
+            "itemId": "itm_6eb2fe8ffce8697a197b2a30448e5177",
+            "predictedProbability": 0.033709,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.310242
+          }
+        ]
+      },
+      {
+        "eventId": "evt_6c47d22ac6d592d721c7fe492e3bd421",
+        "userId": "usr_1e3d0a3b4199141fd5ca7dc54434e6c4",
+        "timestamp": 1737936000,
+        "maxProbability": 0.301204,
+        "minProbability": 0.036123,
+        "spreadMargin": 0.265081,
+        "topCandidateMargin": 0.22486100000000003,
+        "candidates": [
+          {
+            "positionIndex": 2,
+            "rankInSlate": 1,
+            "rowId": "row_092fee595404d9a7a5ee5139c1b9b143",
+            "itemId": "itm_b565045c82734a7e16ca56e7bb908da0",
+            "predictedProbability": 0.301204,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 2,
+            "rowId": "row_41ab1a0c5dfdcad56ee4746f3b33caed",
+            "itemId": "itm_e0220c417990e8432c6742efd5491b7a",
+            "predictedProbability": 0.076343,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.22486100000000003
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 3,
+            "rowId": "row_8284036ec435b45b547e9c030b09e7c7",
+            "itemId": "itm_83362b80b218fbf2b4566a1bdc08472a",
+            "predictedProbability": 0.065172,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.23603200000000002
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 4,
+            "rowId": "row_2c799011c006596626bf82145a1cf1a8",
+            "itemId": "itm_d9c1f59a78daebd061f7f6b9185f73e5",
+            "predictedProbability": 0.064629,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.23657500000000004
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 5,
+            "rowId": "row_b5bc5d7b155cb01f9494a2f7fdb7d792",
+            "itemId": "itm_1a64e5bb01382b03ed1b18be4811aa12",
+            "predictedProbability": 0.056394,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.24481000000000003
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_5f54e1d7d1bbdafbf800d1ca23964eb2",
+            "itemId": "itm_b761e10f6cf3df845ae9b0e3731b72c1",
+            "predictedProbability": 0.050839,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.250365
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 7,
+            "rowId": "row_1708887a2ed2143af609438e4a2d0a66",
+            "itemId": "itm_219e19c58c7e2a37053c20f4d778c65b",
+            "predictedProbability": 0.04735,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.253854
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 8,
+            "rowId": "row_29885ef2f26a4fda7f82493de235297a",
+            "itemId": "itm_5e1f324dfdfef42cf44860f347638f4a",
+            "predictedProbability": 0.042288,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.25891600000000004
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 9,
+            "rowId": "row_c534f2e19f588a54a00c8cdc8db1a03c",
+            "itemId": "itm_8bde70c3b2141360ce2db6dddb46c689",
+            "predictedProbability": 0.039066,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.26213800000000004
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_6705b5ed7eb26dd05cbd1ec0db49e669",
+            "itemId": "itm_9c9d9060beabaaadcce0e2cf58249f88",
+            "predictedProbability": 0.036123,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.265081
+          }
+        ]
+      },
+      {
+        "eventId": "evt_41282fd08227bbbb59dce1fa9af288bf",
+        "userId": "usr_4591d8bad4e39c10c8c28107ccf5120e",
+        "timestamp": 1737936000,
+        "maxProbability": 0.31927,
+        "minProbability": 0.033596,
+        "spreadMargin": 0.285674,
+        "topCandidateMargin": 0.129356,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_56310eb3d0022caa04c52467d3df1894",
+            "itemId": "itm_96fe7b41100b7e8f5ff9c0fa157388d0",
+            "predictedProbability": 0.31927,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 2,
+            "rowId": "row_eb4264e9d2cee4e107d854b626fd0960",
+            "itemId": "itm_eceff53e49365eab33dfa8e61bec0a1e",
+            "predictedProbability": 0.189914,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.129356
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_40ff03b3c490afc9921aa465c9e4065c",
+            "itemId": "itm_14880ef801bebd58aa841c5f4a9e8247",
+            "predictedProbability": 0.068098,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.251172
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 4,
+            "rowId": "row_6459eb38793659838fceec5208cd5cc8",
+            "itemId": "itm_2a871287f3f468eb4b68b73297f04c52",
+            "predictedProbability": 0.061109,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.258161
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_1a3afba0ca87bdf06adfb72c105a05bd",
+            "itemId": "itm_17938c6fb48fd718c989dedae8b076df",
+            "predictedProbability": 0.052689,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.266581
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 6,
+            "rowId": "row_a671374b61b52e9169c10153f4398d57",
+            "itemId": "itm_8b4ab729978e8ccddd13076b12049227",
+            "predictedProbability": 0.043529,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.275741
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 7,
+            "rowId": "row_09dfb62f9b3747ac01468fd6c8fedca0",
+            "itemId": "itm_8b292fca8efc16afef2e3a9fe7fb96ec",
+            "predictedProbability": 0.040483,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.278787
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_b2e2c82a0a034ee913b3bd73fb38ff0a",
+            "itemId": "itm_4385e19b22d0e5fedc6f9824ba1c8ac3",
+            "predictedProbability": 0.040026,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.279244
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 9,
+            "rowId": "row_7a0c73574a5906e31bbffe77a3cb6831",
+            "itemId": "itm_d5316303d053050bb9ee9760cdfc5d01",
+            "predictedProbability": 0.034936,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.284334
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 10,
+            "rowId": "row_df0e1c8263ea122b6b82c04c7e060c07",
+            "itemId": "itm_2ef596645143ce26e91b14b09ca34570",
+            "predictedProbability": 0.033596,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.285674
+          }
+        ]
+      },
+      {
+        "eventId": "evt_3758a2e956b1ad161b9f7f5717235690",
+        "userId": "usr_84679978edd31b578f6de8b5df09489f",
+        "timestamp": 1737936000,
+        "maxProbability": 0.571659,
+        "minProbability": 0.03306,
+        "spreadMargin": 0.538599,
+        "topCandidateMargin": 0.443426,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_1b3e8627286c6bb3d16b2a089d4214d0",
+            "itemId": "itm_824af894a06c825ae2170cf2c91f7854",
+            "predictedProbability": 0.571659,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 2,
+            "rowId": "row_a658b6c1a900e4f9a0f2246e7d031c85",
+            "itemId": "itm_5e79ae99ef4c67c7fa14867ecd054b22",
+            "predictedProbability": 0.128233,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.443426
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_5bf720826f38eb9b6a7f0e69842a3948",
+            "itemId": "itm_073e20dfdb624fc81563f36a9197c43c",
+            "predictedProbability": 0.071415,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.500244
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_179fe1c88a040e045ea0a16ecf5ef453",
+            "itemId": "itm_45e8572b9fa0627f1ec5f492b67e8c77",
+            "predictedProbability": 0.054822,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.516837
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 5,
+            "rowId": "row_858a860d9bbe7c15d5203ae6d14fdfb7",
+            "itemId": "itm_de21ef81f49ffadc754b438ae09537cb",
+            "predictedProbability": 0.050186,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5214730000000001
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 6,
+            "rowId": "row_8554ce2d289218705eb9193c13c6df8d",
+            "itemId": "itm_4b3e27c00b89b947921dd58da8690352",
+            "predictedProbability": 0.04647,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.525189
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_0843723afabc8d6d9c9398e2ecc0629d",
+            "itemId": "itm_d29edd6220a2bb34a64ee2be34216b3f",
+            "predictedProbability": 0.039481,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.532178
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_5bcbefc58f1e054c7d700ba4b665b0b8",
+            "itemId": "itm_fa24b496930d1dc6ebbfc01354d32b51",
+            "predictedProbability": 0.036882,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5347770000000001
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 9,
+            "rowId": "row_9d3222dccf0682784837bd580ba1f6c6",
+            "itemId": "itm_fb2280ad6df70a38fe9c270389371adb",
+            "predictedProbability": 0.033468,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5381910000000001
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 10,
+            "rowId": "row_973a98759833639001e3d1d4545c6759",
+            "itemId": "itm_0b8003830fbd3752914694af90612854",
+            "predictedProbability": 0.03306,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.538599
+          }
+        ]
+      },
+      {
+        "eventId": "evt_96e627de60a5b5a1e96f870c0fa033ab",
+        "userId": "usr_d68b782131b47584bfe00cdd9c94a71c",
+        "timestamp": 1737936000,
+        "maxProbability": 0.170843,
+        "minProbability": 0.039119,
+        "spreadMargin": 0.131724,
+        "topCandidateMargin": 0.047649,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_dbc390cb3e0000f5226f4ef7e76fd45f",
+            "itemId": "itm_324da81e48f91ab7d1f649e5d02cf3ff",
+            "predictedProbability": 0.170843,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 2,
+            "rowId": "row_e01e45a92ba9f342e57b8df1d7d46ff0",
+            "itemId": "itm_1937271df3c9a8c3bb79ee822bf2734c",
+            "predictedProbability": 0.123194,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.047649
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_95b73ca9e49232ff7969ba0de11f0aaa",
+            "itemId": "itm_3ada06a1929d03069793b87f6aaee9f1",
+            "predictedProbability": 0.097848,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.07299499999999999
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_5ce6fc53e362d8dd990b4c0b0d13c9ea",
+            "itemId": "itm_1edfe67b1d902f6371bd4220433301a0",
+            "predictedProbability": 0.086691,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.08415199999999999
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_eab5449e5826b5ab2047174d24271575",
+            "itemId": "itm_bf4f87216d12ea372102183822c5012c",
+            "predictedProbability": 0.086665,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.08417799999999999
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 6,
+            "rowId": "row_6e2696a21336a577df981f725a53484e",
+            "itemId": "itm_0ba1e69a011ad5f7d9e5e984e1737a92",
+            "predictedProbability": 0.069888,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.10095499999999999
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 7,
+            "rowId": "row_838f37d3ee173fa0856a9978ffeacebd",
+            "itemId": "itm_ffac7ca5c808c6d905ee82481718bf16",
+            "predictedProbability": 0.047907,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.12293599999999999
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_f0369bf652e434b30c6cff72521f3d14",
+            "itemId": "itm_e9e3ebd5f0e76865df5f9d785d462e23",
+            "predictedProbability": 0.047014,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.123829
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_04ffa86415e2be177c86358ae823bc8b",
+            "itemId": "itm_6ce24200b0e894564aa129ffa0b908b2",
+            "predictedProbability": 0.043532,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.127311
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_eb2016bf2541eb19ecb924dee0c4708b",
+            "itemId": "itm_fa58c256830db54d7d803281898c345f",
+            "predictedProbability": 0.039119,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.131724
+          }
+        ]
+      },
+      {
+        "eventId": "evt_9e5161867fdb0d064a2fbb48a5c28462",
+        "userId": "usr_fc1c9e998b06e3d25c18112b12deeeda",
+        "timestamp": 1737936000,
+        "maxProbability": 0.207576,
+        "minProbability": 0.024752,
+        "spreadMargin": 0.18282400000000001,
+        "topCandidateMargin": 0.03742900000000002,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_21c7c382decc703fcd7bfce140a45ed6",
+            "itemId": "itm_23f9e56070d7ebaa3fc1f04bd75ab5ce",
+            "predictedProbability": 0.207576,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_7c62e052250448a4a17ac1ab6cb5e24f",
+            "itemId": "itm_ecabc640b2f6ab56ccd51aee2b232713",
+            "predictedProbability": 0.170147,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03742900000000002
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 3,
+            "rowId": "row_45a3591d2fe4f61506bdbcc30de7e58c",
+            "itemId": "itm_5bc8adb1140a428f4ca04408e81e21e1",
+            "predictedProbability": 0.169547,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.03802900000000001
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 4,
+            "rowId": "row_00e6b3a89d312057d5b8d9658aeae565",
+            "itemId": "itm_48975350bb510f04118c29b0920688ec",
+            "predictedProbability": 0.084488,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.12308800000000002
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 5,
+            "rowId": "row_02ce23c6954b404db28da6ebc8302a85",
+            "itemId": "itm_a7bbade808d5e6f4ec31e63a1f28c7b2",
+            "predictedProbability": 0.081432,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.126144
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 6,
+            "rowId": "row_41d447ce1312e9959e8c64f39648bada",
+            "itemId": "itm_a657ca76e0733c2b4ef3c618d125877a",
+            "predictedProbability": 0.048905,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.158671
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 7,
+            "rowId": "row_022105993bff3d75f49addd5cf4955e6",
+            "itemId": "itm_b4f62b7a864cbe57dffa73f7b0e60c2c",
+            "predictedProbability": 0.044402,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.163174
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_ef29f62d15f00a809d6eb3ecca47a78a",
+            "itemId": "itm_6f409f70a70fdb93dd436bb53deb4af1",
+            "predictedProbability": 0.042976,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.16460000000000002
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 9,
+            "rowId": "row_a416a9cee6e7aec8acd73ab60fbe640c",
+            "itemId": "itm_39c6d9e00eeed29b0f2850b85f3f2364",
+            "predictedProbability": 0.036561,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.171015
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_f0fc8d129c40417712bab354c3c4edf0",
+            "itemId": "itm_e1aaa1ebb097b5bb2441fff9ed960fd7",
+            "predictedProbability": 0.024752,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.18282400000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_023edae74753289cb0d6a430adaecf9b",
+        "userId": "usr_36d688a9341771a67cff8717373e111e",
+        "timestamp": 1737936000,
+        "maxProbability": 0.104949,
+        "minProbability": 0.025564,
+        "spreadMargin": 0.079385,
+        "topCandidateMargin": 0.041016,
+        "candidates": [
+          {
+            "positionIndex": 5,
+            "rankInSlate": 1,
+            "rowId": "row_948ebed816734758ddd87bbe4b20f6d3",
+            "itemId": "itm_8a9a350d672f5c9d9ea3574792650be6",
+            "predictedProbability": 0.104949,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 2,
+            "rowId": "row_6b89bd41dc533bc28baa9f60881fc84d",
+            "itemId": "itm_38b0e85994bd53b10d73dcca9810a52c",
+            "predictedProbability": 0.063933,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.041016
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_f4b19f32c419b39259f4e83bc04ff562",
+            "itemId": "itm_34b7377280cd361392ec007455ed08c0",
+            "predictedProbability": 0.046974,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.057975
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_15ea5e99029b8c90b3a4d78f579e1602",
+            "itemId": "itm_cf96a25e8c4986b3076b87cf723907b3",
+            "predictedProbability": 0.045064,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.059885
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 5,
+            "rowId": "row_c1069094f00628332b9dc07754d830e3",
+            "itemId": "itm_f1d2657b11669afc6fd663c88a26b1ab",
+            "predictedProbability": 0.043462,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.061487
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 6,
+            "rowId": "row_401e65ec95de2fa7491623430bd98bb6",
+            "itemId": "itm_4955e4332590abf4a4a584d43b0b01a4",
+            "predictedProbability": 0.042279,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.06267
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_1aae0e19d6561279c0eb696476ed0b4d",
+            "itemId": "itm_9168146ae2649a81bb9c4f7c709dc33c",
+            "predictedProbability": 0.039566,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.065383
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_bf86030e476c68c51286ae736d51025d",
+            "itemId": "itm_2dd5f6efe38ecac1a7f6b7e00334fa03",
+            "predictedProbability": 0.039501,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.065448
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 9,
+            "rowId": "row_7e5431d71f1279ee171fe932a64c18b1",
+            "itemId": "itm_10a816228f82561a9802395a26d165d7",
+            "predictedProbability": 0.028228,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.076721
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 10,
+            "rowId": "row_93f9fc034cd6a86f0980fb0cc43d30fc",
+            "itemId": "itm_4ec3d7f3333aa7c2e9f98cf322998363",
+            "predictedProbability": 0.025564,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.079385
+          }
+        ]
+      },
+      {
+        "eventId": "evt_5d9be1b57ed20a02703e8bd6d7763324",
+        "userId": "usr_fdf6cb97ea35cce8a9657edd9315b9fb",
+        "timestamp": 1737936000,
+        "maxProbability": 0.64135,
+        "minProbability": 0.025819,
+        "spreadMargin": 0.6155309999999999,
+        "topCandidateMargin": 0.49717599999999995,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_c885bd0ad9e660e73c3b1a4a321f9806",
+            "itemId": "itm_7c76735d66a7a7a66d3aaca1a68254ec",
+            "predictedProbability": 0.64135,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 2,
+            "rowId": "row_9f0f53c86caed68fb816b85420c0e1d5",
+            "itemId": "itm_19b0c932e255648c2695b4bf22a2aeae",
+            "predictedProbability": 0.144174,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.49717599999999995
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 3,
+            "rowId": "row_fcc07e0cc2bca3fae661e4d1d94c2de1",
+            "itemId": "itm_ea9a4abe97de4875a317602c7fab3701",
+            "predictedProbability": 0.089877,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.551473
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 4,
+            "rowId": "row_f17a495ca867f678c9625e4265fb084e",
+            "itemId": "itm_24550eaccb20b368df9344b5597f2c8c",
+            "predictedProbability": 0.086766,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.554584
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 5,
+            "rowId": "row_2c800413a6811754f15bf75143121012",
+            "itemId": "itm_e50ed766521ebebcf352fd4639dead8a",
+            "predictedProbability": 0.081968,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5593819999999999
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_20edc31bddc6c10b549a83c73ce332f4",
+            "itemId": "itm_6be687633fdeb24bbacb9a992e1a4987",
+            "predictedProbability": 0.053027,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5883229999999999
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_f11059e77d5e7a9abf55651315ab3fc7",
+            "itemId": "itm_8dfc16f139d2a6e36f9439ddccdde585",
+            "predictedProbability": 0.046146,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.595204
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 8,
+            "rowId": "row_21a4db3c02373533e273021a4d2a2fe5",
+            "itemId": "itm_2da77e6be662c2b1cfc3379712c4434a",
+            "predictedProbability": 0.037612,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.603738
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 9,
+            "rowId": "row_af823ce3468e6c062885e072b0a19bc9",
+            "itemId": "itm_ba01e11cc3efa08d7c208f8628cd9181",
+            "predictedProbability": 0.033285,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.608065
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 10,
+            "rowId": "row_a63e803ca0aa321b259d497cd8c2b395",
+            "itemId": "itm_7c8b2c7cc8c8109ef5f326efa0323904",
+            "predictedProbability": 0.025819,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.6155309999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_3aa3e09128483f5706f032e064eed37a",
+        "userId": "usr_e66f90dddf0e15b15f0f3dd8f9eb5a38",
+        "timestamp": 1737936000,
+        "maxProbability": 0.424532,
+        "minProbability": 0.037074,
+        "spreadMargin": 0.387458,
+        "topCandidateMargin": 0.267994,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_94d61c6cbf36c36d070fd83f6d7d4c2d",
+            "itemId": "itm_604b9f1a60a8fd19fa06d055e637b00a",
+            "predictedProbability": 0.424532,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 2,
+            "rowId": "row_4fd852936de6f27cf2a97484b514a52c",
+            "itemId": "itm_2789d36e48fbc3b55c06ccca9cdfb896",
+            "predictedProbability": 0.156538,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.267994
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 3,
+            "rowId": "row_27f767d2abcbcc4c61a4490602f453b3",
+            "itemId": "itm_ec012ce3f935255a399dc65f799e9317",
+            "predictedProbability": 0.117367,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.307165
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 4,
+            "rowId": "row_1fb2e5d52197c6c7ae67b890de929c42",
+            "itemId": "itm_71df55a5bbeb7130e4b16979ff91edc1",
+            "predictedProbability": 0.093716,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.330816
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_2bb2cff8ff3665f49db6accf99d9e068",
+            "itemId": "itm_64470da3c7324196058612f1f9a601ee",
+            "predictedProbability": 0.066738,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.357794
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_3c48fbbf817fee949d58d78d9274547e",
+            "itemId": "itm_71541c05e2ea11924c3744d20db1fa97",
+            "predictedProbability": 0.057852,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.36668
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 7,
+            "rowId": "row_b7514825d9ef729cfe1648470db421e1",
+            "itemId": "itm_28d20d5a2dd1c0f5069de2d0f5161526",
+            "predictedProbability": 0.05545,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.369082
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 8,
+            "rowId": "row_5b9d1aafff1907ef53e80a701a07a613",
+            "itemId": "itm_9d8468291f87b2e0e657f8c7bbeb7a39",
+            "predictedProbability": 0.042763,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.381769
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 9,
+            "rowId": "row_65debecf7e625412881651c21f2cbe0d",
+            "itemId": "itm_ae66f76e86f62b44cc10a48707e5dc24",
+            "predictedProbability": 0.039053,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.385479
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 10,
+            "rowId": "row_0fece15ae5f72a4e3fe3dcb17bfab5c7",
+            "itemId": "itm_482d12390bc5ffe95beb7bb7d034332c",
+            "predictedProbability": 0.037074,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.387458
+          }
+        ]
+      },
+      {
+        "eventId": "evt_55940feb8dfa2641e427a404e562681f",
+        "userId": "usr_7f875633d41304bb21415da00a3f3808",
+        "timestamp": 1737936000,
+        "maxProbability": 0.58723,
+        "minProbability": 0.030901,
+        "spreadMargin": 0.5563290000000001,
+        "topCandidateMargin": 0.488016,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_83c3773063c8719b95b015a75b8917b8",
+            "itemId": "itm_f1591a4c8fbb1e1a9a8c134a10210670",
+            "predictedProbability": 0.58723,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 2,
+            "rowId": "row_509045c262af4d6c868c7d47967bfa40",
+            "itemId": "itm_b0bcf1783a8a5b7855cfda33257150a3",
+            "predictedProbability": 0.099214,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.488016
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_963a3377ed8e058b49621ee5d0738f01",
+            "itemId": "itm_8768595f65f12c9597da2d5d7ca623a7",
+            "predictedProbability": 0.059016,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5282140000000001
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 4,
+            "rowId": "row_6fa81698ccef93e7ba2e35303df0f202",
+            "itemId": "itm_4558f1ad8f3200811555a43cf3649b32",
+            "predictedProbability": 0.057701,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.529529
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_aa631170848bb3d43a9193f248542a58",
+            "itemId": "itm_c5bbc957311653e4f056760901e2b6f8",
+            "predictedProbability": 0.052504,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.534726
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 6,
+            "rowId": "row_2478a19221105828e0c2af80321756bf",
+            "itemId": "itm_fd8b9b620c94b78fe3c7aada35690836",
+            "predictedProbability": 0.05069,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.53654
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 7,
+            "rowId": "row_d11e153a7beb0c73662a5dfb566c361e",
+            "itemId": "itm_fa5d83d1c2469105aea2045ee2dd2d7b",
+            "predictedProbability": 0.037828,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5494020000000001
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 8,
+            "rowId": "row_b1754b86545893268bbf5f2af52b8839",
+            "itemId": "itm_9c7224b7ff37f479819c51b656381db0",
+            "predictedProbability": 0.034796,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.552434
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 9,
+            "rowId": "row_b4929833263241c2cc9de22f10a0b5d6",
+            "itemId": "itm_2dece136ddba276849778d60aa4cafe7",
+            "predictedProbability": 0.034738,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.552492
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 10,
+            "rowId": "row_43afe760b3361cb9d4e0cafba4f0e52e",
+            "itemId": "itm_09b9a8ee4d95c52a2135419ab517069b",
+            "predictedProbability": 0.030901,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5563290000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_f7165ce460f61a0a0d26de4e2f891fa1",
+        "userId": "usr_5347c51adb5d3b8662afaac66b0027b6",
+        "timestamp": 1737936000,
+        "maxProbability": 0.108529,
+        "minProbability": 0.029263,
+        "spreadMargin": 0.079266,
+        "topCandidateMargin": 0.013072,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_3d77a6a6b823d18390cb76cefb9a7bdb",
+            "itemId": "itm_9ba0b4dcb9a4e2117a7e98af31a257ca",
+            "predictedProbability": 0.108529,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 2,
+            "rowId": "row_eacfe3c96458ff3d4fcdfe831b3326b1",
+            "itemId": "itm_b71747dca9595ad34eb0ce13000c16ec",
+            "predictedProbability": 0.095457,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.013072
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 3,
+            "rowId": "row_5d222e33d7b2838a053c8f362affa03f",
+            "itemId": "itm_782d9921bcfcdd8b05e42aaa9f070127",
+            "predictedProbability": 0.086956,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.021572999999999995
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 4,
+            "rowId": "row_7e9e08123742a67cd84c66340269b318",
+            "itemId": "itm_fc1df9f8ce044d732d2e32b112e40b17",
+            "predictedProbability": 0.078503,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.030025999999999997
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 5,
+            "rowId": "row_f048cb8f7152922d2c2b9b24ef9454eb",
+            "itemId": "itm_d1bcc4559913ad3b2016d0a1db17b08e",
+            "predictedProbability": 0.075122,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.033407000000000006
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 6,
+            "rowId": "row_ea54e090b2a15db268a79729f20c4ce6",
+            "itemId": "itm_e207dde06a8f6cd5470f09573f871e33",
+            "predictedProbability": 0.04196,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.066569
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_a51779c0e61692071b4202a06bd0eae8",
+            "itemId": "itm_8fbb5da66cf3f184eed7afbf1ad99e2d",
+            "predictedProbability": 0.041085,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.067444
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 8,
+            "rowId": "row_360e4bf472840ddcb67d45e2aecd073b",
+            "itemId": "itm_69f349c57cf45d43ba65cca42f550108",
+            "predictedProbability": 0.03987,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.068659
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 9,
+            "rowId": "row_944d006c74eace3f3d1db5350ea814ef",
+            "itemId": "itm_e5e1add84c2da438d4ba992940d52410",
+            "predictedProbability": 0.032601,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.075928
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 10,
+            "rowId": "row_157ac0121dca2cdb1552d81ffadbba9e",
+            "itemId": "itm_de56b787ca59d2d0e0ec2ae3a0099227",
+            "predictedProbability": 0.029263,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.079266
+          }
+        ]
+      },
+      {
+        "eventId": "evt_98368ff9d1b2bea9ecd8e8ca62577590",
+        "userId": "usr_6eb5095a6c3d996491401855798f6c31",
+        "timestamp": 1737936000,
+        "maxProbability": 0.694463,
+        "minProbability": 0.027813,
+        "spreadMargin": 0.6666500000000001,
+        "topCandidateMargin": 0.5681010000000001,
+        "candidates": [
+          {
+            "positionIndex": 4,
+            "rankInSlate": 1,
+            "rowId": "row_79c4c4a2b3bf619accb46a82fa966d0f",
+            "itemId": "itm_27583915d0f278fc92465c8663bf3259",
+            "predictedProbability": 0.694463,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 2,
+            "rowId": "row_1e8e9029aa65a4551d459ae6144e52a3",
+            "itemId": "itm_aaea5f39d32b508cce36d181b19cfee7",
+            "predictedProbability": 0.126362,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5681010000000001
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 3,
+            "rowId": "row_5e48a6b1602c5532e6413ed2af502f65",
+            "itemId": "itm_34dd12216812b41cacd100d0407f555e",
+            "predictedProbability": 0.096213,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5982500000000001
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 4,
+            "rowId": "row_a9662bdea9046535fa7c05f5176fd70b",
+            "itemId": "itm_f8e4d0b06c16b2298cc414a917ac8eae",
+            "predictedProbability": 0.087488,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.606975
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_382f05ea69d787755c020335bacc040b",
+            "itemId": "itm_8b8b8135a0be7fe9a52f415a56c18c61",
+            "predictedProbability": 0.05947,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.634993
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 6,
+            "rowId": "row_359e7c80527aea82de6f07027c1bbd82",
+            "itemId": "itm_bfaa8d0625290a0d5b75403d241f87a9",
+            "predictedProbability": 0.045759,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.6487040000000001
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_feed274c0e189b3d1239b685826400f6",
+            "itemId": "itm_4047fa4766616e894903b949a5918d33",
+            "predictedProbability": 0.037596,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.6568670000000001
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 8,
+            "rowId": "row_9dcf549d64e7b974d7bf35176fe90887",
+            "itemId": "itm_43d127d1fc516b10785b58f0bcf9877d",
+            "predictedProbability": 0.037152,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.6573110000000001
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_2f7d09bc20727c87b5fc16b3ca303f93",
+            "itemId": "itm_fad83395fa59348b072667ef5471602e",
+            "predictedProbability": 0.032474,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.661989
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 10,
+            "rowId": "row_0243e5b80b0b0be1da30e8a7618eead5",
+            "itemId": "itm_4f58171449f93d1a6c8aa8844f500a9d",
+            "predictedProbability": 0.027813,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.6666500000000001
+          }
+        ]
+      },
+      {
+        "eventId": "evt_7652014445a50c8ca018fb67adfb5ef2",
+        "userId": "usr_0c9ee06b209eeec32f7587840d85fe8f",
+        "timestamp": 1737936000,
+        "maxProbability": 0.579889,
+        "minProbability": 0.03002,
+        "spreadMargin": 0.5498689999999999,
+        "topCandidateMargin": 0.45609,
+        "candidates": [
+          {
+            "positionIndex": 2,
+            "rankInSlate": 1,
+            "rowId": "row_741aeb3ef7007e3046fc2bbe0a8ba597",
+            "itemId": "itm_9bee11b073c06993b1a7a8bbbbcb2135",
+            "predictedProbability": 0.579889,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 2,
+            "rowId": "row_59df355e3b50e4b1d53e0ad9c3c3dc78",
+            "itemId": "itm_a56705d2b2307972b9b6f05aac0c0835",
+            "predictedProbability": 0.123799,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.45609
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 3,
+            "rowId": "row_aabcef2f53d1adb845eacd8f2711cf78",
+            "itemId": "itm_479728cf404deca41e2a30347752e060",
+            "predictedProbability": 0.079878,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.500011
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 4,
+            "rowId": "row_18c1b1222b2ce1d5a4e1dca17a785f18",
+            "itemId": "itm_12fd1e85c823fedffd41f794e4e9e39c",
+            "predictedProbability": 0.069808,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.510081
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_d7081b533a963201f25259ac6661e956",
+            "itemId": "itm_a2e1848f23805004aefdfe981bd396e0",
+            "predictedProbability": 0.050986,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.528903
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_a080b55deeaeba86b01ce28b0dd9e2ce",
+            "itemId": "itm_a9722b3093580ee0f09c6d70fc9c6e67",
+            "predictedProbability": 0.048294,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.531595
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 7,
+            "rowId": "row_28782ffdbd068581fb04cb5a98f9fd87",
+            "itemId": "itm_af121c31907092d7e8f281a6d6c30a7c",
+            "predictedProbability": 0.047343,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.532546
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_2a865ecbb9f35e56338e4eba5e552392",
+            "itemId": "itm_fc9f1585adb04d61ab565b4afded403a",
+            "predictedProbability": 0.042026,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.537863
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 9,
+            "rowId": "row_3d6f897378e5358b1a5a407c4c0282c7",
+            "itemId": "itm_41d54460c9a3e220cae9071e2e475c82",
+            "predictedProbability": 0.035978,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.543911
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_749d6a0e6d40ec523ecddad99964f7bb",
+            "itemId": "itm_254fe66c9b62b0ff4d916ee291ffa80e",
+            "predictedProbability": 0.03002,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.5498689999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_c7d9491d61873689266114e3cfae6742",
+        "userId": "usr_a339be4407011fae61f3c849e63fcd46",
+        "timestamp": 1737936060,
+        "maxProbability": 0.134096,
+        "minProbability": 0.032507,
+        "spreadMargin": 0.10158899999999998,
+        "topCandidateMargin": 0.022851999999999997,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_85e3243076c420a95b4a70031f4ee8df",
+            "itemId": "itm_532a02af1eae36c3d13fa97a47d3c999",
+            "predictedProbability": 0.134096,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_96d0b2a95dea0e027a3aaac58ea523ac",
+            "itemId": "itm_559f63aec76def429c51bf4592ca240a",
+            "predictedProbability": 0.111244,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.022851999999999997
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 3,
+            "rowId": "row_b15da826f1323ab62f94a429123e2fa7",
+            "itemId": "itm_7ec0575ebe8abf013e14565472f3826a",
+            "predictedProbability": 0.07231,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.061785999999999994
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 4,
+            "rowId": "row_a41a7024888fed396bb3480e5d6f411e",
+            "itemId": "itm_6bde24ccb47069dccb9b73f02c462f4e",
+            "predictedProbability": 0.071745,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.06235099999999999
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 5,
+            "rowId": "row_3382877288da04fde5ef98cfc5f76e3d",
+            "itemId": "itm_2ef8dc990679c232a0f7f932dd2e59df",
+            "predictedProbability": 0.061956,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.07214
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 6,
+            "rowId": "row_27f21390c8445cee240ead7465df3b9f",
+            "itemId": "itm_fa57e1211cd4a6169ac9cdd399fcff9c",
+            "predictedProbability": 0.061593,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.07250299999999998
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 7,
+            "rowId": "row_bd9c9b59afa7d07e3c920014144ee9ef",
+            "itemId": "itm_bb6c8c9b3f310ada10be74b6c724fb3d",
+            "predictedProbability": 0.061529,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.07256699999999999
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_429c37b70c6e9002759a328f3cb5ad6d",
+            "itemId": "itm_708b59565804653375c9b600bbab574d",
+            "predictedProbability": 0.041744,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.09235199999999999
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 9,
+            "rowId": "row_81c82c3f288e206bc2163c70d5988ae1",
+            "itemId": "itm_10b87a198392d342d38f5b7ace14eec6",
+            "predictedProbability": 0.038648,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.09544799999999999
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_911ba03f4c212cbb0e1be206b5713b42",
+            "itemId": "itm_03fafa9b04fc84a74946bf5a00086917",
+            "predictedProbability": 0.032507,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.10158899999999998
+          }
+        ]
+      },
+      {
+        "eventId": "evt_864b16d40d68aa8af40ecaa8cda9346c",
+        "userId": "usr_7c28ad357e14b02a862dc87e9fe74445",
+        "timestamp": 1737936060,
+        "maxProbability": 0.199159,
+        "minProbability": 0.027613,
+        "spreadMargin": 0.171546,
+        "topCandidateMargin": 0.113015,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_bd685c461961e2690432f682fa3560c9",
+            "itemId": "itm_11885c8a9f6d5ae6be0630d3d2ba7a48",
+            "predictedProbability": 0.199159,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 2,
+            "rowId": "row_12358333241c8af7674bdb841f27a410",
+            "itemId": "itm_07741bc89d1674961f76d2d89c26e598",
+            "predictedProbability": 0.086144,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.113015
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 3,
+            "rowId": "row_2374c5a16275dff0010489f0ca0766c5",
+            "itemId": "itm_acb358ef840b7e7ecda3fe7726e697d9",
+            "predictedProbability": 0.063183,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.13597599999999999
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 4,
+            "rowId": "row_6952c104919064497315cf2618fc737e",
+            "itemId": "itm_1c12dac48036a447adb0408f2296f19f",
+            "predictedProbability": 0.056127,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.143032
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 5,
+            "rowId": "row_8bfbb2b96ff5bb9c19902929fb93a59c",
+            "itemId": "itm_d0a1fa36c87eee0ca518d53a4d819b29",
+            "predictedProbability": 0.046806,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.15235300000000002
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 6,
+            "rowId": "row_9dda5f463c597b88dc0ef74357733ab7",
+            "itemId": "itm_1d8416c9e56ebfd4e0788f3f45c3fa66",
+            "predictedProbability": 0.045455,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.153704
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_39a5037cce0ffbbc03ce9c00beb0b97a",
+            "itemId": "itm_cb389274e0017c174007f17d62dd1589",
+            "predictedProbability": 0.044746,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.154413
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_b06368cceffd3a5dee8174a8c6250d94",
+            "itemId": "itm_ac3cc478efde267f51cdddaa63aa1b9c",
+            "predictedProbability": 0.030214,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.168945
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_9945dace2d2500cb2ae5bb3647b6efa0",
+            "itemId": "itm_4263a1bd4f3777a6c922445c4026dc81",
+            "predictedProbability": 0.027857,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.171302
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_cfcb90e9129970e233ea629b270929ae",
+            "itemId": "itm_c3ff79f9cadbc88c481e06210eaaa56d",
+            "predictedProbability": 0.027613,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.171546
+          }
+        ]
+      },
+      {
+        "eventId": "evt_be74764bdc69308ef460e9b5de1fa4ae",
+        "userId": "usr_a49679a659bd9f3b9f2a98e04a9297b1",
+        "timestamp": 1737936060,
+        "maxProbability": 0.744551,
+        "minProbability": 0.035954,
+        "spreadMargin": 0.7085969999999999,
+        "topCandidateMargin": 0.685817,
+        "candidates": [
+          {
+            "positionIndex": 3,
+            "rankInSlate": 1,
+            "rowId": "row_a579ccc24cdda2a76e85eb2ec3fbd8da",
+            "itemId": "itm_bba71191aace40635a9c37cfc5a945bd",
+            "predictedProbability": 0.744551,
+            "isRepeatItem": true,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 2,
+            "rowId": "row_80272e20b2e2140162864a9bc5b2399e",
+            "itemId": "itm_c5d81cdc423d3f5d78b649a1b017c83c",
+            "predictedProbability": 0.058734,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.685817
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 3,
+            "rowId": "row_fc7ec6ca1bf3f1df9664f17d8f7c04cf",
+            "itemId": "itm_2dc595a76e4ec25fc1e777e92b0d6b56",
+            "predictedProbability": 0.048201,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.6963499999999999
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 4,
+            "rowId": "row_d10cc61e638b9497b750ca5bab440782",
+            "itemId": "itm_e49ff606e5f4093a50e0859b96f3667c",
+            "predictedProbability": 0.044429,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.7001219999999999
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 5,
+            "rowId": "row_5f0563ce94fcf7d784dd370ecd7e8007",
+            "itemId": "itm_d64226c1c2a1ac48e226d6126567cd56",
+            "predictedProbability": 0.04203,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.702521
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 6,
+            "rowId": "row_9028acfc7a5bb893402f54dcf13266d0",
+            "itemId": "itm_91415ecfa500ab7b349b25424e980589",
+            "predictedProbability": 0.041184,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.703367
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 7,
+            "rowId": "row_6a93aba94d47c0c86e274821fc398723",
+            "itemId": "itm_006f3c9ebf473c8e43fb31db0f029998",
+            "predictedProbability": 0.038304,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.706247
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 8,
+            "rowId": "row_2165537d94de73ab196488951fd52772",
+            "itemId": "itm_83a7f98f5b42fbe7dafd15f709e35363",
+            "predictedProbability": 0.036756,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.707795
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 9,
+            "rowId": "row_805450861c9064c37cd546d3f1d10d9b",
+            "itemId": "itm_7d206487f21538d9fa8467a5f481e4c2",
+            "predictedProbability": 0.036255,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.7082959999999999
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 10,
+            "rowId": "row_494e86fb9bc04847aa3c073ea73d1ad8",
+            "itemId": "itm_aa30a81876d7753aedc8a9b86c0ce5b9",
+            "predictedProbability": 0.035954,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.7085969999999999
+          }
+        ]
+      },
+      {
+        "eventId": "evt_b3b263bf7e6e748ed67f8094bd70a54d",
+        "userId": "usr_3039d97465ebc57bceb5d89c5ee23d6f",
+        "timestamp": 1737936060,
+        "maxProbability": 0.2952,
+        "minProbability": 0.031394,
+        "spreadMargin": 0.26380600000000004,
+        "topCandidateMargin": 0.12941500000000003,
+        "candidates": [
+          {
+            "positionIndex": 6,
+            "rankInSlate": 1,
+            "rowId": "row_dadd8772a9cccd652af5e2a77b024c9d",
+            "itemId": "itm_a4257298ab86e5f822cf424ee5c6a031",
+            "predictedProbability": 0.2952,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 2,
+            "rowId": "row_86176ceb930c7d0bef499b07d67edbf0",
+            "itemId": "itm_1ac3c345c60a7522e3d3c399e405c60c",
+            "predictedProbability": 0.165785,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.12941500000000003
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 3,
+            "rowId": "row_dfc821d85ab7ee85dd2bf77fd0aeb4a5",
+            "itemId": "itm_33f3ff5c2d83efdfef36ec9d58e58d44",
+            "predictedProbability": 0.076191,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.219009
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 4,
+            "rowId": "row_25b4befec8c62ef611faf2e6ec81e7a2",
+            "itemId": "itm_e773d3e75e373a40e43cf918dd5c7857",
+            "predictedProbability": 0.057375,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.237825
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 5,
+            "rowId": "row_59f75223243746de5e81831b3d4099f0",
+            "itemId": "itm_b763f494e05f53622f8c50f7bd298a64",
+            "predictedProbability": 0.053441,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.241759
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 6,
+            "rowId": "row_44fb2ace9ab4c0bb19da8f56c26b1d75",
+            "itemId": "itm_a0f59b94521b3fdccdbab7c2d77f7801",
+            "predictedProbability": 0.048336,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.24686400000000003
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 7,
+            "rowId": "row_0c20c3de7c50d94797d7dcd3f278b507",
+            "itemId": "itm_4e8ddd8083533b01d0bca475971534b8",
+            "predictedProbability": 0.046274,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.248926
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 8,
+            "rowId": "row_56df2d4aa35d15d66a9b329204a54914",
+            "itemId": "itm_1c5c6d67df8347ebf68d8c13c006ed39",
+            "predictedProbability": 0.037057,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.258143
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 9,
+            "rowId": "row_2ade71d4fa3c69269d50a80ad4951e1d",
+            "itemId": "itm_896df015a36cbd554c7edce9716f1df2",
+            "predictedProbability": 0.035879,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.259321
+          },
+          {
+            "positionIndex": 1,
+            "rankInSlate": 10,
+            "rowId": "row_d555058e902a1a1202d9dbc284eb5de7",
+            "itemId": "itm_154e9690c95f25639559e762cc276196",
+            "predictedProbability": 0.031394,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.26380600000000004
+          }
+        ]
+      },
+      {
+        "eventId": "evt_766f37eb98dd68fa3145d35183157630",
+        "userId": "usr_64aaf7a4c784a5e0a71bd68afa305219",
+        "timestamp": 1737936060,
+        "maxProbability": 0.329764,
+        "minProbability": 0.03547,
+        "spreadMargin": 0.294294,
+        "topCandidateMargin": 0.251487,
+        "candidates": [
+          {
+            "positionIndex": 1,
+            "rankInSlate": 1,
+            "rowId": "row_7f1432760116d3166eb71198945fe1c6",
+            "itemId": "itm_6a64fc8928d71ff3d45c707b85b14db2",
+            "predictedProbability": 0.329764,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.0
+          },
+          {
+            "positionIndex": 5,
+            "rankInSlate": 2,
+            "rowId": "row_eb2059c2fd39456c6aee7018b99f897b",
+            "itemId": "itm_741ff9398c1e60adbb124d4bf9b4d888",
+            "predictedProbability": 0.078277,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.251487
+          },
+          {
+            "positionIndex": 2,
+            "rankInSlate": 3,
+            "rowId": "row_396971ef72737e427cd64cab8e4cede3",
+            "itemId": "itm_489d5501c7766e809cd0cd946cd285ed",
+            "predictedProbability": 0.071339,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.258425
+          },
+          {
+            "positionIndex": 8,
+            "rankInSlate": 4,
+            "rowId": "row_eb9eae3657157970b9820603759e0f32",
+            "itemId": "itm_b4601814d5b43cb0e1c4c486bc29ed4f",
+            "predictedProbability": 0.055257,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.274507
+          },
+          {
+            "positionIndex": 4,
+            "rankInSlate": 5,
+            "rowId": "row_c88d67bd4238f80af8b2c498ff8d9dae",
+            "itemId": "itm_24a1e3f79174d34105fecd6d8528023f",
+            "predictedProbability": 0.046937,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.282827
+          },
+          {
+            "positionIndex": 0,
+            "rankInSlate": 6,
+            "rowId": "row_153dee4fed767ac71442b207b8e9ff0a",
+            "itemId": "itm_9179c2ec41790e50235a5b00b9fd7bf1",
+            "predictedProbability": 0.045742,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.284022
+          },
+          {
+            "positionIndex": 6,
+            "rankInSlate": 7,
+            "rowId": "row_d649e46b51fbd3c92465ac01e19d3340",
+            "itemId": "itm_60f64d0d610673fa65ab68a41e9b9919",
+            "predictedProbability": 0.045575,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.284189
+          },
+          {
+            "positionIndex": 7,
+            "rankInSlate": 8,
+            "rowId": "row_1ea945b21fc93292ba979c9d159b343c",
+            "itemId": "itm_76b95ba8fa91ab9b0a1b4fae4663dffb",
+            "predictedProbability": 0.041826,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.287938
+          },
+          {
+            "positionIndex": 3,
+            "rankInSlate": 9,
+            "rowId": "row_39d7291a865b026205ba36ffe93bb016",
+            "itemId": "itm_99df4f6889ce1de1659c80cbfcff3d8f",
+            "predictedProbability": 0.036461,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.293303
+          },
+          {
+            "positionIndex": 9,
+            "rankInSlate": 10,
+            "rowId": "row_c2976abfc2ef92ad3fa99eca51d2a149",
+            "itemId": "itm_6cc4a534b10ec992ad36ccce0ebbe857",
+            "predictedProbability": 0.03547,
+            "isRepeatItem": false,
+            "scoreMarginFromTop": 0.294294
+          }
+        ]
+      }
+    ]
+  }
+}

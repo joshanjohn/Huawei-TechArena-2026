@@ -13,11 +13,10 @@
   - `src/ChoiceAwareEnsembleSolution/`:
     - Notebook: `choiceAwareEnsembleSolution.ipynb` (High-Accuracy Choice-Aware Two-Stage Ensemble: Stage 1 Exposure-Corrected SVD + Stage 2 Discrete-Choice Softmax (τ=0.20), distance from max ($s_i - \max(s)$), history recency ($1/(1+\Delta\text{pos})$), repeat indicator, item degree priors + Stage 3 Committee of 3 Diverse GBDTs).
     - Submission: `src/ChoiceAwareEnsembleSolution/submission.csv` (529,390 rows, verified).
-- **Notebook Structure & Sections:**
-  - **# 1. Exploratory Data Analysis (EDA)**: Step-by-step Polars analysis on each cell (Schema lazy scan, 10-candidate slate integrity, click dynamics & class imbalance, repeat consumption ~28% vs ~5.7% CTR, temporal stability across day types & time buckets, entity cardinality & cold-start evaluation).
-  - **# 2. Building Model**: Explicit data paths, IdEncoder, EventContainer (Polars gather_every(10)), chronological validation split (first event in 24h window), Stage 1 SVD (k=9), Stage 2 Enhanced Choice-Aware features (Softmax τ=0.20, distance from slate maximum, rank, Δmean, repeat flag, recency, item popularity degree, coordinate products), Stage 3 Committee training (balanced, deep interaction, regularized).
-  - **# 3. Evaluation**: Comprehensive Evaluation Matrix (Pooled ROC AUC, Average Precision, Top-1 through Top-5 Recommendation Accuracy, MRR, Balanced Accuracy, Sensitivity, Specificity, Youden thresholding) and 3 diagnostic matrix images (4-panel evaluation dashboard, detailed confusion matrix heatmap, recommendation accuracy bar chart).
-  - **# 4. Final Submission Generation & Quality Audit**: Retraining on full 686,824 events, output written strictly to solution folder `submission.csv`, and automated 5-point quality audit.
+- **Evaluation Comparison UI Suite (`src/evaluationComparisonUi/`):**
+  - Architecture: Separated into `ComparisonService` (domain logic, 5-point audit, Polars evaluation queries) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
+  - Features: Drag-and-drop / file upload comparison against `data/evaluation.csv`, 5-point competition compliance checklist, 20-bin probability histogram, repeat consumption score lift, and an interactive 10-candidate slate inspector.
+  - Interactive Standalone Artifact: `evaluationComparisonDashboard.html`.
 - **Validated Results (Choice-Aware Committee Ensemble):**
   - Pooled ROC AUC: **0.86089** (Benchmark > 85% achieved, +0.251 over starter heuristic).
   - Average Precision (PR-AUC): **0.34399**.
