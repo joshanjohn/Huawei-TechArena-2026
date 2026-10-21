@@ -42,6 +42,10 @@
   - `src/outOfFoldBlending/`:
     - Python Script: `runScoreBlending.py` (Out-of-fold score blending: Generates 4-fold cross-validation out-of-fold predictions on training events without training on scored rows, optimizes non-negative ensemble weights on a separate chronological validation set via Nelder-Mead, and blends evaluation scores).
     - Submission: `src/outOfFoldBlending/outOfFoldBlendingSubmission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
+  - `src/sasrecTransfer/`:
+    - Python Script: `sasrecTransfer.py` (Complete SASRec transfer-learning model: 2-layer causal multi-head self-attention with Phase 1 self-supervised pretraining on click histories, Phase 2 fine-tuning on 10-candidate slates, sequential score/rank feature extraction, and integration with Exposure-Corrected SVD + Choice-Aware HistGBDT).
+    - Checkpoint: `src/sasrecTransfer/checkpoint.pt` (PyTorch model weights, categorical encoder mappings, and hyperparameter configuration).
+    - Submission: `src/sasrecTransfer/sasrecTransferSubmission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
 - **Competition Submissions & Scoring Portal (`src/evaluationComparisonUi/`):**
   - Architecture: Separated into `ComparisonService` (domain logic, 5-point INSTRUCTIONS.md verification, zip handling, ROC AUC scoring) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
   - Features: Faithfully matches the official competition portal interface ("Your submissions" with red underline, DATE, STATUS with Scored and Best badges, 6-decimal ROC AUC SCORE, large red `SUBMIT YOUR .CSV OR .ZIP` button, and daily submission limit counter). Supports live evaluation scoring upon file upload (CSV or ZIP).
