@@ -26,7 +26,18 @@
     - Notebook: `solution.ipynb` (Enhanced sequential and choice-aware click prediction model combining Exposure-Corrected Latent SVD $k=9$, dynamic history fold-in, intra-event multinomial competition features, and Scikit-Learn HistGradientBoostingClassifier. Reaches Validation ROC AUC: 0.81463, Default Binary Accuracy: 92.77%, and Top-5 Recommendation Match: 88.10%).
     - Hyperparameter Tuning: `hyperparameterTuning.py` (Continuous dynamic hyperparameter tuner with strict early stopping triggered only when validation ROC AUC reaches $\ge 85.0\%$, evaluating sequential history folding, choice temperature, latent components, learning rate, and tree leaves with SVD caching).
     - Submission: `src/simple_model/submission.csv` (529,390 rows, verified per INSTRUCTIONS.md).
-    - Evaluation Plot: `src/simple_model/evaluationMetrics.png` (Dual-panel validation ROC curve and confusion matrix heatmap).
+  - `src/temporalSvd/`:
+    - Python Script: `runTemporalSvd.py` (Temporal SVD and leakage-safe validation: Compares Standard SVD, Recent-Window SVD, and Time-Decayed SVD trained strictly on interactions available before each chronological validation event; fits Stage 2 Choice-Aware GBDT ranker).
+    - Submission: `src/temporalSvd/submission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
+  - `src/itemTransitions/`:
+    - Python Script: `runItemTransitions.py` (Item-to-item transition features: Extracts smoothed Markovian transition probabilities, cosine-normalized co-click similarities, and recency-weighted candidate affinities to the user's last 1, 3, 5, and 20 clicked items integrated with Choice-Aware GBDT).
+    - Submission: `src/itemTransitions/submission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
+  - `src/sequentialModel/`:
+    - Python Script: `runSequentialModel.py` (Complementary sequential model: Trains PyTorch GRU4Rec with pairwise BPR ranking loss, extracts sequence-to-candidate scores and slate ranks, and tests chronological validation AUC lift before feeding into GBDT).
+    - Submission: `src/sequentialModel/submission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
+  - `src/outOfFoldBlending/`:
+    - Python Script: `runScoreBlending.py` (Out-of-fold score blending: Generates 4-fold cross-validation out-of-fold predictions on training events without training on scored rows, optimizes non-negative ensemble weights on a separate chronological validation set via Nelder-Mead, and blends evaluation scores).
+    - Submission: `src/outOfFoldBlending/submission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
 - **Competition Submissions & Scoring Portal (`src/evaluationComparisonUi/`):**
   - Architecture: Separated into `ComparisonService` (domain logic, 5-point INSTRUCTIONS.md verification, zip handling, ROC AUC scoring) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
   - Features: Faithfully matches the official competition portal interface ("Your submissions" with red underline, DATE, STATUS with Scored and Best badges, 6-decimal ROC AUC SCORE, large red `SUBMIT YOUR .CSV OR .ZIP` button, and daily submission limit counter). Supports live evaluation scoring upon file upload (CSV or ZIP).
