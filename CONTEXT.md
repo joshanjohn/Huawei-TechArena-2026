@@ -1,12 +1,27 @@
-# Project Context – TechArena 2026 Phase 1 (click prediction)
+# Project Context – TechArena 2026 Phase 1 (Click Prediction)
 
-- **Goal:** predict click probability per row of `data/evaluation.csv`; metric = pooled ROC AUC.
-- **Entry point:** `src/main.py` (`--validate` for local AUC, no flag = write `submission.csv`).
-- **Docs:** `src/README.md` (full details), `INSTRUCTIONS.md` (task).
-- **Stack:** Python 3.14, numpy, scipy, polars, scikit-learn, matplotlib, seaborn (pyproject managed with uv).
-- **Notebooks:** `src/simple.ipynb` (interactive, memory-safe Polars EDA), `src/twoStageHybridSolution.ipynb` (full Two-Stage Hybrid GBDT pipeline with Polars reader & evaluation matrix).
-- **Data:** train 686,824 events × 10 rows; eval 52,939 events; ≤1 click/event; history = last ≤20 clicks.
-- **Model:** Two-Stage Hybrid: Stage 1 Exposure-Corrected SVD (k=9) + Stage 2 HistGradientBoostingClassifier with intra-event relative ranking features & repeat dynamics.
-- **Local validation AUC:** ~0.817 (Hybrid GBDT), ~0.812 (SVD baseline), ~0.61 (starter).
-- **Findings:** item/user CTR weak; history repeats strong; time features no signal; exposure components must be removed before SVD.
-- **Conventions:** camelCase names (no underscores), imports on top, small functions, commit style `chore: message`.
+- **Goal:** Predict click probability per row of `data/evaluation.csv`; competition metric = pooled ROC AUC.
+- **Docs:** `src/README.md` (full details), `INSTRUCTIONS.md` (task rules & constraints).
+- **Stack:** Python 3.14, NumPy, SciPy, Polars, Scikit-Learn, Matplotlib, Seaborn (managed with uv).
+- **Data Paths:**
+  - Training: `data/train.csv` (686,824 events × 10 candidates = 6,868,240 rows; ≤1 click per event; history = last ≤20 clicks).
+  - Evaluation: `data/evaluation.csv` (52,939 events × 10 candidates = 529,390 rows).
+- **Solution Notebooks & Submission Outputs:**
+  - `src/TwoStageHybridSolution/`:
+    - Notebook: `twoStageHybridSolution.ipynb` (Two-Stage Exposure-Corrected SVD + Single HistGradientBoostingClassifier ranker).
+    - Submission: `src/TwoStageHybridSolution/submission.csv` (529,390 rows, verified).
+  - `src/ChoiceAwareEnsembleSolution/`:
+    - Notebook: `choiceAwareEnsembleSolution.ipynb` (Choice-Aware Two-Stage Ensemble: Stage 1 Exposure-Corrected SVD + Stage 2 Discrete-Choice Softmax (τ=0.20) + Committee of 3 Diverse GBDTs).
+    - Submission: `src/ChoiceAwareEnsembleSolution/submission.csv` (529,390 rows, verified).
+- **Notebook Structure & Sections:**
+  - **# 1. Exploratory Data Analysis (EDA)**: Step-by-step Polars analysis on each cell (Schema lazy scan, 10-candidate slate integrity, click dynamics & class imbalance, repeat consumption ~28% vs ~5.7% CTR, temporal stability across day types & time buckets, entity cardinality & cold-start evaluation).
+  - **# 2. Building Model**: Explicit data paths, IdEncoder, EventContainer (Polars gather_every(10)), chronological validation split (first event in 24h window), Stage 1 SVD (k=9), Stage 2 Choice-Aware features (Softmax τ=0.20, rank, z-score, repeat flag, coordinate products), Stage 3 Committee training (balanced, deep interaction, regularized).
+  - **# 3. Evaluation**: Comprehensive Evaluation Matrix (Pooled ROC AUC, Average Precision, Top-1/Top-2/Top-3/Top-5 Recommendation Accuracy, MRR, Balanced Accuracy, Sensitivity, Specificity, Youden thresholding) and 3 diagnostic matrix images (4-panel evaluation dashboard, detailed confusion matrix heatmap, recommendation accuracy bar chart).
+  - **# 4. Final Submission Generation & Quality Audit**: Retraining on full 686,824 events, output written strictly to solution folder `submission.csv`, and automated 5-point quality audit.
+- **Validated Results:**
+  - Choice-Aware 3-GBDT Committee Ensemble ROC AUC: ~0.81725 (+0.005 over SVD baseline, +0.207 over starter).
+  - Top-1 Recommendation Accuracy: 40.32% (vs 10.0% random baseline).
+  - Top-2 Recommendation Accuracy: 60.71% (vs 20.0% random baseline).
+  - Top-3 Recommendation Accuracy: 73.54% (vs 30.0% random baseline).
+  - Mean Reciprocal Rank (MRR): 0.598.
+- **Conventions:** Strict camelCase naming (zero underscores in Python identifiers), all imports on top, small logical functions, commit style `chore: [commit message]`.
