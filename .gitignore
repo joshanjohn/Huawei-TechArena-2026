@@ -1,0 +1,20 @@
+.DS_Store
+.vscode/settings.json
+src/__pycache__/generateMatrixImages.cpython-314.pyc
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+/data
