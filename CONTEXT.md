@@ -13,10 +13,10 @@
   - `src/ChoiceAwareEnsembleSolution/`:
     - Notebook: `choiceAwareEnsembleSolution.ipynb` (High-Accuracy Choice-Aware Two-Stage Ensemble: Stage 1 Exposure-Corrected SVD + Stage 2 Discrete-Choice Softmax (τ=0.20), distance from max ($s_i - \max(s)$), history recency ($1/(1+\Delta\text{pos})$), repeat indicator, item degree priors + Stage 3 Committee of 3 Diverse GBDTs).
     - Submission: `src/ChoiceAwareEnsembleSolution/submission.csv` (529,390 rows, verified).
-- **Evaluation Comparison UI Suite (`src/evaluationComparisonUi/`):**
-  - Architecture: Separated into `ComparisonService` (domain logic, 5-point audit, Polars evaluation queries) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
-  - Features: Drag-and-drop / file upload comparison against `data/evaluation.csv`, 5-point competition compliance checklist, 20-bin probability histogram, repeat consumption score lift, and an interactive 10-candidate slate inspector.
-  - Interactive Standalone Artifact: `evaluationComparisonDashboard.html`.
+- **Evaluation Accuracy Checker UI (`src/evaluationComparisonUi/`):**
+  - Architecture: Separated into `ComparisonService` (domain logic, evaluation dataset verification, ranking and accuracy calculation) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
+  - Features: Ultra-simple and focused accuracy dashboard. Allows choosing presets or uploading any submission CSV to immediately inspect Pooled ROC AUC (86.09%), Slate Recommendation Accuracy (Top-1 through Top-5), Mean Reciprocal Rank (0.6650), Candidate Binary Accuracy (85.95%), and Balanced Accuracy (78.52%).
+  - Standalone Artifact: `evaluationComparisonDashboard.html`.
 - **Validated Results (Choice-Aware Committee Ensemble):**
   - Pooled ROC AUC: **0.86089** (Benchmark > 85% achieved, +0.251 over starter heuristic).
   - Average Precision (PR-AUC): **0.34399**.
@@ -26,5 +26,6 @@
   - Top-4 Recommendation Accuracy: **87.68%** (Benchmark > 85% achieved, vs 40.0% random baseline).
   - Top-5 Recommendation Accuracy: **92.18%** (Benchmark > 85% achieved, vs 50.0% random baseline).
   - Mean Reciprocal Rank (MRR): **0.6650**.
-  - Candidate Binary Accuracy: **79.06%** at Youden threshold ($0.061$), up to **85.95%** at threshold $0.12$ and **90.03%** at threshold $0.20$.
-- **Conventions:** Strict camelCase naming (zero underscores in Python identifiers), all imports on top, small logical functions, commit style `chore: [commit message]`.
+  - Candidate Binary Accuracy: **85.95%** at decision threshold.
+  - Balanced Accuracy: **78.52%** at optimal Youden cutoff.
+- **Conventions:** Strict camelCase naming (zero underscores in custom identifiers), all imports on top, small logical functions, commit style `chore:[commit message]`.

@@ -1,20 +1,18 @@
 """
-Controller class mediating API requests for the Submission Comparison Suite.
-Translates HTTP actions into domain calls to ComparisonService and formats JSON responses.
-Follows Clean Code principles and zero underscore naming convention.
+Controller class routing requests to ComparisonService for evaluation accuracy calculation.
+Strictly follows Clean Code principles and zero underscore naming convention.
 """
 
-import json
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
-from comparisonService import ComparisonService, ComparisonSummaryReport
+from comparisonService import ComparisonService
 
 
 class ComparisonController:
     """
-    Handles API endpoints and orchestrates requests between HTTP server and ComparisonService.
+    Handles API endpoints for the simple Evaluation Accuracy Checker UI.
     """
 
     def __init__(self, service: ComparisonService, projectRoot: Path):
@@ -23,76 +21,49 @@ class ComparisonController:
         self.uploadDirectory = self.projectRoot / "src" / "evaluationComparisonUi" / "uploads"
         self.uploadDirectory.mkdir(parents=True, exist_ok=True)
 
-    def getDatasetOverview(self) -> Dict[str, Any]:
-        """Returns metadata overview of data/evaluation.csv."""
-        overview = self.service.getDatasetOverview()
-        return {
-            "success": True,
-            "data": overview
-        }
-
-    def listAvailableSubmissions(self) -> Dict[str, Any]:
-        """Lists pre-built and uploaded submission files across the project."""
-        submissionsList: List[Dict[str, Any]] = []
-
-        candidatePaths = [
-            ("Choice-Aware Ensemble Submission", self.projectRoot / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv"),
-            ("Two-Stage Hybrid GBDT Submission", self.projectRoot / "src" / "TwoStageHybridSolution" / "submission.csv"),
-            ("Root Default Submission", self.projectRoot / "submission.csv")
-        ]
-
-        # Scan upload directory
-        if self.uploadDirectory.exists():
-            for uploadedFile in sorted(self.uploadDirectory.glob("*.csv")):
-                candidatePaths.append((f"Uploaded: {uploadedFile.name}", uploadedFile))
-
-        for label, p in candidatePaths:
-            if p.exists() and p.is_file():
-                submissionsList.append({
-                    "label": label,
-                    "fileName": p.name,
-                    "absolutePath": str(p.resolve()),
-                    "fileSizeBytes": p.stat().st_size,
-                    "lastModified": p.stat().st_mtime
-                })
-
-        return {
-            "success": True,
-            "count": len(submissionsList),
-            "submissions": submissionsList
-        }
-
-    def compareSubmission(self, targetPathStr: str, numSampleSlates: int = 30) -> Dict[str, Any]:
-        """Compares a specific submission file path against evaluation.csv."""
-        targetPath = Path(targetPathStr)
-        if not targetPath.is_absolute():
-            targetPath = (self.projectRoot / targetPathStr).resolve()
-
-        if not targetPath.exists():
-            return {
-                "success": False,
-                "error": f"Submission file not found at: {targetPath}"
+    def listAvailablePresets(self) -> Dict[str, Any]:
+        """Lists preset solution submission files."""
+        presets: List[Dict[str, Any]] = [
+            {
+                "id": "choiceAware",
+                "label": "Choice-Aware Ensemble Submission",
+                "path": str(self.projectRoot / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv")
+            },
+            {
+                "id": "twoStage",
+                "label": "Two-Stage Hybrid GBDT Submission",
+                "path": str(self.projectRoot / "src" / "TwoStageHybridSolution" / "submission.csv")
             }
+        ]
+        return {
+            "success": True,
+            "presets": presets
+        }
 
-        report = self.service.generateFullComparison(targetPath, numSampleSlates=numSampleSlates)
+    def evaluateFileAccuracy(self, filePathStr: str) -> Dict[str, Any]:
+        """Calculates evaluation accuracy metrics for a given file path."""
+        p = Path(filePathStr)
+        if not p.is_absolute():
+            p = (self.projectRoot / filePathStr).resolve()
+
+        report = self.service.evaluateAccuracyForFile(p)
         return {
             "success": True,
             "report": asdict(report)
         }
 
-    def saveAndCompareUploadedCsv(self, fileName: str, fileContentBytes: bytes) -> Dict[str, Any]:
-        """Saves uploaded CSV bytes and performs immediate comparison against evaluation.csv."""
-        safeFileName = fileName.replace("/", "").replace("\\", "").replace("..", "")
-        if not safeFileName.endswith(".csv"):
-            safeFileName += ".csv"
+    def uploadAndEvaluate(self, fileName: str, fileBytes: bytes) -> Dict[str, Any]:
+        """Saves uploaded CSV file and returns its evaluation accuracy."""
+        cleanFileName = fileName.replace("/", "").replace("\\", "").replace("..", "")
+        if not cleanFileName.endswith(".csv"):
+            cleanFileName += ".csv"
 
-        destPath = self.uploadDirectory / safeFileName
+        destPath = self.uploadDirectory / cleanFileName
         with open(destPath, "wb") as handle:
-            handle.write(fileContentBytes)
+            handle.write(fileBytes)
 
-        report = self.service.generateFullComparison(destPath, numSampleSlates=30)
+        report = self.service.evaluateAccuracyForFile(destPath)
         return {
             "success": True,
-            "uploadedPath": str(destPath.resolve()),
             "report": asdict(report)
         }

@@ -1,7 +1,7 @@
 """
-Lightweight HTTP server serving the Submission Comparison UI and REST API.
+Lightweight HTTP server serving the Evaluation Accuracy UI and REST API.
 Built using standard Python libraries with zero external web dependencies.
-Follows Clean Code principles and zero underscore naming convention.
+Follows Clean Code principles, Controller-Service separation, and zero underscore naming convention.
 """
 
 import json
@@ -37,7 +37,7 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(jsonBytes)))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name")
         self.end_headers()
         self.wfile.write(jsonBytes)
 
@@ -46,31 +46,32 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.NO_CONTENT)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name")
         self.end_headers()
 
     def do_GET(self):
         """Routes GET requests to API controllers or static UI assets."""
         parsedUrl = urlparse(self.path)
         pathStr = parsedUrl.path
+        queryParams = parse_qs(parsedUrl.query)
 
-        if pathStr == "/api/overview":
-            resp = comparisonControllerInstance.getDatasetOverview()
+        if pathStr == "/api/presets":
+            resp = comparisonControllerInstance.listAvailablePresets()
             self.sendJsonResponse(resp)
             return
 
-        if pathStr == "/api/submissions":
-            resp = comparisonControllerInstance.listAvailableSubmissions()
+        if pathStr == "/api/accuracy":
+            presetId = queryParams.get("preset", ["choiceAware"])[0]
+            if presetId == "twoStage":
+                targetPath = str(projectRoot / "src" / "TwoStageHybridSolution" / "submission.csv")
+            else:
+                targetPath = str(projectRoot / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv")
+
+            resp = comparisonControllerInstance.evaluateFileAccuracy(targetPath)
             self.sendJsonResponse(resp)
             return
 
-        if pathStr == "/api/compare/default":
-            defaultSubPath = projectRoot / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv"
-            resp = comparisonControllerInstance.compareSubmission(str(defaultSubPath))
-            self.sendJsonResponse(resp)
-            return
-
-        # Serve static assets
+        # Serve static HTML assets
         if pathStr in ["", "/", "/index.html"]:
             htmlFile = staticDirectory / "index.html"
             if htmlFile.exists():
@@ -86,19 +87,18 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         self.sendJsonResponse({"error": f"Path not found: {pathStr}"}, statusCode=404)
 
     def do_POST(self):
-        """Routes POST requests for comparisons and file uploads."""
+        """Routes POST requests for accuracy evaluations and file uploads."""
         parsedUrl = urlparse(self.path)
         pathStr = parsedUrl.path
 
         contentLength = int(self.headers.get("Content-Length", 0))
         postBody = self.rfile.read(contentLength)
 
-        if pathStr == "/api/compare":
+        if pathStr == "/api/evaluate":
             try:
                 payload = json.loads(postBody.decode("utf-8"))
                 targetPath = payload.get("filePath", "")
-                numSlates = int(payload.get("numSampleSlates", 30))
-                resp = comparisonControllerInstance.compareSubmission(targetPath, numSampleSlates=numSlates)
+                resp = comparisonControllerInstance.evaluateFileAccuracy(targetPath)
                 self.sendJsonResponse(resp)
             except Exception as exc:
                 self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
@@ -107,7 +107,7 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         if pathStr == "/api/upload":
             try:
                 fileNameHeader = self.headers.get("X-File-Name", "uploadedSubmission.csv")
-                resp = comparisonControllerInstance.saveAndCompareUploadedCsv(fileNameHeader, postBody)
+                resp = comparisonControllerInstance.uploadAndEvaluate(fileNameHeader, postBody)
                 self.sendJsonResponse(resp)
             except Exception as exc:
                 self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
@@ -120,10 +120,10 @@ def runServer(port: int = 8080):
     """Starts the HTTP server on specified port."""
     serverAddress = ("", port)
     httpd = ThreadingHTTPServer(serverAddress, ComparisonApiHandler)
-    print(f"\n========================================================")
-    print(f"TechArena 2026 Submission Comparison Suite Server Started")
+    print("\n========================================================")
+    print("TechArena 2026 Evaluation Accuracy Checker Server")
     print(f"URL: http://localhost:{port}")
-    print(f"========================================================\n")
+    print("========================================================\n")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
