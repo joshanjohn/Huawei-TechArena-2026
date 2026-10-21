@@ -9,10 +9,20 @@
 - **Solution Notebooks & Submission Outputs:**
   - `src/TwoStageHybridSolution/`:
     - Notebook: `twoStageHybridSolution.ipynb` (Two-Stage Exposure-Corrected SVD + Single HistGradientBoostingClassifier ranker).
-    - Submission: `src/TwoStageHybridSolution/submission.csv` (529,390 rows, verified) and `submission.csv.zip`.
+    - Submission: `src/TwoStageHybridSolution/two_stage_hybrid_submission.csv` (529,390 rows, verified).
+  - `src/ImprovedTwoStageHybridSolution/`:
+    - Main Solution Notebook: `improvedTwoStageHybridSolution.ipynb` (Improved Two-Stage Hybrid Ranker: Stage 1 Exposure-Corrected SVD with complete history click graph accumulation, `svdImpressionWeight = 0.075`, and unit-normalized blended user representations at `foldBlend = 0.75` achieving **0.85626** Stage 1 ROC AUC + Stage 2 17-feature leakage-free Choice-Aware Softmax at $\tau=0.15$, distance from slate max, positional repeat recency, log item degree priors, and 9 latent cross-products + Stage 3 Diverse 3-Model GBDT Committee achieving **0.86432** committee ROC AUC and **0.86391** blended validation ROC AUC at `0.92 / 0.08` with Min-Max normalized SVD scores and monotonic logistic calibration).
+    - Hyperparameter Tuning Notebook: `hyperparameterTuning.ipynb` (3-phase chronological validation search for SVD rank $k=9$, exposure penalty $\beta=0.075$, fold-in blend weight $\alpha=0.75$, choice temperature $\tau=0.15$, and GBDT committee blend weights `0.92 / 0.08`, exporting `bestHyperparameters.json`).
+    - Tuned Config: `src/ImprovedTwoStageHybridSolution/bestHyperparameters.json` (Validation ROC AUC = **0.863875**).
+    - Submission Output: `src/ImprovedTwoStageHybridSolution/submission.csv` (529,390 rows, verified, regenerated with optimal tuned parameters).
   - `src/ChoiceAwareEnsembleSolution/`:
     - Notebook: `choiceAwareEnsembleSolution.ipynb` (High-Accuracy Choice-Aware Two-Stage Ensemble: Stage 1 Exposure-Corrected SVD + Stage 2 Discrete-Choice Softmax (τ=0.20), distance from max ($s_i - \max(s)$), history recency ($1/(1+\Delta\text{pos})$), repeat indicator, item degree priors + Stage 3 Committee of 3 Diverse GBDTs).
     - Submission: `src/ChoiceAwareEnsembleSolution/submission.csv` (529,390 rows, verified) and `submission.csv.zip`.
+  - `src/simple_model/`:
+    - Notebook: `solution.ipynb` (Enhanced sequential and choice-aware click prediction model combining Exposure-Corrected Latent SVD $k=9$, dynamic history fold-in, intra-event multinomial competition features, and Scikit-Learn HistGradientBoostingClassifier. Reaches Validation ROC AUC: 0.81463, Default Binary Accuracy: 92.77%, and Top-5 Recommendation Match: 88.10%).
+    - Hyperparameter Tuning: `hyperparameterTuning.py` (Continuous dynamic hyperparameter tuner with strict early stopping triggered only when validation ROC AUC reaches $\ge 85.0\%$, evaluating sequential history folding, choice temperature, latent components, learning rate, and tree leaves with SVD caching).
+    - Submission: `src/simple_model/submission.csv` (529,390 rows, verified per INSTRUCTIONS.md).
+    - Evaluation Plot: `src/simple_model/evaluationMetrics.png` (Dual-panel validation ROC curve and confusion matrix heatmap).
 - **Competition Submissions & Scoring Portal (`src/evaluationComparisonUi/`):**
   - Architecture: Separated into `ComparisonService` (domain logic, 5-point INSTRUCTIONS.md verification, zip handling, ROC AUC scoring) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
   - Features: Faithfully matches the official competition portal interface ("Your submissions" with red underline, DATE, STATUS with Scored and Best badges, 6-decimal ROC AUC SCORE, large red `SUBMIT YOUR .CSV OR .ZIP` button, and daily submission limit counter). Supports live evaluation scoring upon file upload (CSV or ZIP).
