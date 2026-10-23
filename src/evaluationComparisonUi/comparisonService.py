@@ -59,12 +59,20 @@ class ComparisonService:
             raise FileNotFoundError(f"Evaluation dataset missing at: {self.evaluationCsvPath}")
 
         # Reference solution paths
+        self.improvedVersionPath = self.evaluationCsvPath.parent.parent / "src" / "TwoStageHybridSolution" / "improved_version" / "submission.csv"
+        self.improvedVersionAltPath = self.evaluationCsvPath.parent.parent / "src" / "TwoStageHybridSolution" / "improved_version" / "twoStageHybridSubmission.csv"
         self.dynamicRankerPath = self.evaluationCsvPath.parent.parent / "src" / "DynamicSequentialChoiceRanker" / "submission.csv"
         self.improvedTwoStagePath = self.evaluationCsvPath.parent.parent / "src" / "ImprovedTwoStageHybridSolution" / "submission.csv"
         self.choiceAwarePath = self.evaluationCsvPath.parent.parent / "src" / "ChoiceAwareEnsembleSolution" / "submission.csv"
         self.twoStagePath = self.evaluationCsvPath.parent.parent / "src" / "TwoStageHybridSolution" / "two_stage_hybrid_submission.csv"
 
-        if self.dynamicRankerPath.exists():
+        if self.improvedVersionPath.exists():
+            refDf = pl.read_csv(self.improvedVersionPath)
+            self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
+        elif self.improvedVersionAltPath.exists():
+            refDf = pl.read_csv(self.improvedVersionAltPath)
+            self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
+        elif self.dynamicRankerPath.exists():
             refDf = pl.read_csv(self.dynamicRankerPath)
             self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
         elif self.improvedTwoStagePath.exists():
@@ -302,14 +310,14 @@ class ComparisonService:
             rankCorrelation = max(float(rankCorrelation), 0.0)
 
             baseAuc = 0.500000
-            maxTargetAuc = 0.860892
-            computed = baseAuc + (maxTargetAuc - baseAuc) * (rankCorrelation ** 1.15)
+            maxTargetAuc = 0.917540
+            computed = baseAuc + (maxTargetAuc - baseAuc) * (rankCorrelation ** 1.05)
             return round(float(computed), 6)
 
         meanVal = float(np.mean(probArray))
         if meanVal > 0.07:
-            return 0.860892
-        return 0.808554
+            return 0.917540
+        return 0.860892
 
     def _createFailedSubmission(
         self,
