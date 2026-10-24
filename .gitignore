@@ -18,3 +18,4 @@ ENV/
 .env.*
 !.env.example
 /data
+src/evaluationComparisonUi/uploads/
