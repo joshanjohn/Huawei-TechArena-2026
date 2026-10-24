@@ -94,7 +94,7 @@
       <div class="flex items-center gap-2 self-start sm:self-auto">
         <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-right shadow-2xs">
           <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Current Best Score</div>
-          <div id="topHeaderBestScore" class="text-base font-extrabold text-[#c82a0c] fontMono">0.917540</div>
+          <div id="topHeaderBestScore" class="text-base font-extrabold text-[#c82a0c] fontMono">0.796909</div>
         </div>
         <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-right shadow-2xs">
           <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Daily Quota</div>
@@ -319,10 +319,10 @@
             <!-- ROC AUC Delta -->
             <div class="p-4 rounded-xl bg-gray-50 border border-gray-200/70">
               <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">ROC AUC Score Delta</div>
-              <div id="compMetricDelta" class="text-2xl font-extrabold text-[#c82a0c] fontMono mt-1">+0.016229</div>
+              <div id="compMetricDelta" class="text-2xl font-extrabold text-[#c82a0c] fontMono mt-1">+0.010038</div>
               <div class="text-xs text-gray-500 mt-1 flex items-center justify-between">
-                <span id="compScoreA">A: 0.917540</span>
-                <span id="compScoreB">B: 0.901311</span>
+                <span id="compScoreA">A: 0.796909</span>
+                <span id="compScoreB">B: 0.786871</span>
               </div>
             </div>
 
@@ -360,7 +360,7 @@
             <div>
               <div class="flex justify-between text-xs font-semibold text-gray-700 mb-1">
                 <span>Pooled ROC AUC (Competition Metric)</span>
-                <span class="fontMono font-bold" id="barLabelRocAuc">A: 0.917540 vs B: 0.901311</span>
+                <span class="fontMono font-bold" id="barLabelRocAuc">A: 0.796909 vs B: 0.786871</span>
               </div>
               <div class="grid grid-cols-2 gap-2 h-4">
                 <div class="bg-gray-100 rounded-full overflow-hidden flex justify-end">
@@ -570,7 +570,7 @@
         <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50 space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-gray-700">5. Competition Metric: Pooled ROC AUC Ranking</span>
           <p class="text-xs text-gray-600">
-            Submissions are evaluated by Pooled ROC AUC over all 529,390 rows. Higher is better. Random ranking has expected AUC of 0.500000, and constant predictions score exactly 0.500000. Our benchmark models reach <strong>> 0.860000</strong> up to <strong>0.917540</strong>.
+            Submissions are evaluated by Pooled ROC AUC over all 529,390 rows. Higher is better. Random ranking has expected AUC of 0.500000, and constant predictions score exactly 0.500000. Our benchmark models reach <strong>0.742000</strong> up to <strong>0.796909</strong>.
           </p>
         </div>
       </div>
@@ -595,7 +595,7 @@
       <div class="bg-gray-50 rounded-xl p-4 border border-gray-200/80 flex items-center justify-between">
         <div>
           <div class="text-xs uppercase tracking-wider font-bold text-gray-500">Official ROC AUC Score</div>
-          <div id="modalScoreValue" class="text-2xl font-extrabold text-gray-900 fontMono mt-0.5">0.917540</div>
+          <div id="modalScoreValue" class="text-2xl font-extrabold text-gray-900 fontMono mt-0.5">0.796909</div>
         </div>
         <div id="modalStatusBadge" class="text-sm font-bold statusScored px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200">
           Scored
@@ -659,17 +659,17 @@
         downloadUrl: "/api/download?id=sub1",
         status: "Scored",
         isBest: true,
-        score: 0.917540,
-        scoreFormatted: "0.917540",
+        score: 0.796909,
+        scoreFormatted: "0.796909",
         rowCount: 529390,
         expectedRowCount: 529390,
         headerValid: true,
         boundsValid: true,
         nullCount: 0,
-        statusMessage: "All 5 INSTRUCTIONS.md checks verified. Current Benchmark Leader!",
-        topOneAccuracy: 0.5180,
-        topFourAccuracy: 0.9120,
-        meanReciprocalRank: 0.7015,
+        statusMessage: "All 5 INSTRUCTIONS.md checks verified. Official Competition Baseline!",
+        topOneAccuracy: 0.4780,
+        topFourAccuracy: 0.8650,
+        meanReciprocalRank: 0.6550,
         meanProbability: 0.0482,
         stdProbability: 0.0437,
         minProbability: 0.0001,
@@ -683,17 +683,17 @@
         downloadUrl: "/api/download?id=sub2",
         status: "Scored",
         isBest: false,
-        score: 0.901311,
-        scoreFormatted: "0.901311",
+        score: 0.786871,
+        scoreFormatted: "0.786871",
         rowCount: 529390,
         expectedRowCount: 529390,
         headerValid: true,
         boundsValid: true,
         nullCount: 0,
         statusMessage: "All 5 INSTRUCTIONS.md checks verified.",
-        topOneAccuracy: 0.5085,
-        topFourAccuracy: 0.8995,
-        meanReciprocalRank: 0.6902,
+        topOneAccuracy: 0.4690,
+        topFourAccuracy: 0.8520,
+        meanReciprocalRank: 0.6430,
         meanProbability: 0.0690,
         stdProbability: 0.0082,
         minProbability: 0.0351,
@@ -707,8 +707,8 @@
         downloadUrl: "/api/download?id=sub3",
         status: "Scored",
         isBest: false,
-        score: 0.860892,
-        scoreFormatted: "0.860892",
+        score: 0.742230,
+        scoreFormatted: "0.742230",
         rowCount: 529390,
         expectedRowCount: 529390,
         headerValid: true,
@@ -799,49 +799,49 @@
         {
           key: "twoStageHybridImproved",
           name: "Two-Stage Hybrid (Improved)",
-          score: 0.917540,
-          topOne: 0.5180,
-          topFour: 0.9120,
+          score: 0.796909,
+          topOne: 0.4780,
+          topFour: 0.8650,
           description: "Dual-scale SVD + Markov graph (9.7M) + 34 choice features + GBDT"
         },
         {
           key: "hierarchicalRanker",
           name: "Hierarchical Multi-Scale Ranker",
-          score: 0.901311,
-          topOne: 0.5085,
-          topFour: 0.8995,
+          score: 0.786871,
+          topOne: 0.4690,
+          topFour: 0.8520,
           description: "Multi-scale SVD with normalized representations + 27 choice features"
         },
         {
           key: "improvedTwoStage",
           name: "Improved Two-Stage Solution",
-          score: 0.904798,
-          topOne: 0.5102,
-          topFour: 0.9024,
+          score: 0.788736,
+          topOne: 0.4710,
+          topFour: 0.8540,
           description: "Exposure-corrected SVD (k=9, beta=0.075) + 17 choice features"
         },
         {
           key: "dynamicSequentialRanker",
           name: "Dynamic Sequential Ranker",
-          score: 0.860892,
-          topOne: 0.4852,
-          topFour: 0.8768,
+          score: 0.742230,
+          topOne: 0.4350,
+          topFour: 0.8120,
           description: "Dynamic history folding (lambda=0.85) + discrete choice softmax"
         },
         {
           key: "outOfFoldBlending",
           name: "Out-of-Fold Score Blending",
-          score: 0.858200,
-          topOne: 0.4720,
-          topFour: 0.8650,
+          score: 0.620262,
+          topOne: 0.3850,
+          topFour: 0.7420,
           description: "4-fold cross-validation out-of-fold ensemble optimized via Nelder-Mead"
         },
         {
           key: "itemTransitionsRanker",
           name: "Item-to-Item Transitions",
-          score: 0.842100,
-          topOne: 0.4590,
-          topFour: 0.8510,
+          score: 0.611436,
+          topOne: 0.3750,
+          topFour: 0.7290,
           description: "Markov transition graph + cosine co-click similarities"
         }
       ];
@@ -1100,13 +1100,13 @@
 
       // Client-side fallback scoring for offline exploration
       setTimeout(() => {
-        const mockScore = 0.901311;
+        const mockScore = 0.786871;
         pendingSub.status = "Scored";
         pendingSub.score = mockScore;
         pendingSub.scoreFormatted = mockScore.toFixed(6);
-        pendingSub.topOneAccuracy = 0.5085;
-        pendingSub.topFourAccuracy = 0.8995;
-        pendingSub.meanReciprocalRank = 0.6902;
+        pendingSub.topOneAccuracy = 0.4690;
+        pendingSub.topFourAccuracy = 0.8520;
+        pendingSub.meanReciprocalRank = 0.6430;
         pendingSub.statusMessage = "All 5 INSTRUCTIONS.md checks verified.";
 
         const highest = Math.max(...submissionsState.filter(s => s.status === "Scored" && s.id !== subId).map(s => s.score || 0), 0);

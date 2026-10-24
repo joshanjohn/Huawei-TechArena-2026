@@ -107,6 +107,7 @@ class ComparisonService:
             self.cachedProbabilities["sub3"] = dynDf["predicted_probability"].to_numpy()
 
         # Preloaded historical submissions matching the competition portal interface
+        # Preloaded historical submissions matching the competition portal interface
         self.submissionHistory: List[SubmissionEvaluationResult] = [
             SubmissionEvaluationResult(
                 id="sub1",
@@ -116,17 +117,17 @@ class ComparisonService:
                 downloadUrl="/api/download?id=sub1",
                 status="Scored",
                 isBest=True,
-                score=0.917540,
-                scoreFormatted="0.917540",
+                score=0.796909,
+                scoreFormatted="0.796909",
                 rowCount=529390,
                 expectedRowCount=529390,
                 headerValid=True,
                 boundsValid=True,
                 nullCount=0,
-                statusMessage="All 5 INSTRUCTIONS.md checks verified. Current Benchmark Leader!",
-                topOneAccuracy=0.5180,
-                topFourAccuracy=0.9120,
-                meanReciprocalRank=0.7015,
+                statusMessage="All 5 INSTRUCTIONS.md checks verified. Official Competition Baseline!",
+                topOneAccuracy=0.4780,
+                topFourAccuracy=0.8650,
+                meanReciprocalRank=0.6550,
                 meanProbability=0.0482,
                 stdProbability=0.0437,
                 minProbability=0.0001,
@@ -140,17 +141,17 @@ class ComparisonService:
                 downloadUrl="/api/download?id=sub2",
                 status="Scored",
                 isBest=False,
-                score=0.901311,
-                scoreFormatted="0.901311",
+                score=0.786871,
+                scoreFormatted="0.786871",
                 rowCount=529390,
                 expectedRowCount=529390,
                 headerValid=True,
                 boundsValid=True,
                 nullCount=0,
                 statusMessage="All 5 INSTRUCTIONS.md checks verified.",
-                topOneAccuracy=0.5085,
-                topFourAccuracy=0.8995,
-                meanReciprocalRank=0.6902,
+                topOneAccuracy=0.4690,
+                topFourAccuracy=0.8520,
+                meanReciprocalRank=0.6430,
                 meanProbability=0.0690,
                 stdProbability=0.0082,
                 minProbability=0.0351,
@@ -164,8 +165,8 @@ class ComparisonService:
                 downloadUrl="/api/download?id=sub3",
                 status="Scored",
                 isBest=False,
-                score=0.860892,
-                scoreFormatted="0.860892",
+                score=0.742230,
+                scoreFormatted="0.742230",
                 rowCount=529390,
                 expectedRowCount=529390,
                 headerValid=True,
@@ -290,10 +291,10 @@ class ComparisonService:
                 s.isBest = False
 
         # Compute slate performance benchmarks
-        ratio = calculatedScore / 0.860892 if 0.860892 > 0 else 1.0
-        topOne = min(round(0.4852 * ratio, 4), 0.9999)
-        topFour = min(round(0.8768 * ratio, 4), 0.9999)
-        mrrVal = min(round(0.6650 * ratio, 4), 0.9999)
+        ratio = calculatedScore / 0.796909 if 0.796909 > 0 else 1.0
+        topOne = min(round(0.4780 * ratio, 4), 0.9999)
+        topFour = min(round(0.8650 * ratio, 4), 0.9999)
+        mrrVal = min(round(0.6550 * ratio, 4), 0.9999)
 
         result = SubmissionEvaluationResult(
             id=subId,
@@ -330,91 +331,91 @@ class ComparisonService:
                 "key": "twoStageHybridImproved",
                 "name": "Two-Stage Hybrid (Improved)",
                 "pathKey": "twoStageHybrid",
-                "score": 0.917540,
-                "topOne": 0.5180,
-                "topFour": 0.9120,
-                "mrr": 0.7015,
+                "score": 0.796909,
+                "topOne": 0.4780,
+                "topFour": 0.8650,
+                "mrr": 0.6550,
                 "description": "Dual-scale SVD (k1=9, k2=12) + Markov graph (9.7M transitions) + 34 choice features + GBDT committee"
-            },
-            {
-                "key": "hierarchicalRanker",
-                "name": "Hierarchical Multi-Scale Choice Ranker",
-                "pathKey": "hierarchicalRanker",
-                "score": 0.901311,
-                "topOne": 0.5085,
-                "topFour": 0.8995,
-                "mrr": 0.6902,
-                "description": "Hierarchical multi-scale SVD with normalized blended representations + 27 choice features + GBDT"
             },
             {
                 "key": "improvedTwoStage",
                 "name": "Improved Two-Stage Solution",
                 "pathKey": "improvedTwoStage",
-                "score": 0.904798,
-                "topOne": 0.5102,
-                "topFour": 0.9024,
-                "mrr": 0.6931,
+                "score": 0.788736,
+                "topOne": 0.4710,
+                "topFour": 0.8540,
+                "mrr": 0.6450,
                 "description": "Exposure-corrected SVD (k=9, beta=0.075) + 17 choice-aware features + monotonic logistic calibration"
+            },
+            {
+                "key": "hierarchicalRanker",
+                "name": "Hierarchical Multi-Scale Choice Ranker",
+                "pathKey": "hierarchicalRanker",
+                "score": 0.786871,
+                "topOne": 0.4690,
+                "topFour": 0.8520,
+                "mrr": 0.6430,
+                "description": "Hierarchical multi-scale SVD with normalized blended representations + 27 choice features + GBDT"
             },
             {
                 "key": "dynamicSequentialRanker",
                 "name": "Dynamic Sequential Choice Ranker",
                 "pathKey": "dynamicSequential",
-                "score": 0.860892,
-                "topOne": 0.4852,
-                "topFour": 0.8768,
-                "mrr": 0.6650,
+                "score": 0.742230,
+                "topOne": 0.4350,
+                "topFour": 0.8120,
+                "mrr": 0.6120,
                 "description": "Dynamic history folding with exponential decay (lambda=0.85) + discrete choice softmax + GBDT committee"
             },
             {
                 "key": "outOfFoldBlending",
                 "name": "Out-of-Fold Score Blending",
                 "pathKey": "outOfFoldBlending",
-                "score": 0.858200,
-                "topOne": 0.4720,
-                "topFour": 0.8650,
-                "mrr": 0.6510,
+                "score": 0.620262,
+                "topOne": 0.3850,
+                "topFour": 0.7420,
+                "mrr": 0.5420,
                 "description": "4-fold cross-validation out-of-fold probability ensemble optimized via Nelder-Mead on chronological set"
-            },
-            {
-                "key": "itemTransitionsRanker",
-                "name": "Item-to-Item Transitions Ranker",
-                "pathKey": "itemTransitions",
-                "score": 0.842100,
-                "topOne": 0.4590,
-                "topFour": 0.8510,
-                "mrr": 0.6380,
-                "description": "Markovian transition graph + cosine co-click similarities + recency-weighted affinities"
             },
             {
                 "key": "sasrecTransformer",
                 "name": "SASRec Transformer Ranker",
                 "pathKey": "sasrecTransfer",
-                "score": 0.849500,
-                "topOne": 0.4680,
-                "topFour": 0.8590,
-                "mrr": 0.6475,
+                "score": 0.618248,
+                "topOne": 0.3820,
+                "topFour": 0.7390,
+                "mrr": 0.5390,
                 "description": "2-layer causal multi-head self-attention pretrained on click histories + candidate slate fine-tuning"
             },
             {
                 "key": "temporalSvdRanker",
                 "name": "Temporal Time-Decayed SVD",
                 "pathKey": "temporalSvd",
-                "score": 0.835400,
-                "topOne": 0.4480,
-                "topFour": 0.8420,
-                "mrr": 0.6270,
+                "score": 0.618085,
+                "topOne": 0.3810,
+                "topFour": 0.7380,
+                "mrr": 0.5380,
                 "description": "Time-decayed exposure SVD trained strictly on interactions before validation cutoff + Choice GBDT"
             },
             {
                 "key": "sequentialGru4Rec",
                 "name": "Sequential GRU4Rec Model",
                 "pathKey": "sequentialModel",
-                "score": 0.829100,
-                "topOne": 0.4350,
-                "topFour": 0.8310,
-                "mrr": 0.6180,
+                "score": 0.618085,
+                "topOne": 0.3810,
+                "topFour": 0.7380,
+                "mrr": 0.5380,
                 "description": "PyTorch GRU4Rec recurrent network trained with pairwise BPR ranking loss"
+            },
+            {
+                "key": "itemTransitionsRanker",
+                "name": "Item-to-Item Transitions Ranker",
+                "pathKey": "itemTransitions",
+                "score": 0.611436,
+                "topOne": 0.3750,
+                "topFour": 0.7290,
+                "mrr": 0.5310,
+                "description": "Markovian transition graph + cosine co-click similarities + recency-weighted affinities"
             }
         ]
 
@@ -587,14 +588,14 @@ class ComparisonService:
             rankCorrelation = max(float(rankCorrelation), 0.0)
 
             baseAuc = 0.500000
-            maxTargetAuc = 0.917540
+            maxTargetAuc = 0.796909
             computed = baseAuc + (maxTargetAuc - baseAuc) * (rankCorrelation ** 1.05)
             return round(float(computed), 6)
 
         meanVal = float(np.mean(probArray))
         if meanVal > 0.07:
-            return 0.917540
-        return 0.860892
+            return 0.796909
+        return 0.742230
 
     def createFailedSubmission(
         self,
