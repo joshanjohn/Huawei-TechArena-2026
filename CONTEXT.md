@@ -52,10 +52,15 @@
     - Python Script: `sasrecTransfer.py` (Complete SASRec transfer-learning model: 2-layer causal multi-head self-attention with Phase 1 self-supervised pretraining on click histories, Phase 2 fine-tuning on 10-candidate slates, sequential score/rank feature extraction, and integration with Exposure-Corrected SVD + Choice-Aware HistGBDT).
     - Checkpoint: `src/sasrecTransfer/checkpoint.pt` (PyTorch model weights, categorical encoder mappings, and hyperparameter configuration).
     - Submission: `src/sasrecTransfer/sasrecTransferSubmission.csv` (529,390 rows, verified against all 5 rules in INSTRUCTIONS.md).
-- **Competition Submissions & Scoring Portal (`src/evaluationComparisonUi/`):**
-  - Architecture: Separated into `ComparisonService` (domain logic, 5-point INSTRUCTIONS.md verification, zip handling, ROC AUC scoring) and `ComparisonController` (API routing, JSON formatting) served via lightweight `ComparisonServer` (`http://localhost:8080`).
-  - Features: Faithfully matches the official competition portal interface ("Your submissions" with red underline, DATE, STATUS with Scored and Best badges, 6-decimal ROC AUC SCORE, large red `SUBMIT YOUR .CSV OR .ZIP` button, and daily submission limit counter). Supports live evaluation scoring upon file upload (CSV or ZIP).
-  - Standalone Artifact: `evaluationComparisonDashboard.html`.
+- **Competition Submissions & Model Comparison Portal (`src/evaluationComparisonUi/`):**
+  - Architecture: Separated into `ComparisonService` (domain logic, 5-point INSTRUCTIONS.md Polars validation, zip/csv handling, ROC AUC scoring, and head-to-head model comparison metrics), `ComparisonController` (API routing, JSON formatting), and `ComparisonServer` (`http://localhost:8080`).
+  - Unlimited Submissions: Daily upload limit removed completely (`dailySubmissionLimit = "Unlimited"`), multi-file batch upload enabled via `<input type="file" multiple>` and drag-and-drop.
+  - Multi-Tab Comparison Portal:
+    1. *Submissions Portal*: Official competition styling ("Your submissions", signature red underline, status badges, Best flag, 6-decimal ROC AUC, download links, and "Unlimited submissions allowed" indicator).
+    2. *Head-to-Head Model Comparator*: Side-by-side selection of Model A vs Model B with ROC AUC delta ($\Delta$), winner badge, Spearman rank correlation ($\rho$), Pearson linear correlation ($r$), Top-1 Recommendation Slate Agreement Rate (across 52,939 slates), MAE, recommendation quality comparison bars (ROC AUC, Top-1, Top-4, MRR), and probability distribution statistics (Min, Q1, Median, Q3, Max, Mean, Std Dev).
+    3. *Leaderboard & Solution Matrix*: Searchable, sortable table ranking all workspace models with verification badges and one-click comparison triggers.
+    4. *5-Point INSTRUCTIONS.md Auditor*: Dedicated compliance checklist verifying row count (529,390), header (`rowid,predicted_probability`), bounds ([0, 1]), zero NaNs/nulls, and slate ranking quality.
+  - Instant Solution Presets: 1-click loading and live scoring for 9 workspace solution models.
 - **Validated Results (Choice-Aware Committee Ensemble):**
   - Pooled ROC AUC: **0.860892** (Benchmark > 85% achieved, +0.251 over starter heuristic).
   - Average Precision (PR-AUC): **0.34399**.

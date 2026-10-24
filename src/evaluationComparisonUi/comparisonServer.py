@@ -1,5 +1,5 @@
 """
-Lightweight HTTP server serving the Competition Submissions Portal and REST API.
+Lightweight HTTP server serving the Competition Submissions & Model Comparison Portal and REST API.
 Built using standard Python libraries with zero external web dependencies.
 Follows Clean Code principles, Controller-Service separation, and zero underscore naming convention.
 """
@@ -39,7 +39,7 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(jsonBytes)))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name, X-Preset-Key")
         self.end_headers()
         self.wfile.write(jsonBytes)
 
@@ -48,7 +48,7 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.NO_CONTENT)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name, X-Preset-Key")
         self.end_headers()
 
     def do_GET(self):
@@ -60,6 +60,24 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         if pathStr == "/api/submissions":
             resp = comparisonControllerInstance.getSubmissionsList()
             self.sendJsonResponse(resp)
+            return
+
+        if pathStr == "/api/presets":
+            resp = comparisonControllerInstance.getPresetSolutionsList()
+            self.sendJsonResponse(resp)
+            return
+
+        if pathStr == "/api/compare":
+            subIdA = queryParams.get("a", [""])[0]
+            subIdB = queryParams.get("b", [""])[0]
+            if not subIdA or not subIdB:
+                self.sendJsonResponse({"success": False, "error": "Query parameters 'a' and 'b' are required"}, statusCode=400)
+                return
+            try:
+                report = comparisonControllerInstance.compareSubmissions(subIdA, subIdB)
+                self.sendJsonResponse(report)
+            except Exception as exc:
+                self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
             return
 
         if pathStr == "/api/download":
@@ -114,6 +132,18 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
                 self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
             return
 
+        if pathStr == "/api/presets/load":
+            try:
+                presetKey = self.headers.get("X-Preset-Key", "")
+                if not presetKey and postBody:
+                    parsedJson = json.loads(postBody.decode("utf-8"))
+                    presetKey = parsedJson.get("presetKey", "")
+                resp = comparisonControllerInstance.loadPresetSubmission(presetKey)
+                self.sendJsonResponse(resp)
+            except Exception as exc:
+                self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
+            return
+
         self.sendJsonResponse({"error": f"Endpoint not found: {pathStr}"}, statusCode=404)
 
 
@@ -122,8 +152,9 @@ def runServer(port: int = 8080):
     serverAddress = ("", port)
     httpd = ThreadingHTTPServer(serverAddress, ComparisonApiHandler)
     print("\n========================================================")
-    print("TechArena 2026 Phase 1 Submission & Scoring Portal")
+    print("TechArena 2026 Phase 1 Submission & Comparison Portal")
     print(f"URL: http://localhost:{port}")
+    print("Unlimited uploads active: No daily quota restrictions")
     print("========================================================\n")
     try:
         httpd.serve_forever()
