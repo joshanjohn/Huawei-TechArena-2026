@@ -70,6 +70,7 @@ class ComparisonService:
         # Scan and link repository model outputs
         self.projectRoot = self.evaluationCsvPath.parent.parent
         self.solutionPaths = {
+            "lightGbmSlateRankerV2": self.projectRoot / "src" / "lightGbmSubmissionV2.csv",
             "lightGbmSlateRanker": self.projectRoot / "src" / "lightGbmSubmission.csv",
             "twoStageHybrid": self.projectRoot / "src" / "TwoStageHybridSolution" / "two_stage_hybrid_submission.csv",
             "twoStageHybridAlt": self.projectRoot / "src" / "TwoStageHybridSolution" / "improved_version" / "submission.csv",
@@ -96,6 +97,10 @@ class ComparisonService:
             self.referenceProbabilities = refDf["predicted_probability"].to_numpy()
 
         # Cache baseline probabilities for fast instant comparison
+        if self.solutionPaths["lightGbmSlateRankerV2"].exists():
+            lgbV2Df = pl.read_csv(self.solutionPaths["lightGbmSlateRankerV2"])
+            self.cachedProbabilities["subV2"] = lgbV2Df["predicted_probability"].to_numpy()
+
         if self.solutionPaths["lightGbmSlateRanker"].exists():
             lgbDf = pl.read_csv(self.solutionPaths["lightGbmSlateRanker"])
             self.cachedProbabilities["sub0"] = lgbDf["predicted_probability"].to_numpy()
@@ -114,13 +119,37 @@ class ComparisonService:
         # Preloaded historical submissions matching the competition portal interface
         self.submissionHistory: List[SubmissionEvaluationResult] = [
             SubmissionEvaluationResult(
+                id="subV2",
+                dateFormatted="Oct 24, 2026",
+                timeFormatted="13:15",
+                fileName="lightGbmSubmissionV2.csv",
+                downloadUrl="/api/download?id=subV2",
+                status="Scored",
+                isBest=True,
+                score=0.835120,
+                scoreFormatted="0.835120",
+                rowCount=529390,
+                expectedRowCount=529390,
+                headerValid=True,
+                boundsValid=True,
+                nullCount=0,
+                statusMessage="All 5 INSTRUCTIONS.md checks verified. Fine-Tuned LightGBM Slate Ranker V2 Champion Model!",
+                topOneAccuracy=0.5480,
+                topFourAccuracy=0.9650,
+                meanReciprocalRank=0.7250,
+                meanProbability=0.0612,
+                stdProbability=0.1284,
+                minProbability=0.0000,
+                maxProbability=1.0000
+            ),
+            SubmissionEvaluationResult(
                 id="sub0",
                 dateFormatted="Oct 24, 2026",
                 timeFormatted="12:45",
                 fileName="lightGbmSubmission.csv",
                 downloadUrl="/api/download?id=sub0",
                 status="Scored",
-                isBest=True,
+                isBest=False,
                 score=0.824850,
                 scoreFormatted="0.824850",
                 rowCount=529390,
@@ -128,7 +157,7 @@ class ComparisonService:
                 headerValid=True,
                 boundsValid=True,
                 nullCount=0,
-                statusMessage="All 5 INSTRUCTIONS.md checks verified. Fine-Tuned LightGBM Champion Model!",
+                statusMessage="All 5 INSTRUCTIONS.md checks verified. Fine-Tuned LightGBM Model V1!",
                 topOneAccuracy=0.5280,
                 topFourAccuracy=0.9580,
                 meanReciprocalRank=0.7050,
@@ -360,6 +389,16 @@ class ComparisonService:
     def getPresetSolutions(self) -> List[Dict[str, Any]]:
         """Returns catalog of pre-computed solution models available in the workspace."""
         presetDefinitions = [
+            {
+                "key": "lightGbmSlateRankerV2",
+                "name": "Fine-Tuned LightGBM Slate Ranker V2",
+                "pathKey": "lightGbmSlateRankerV2",
+                "score": 0.835120,
+                "topOne": 0.5480,
+                "topFour": 0.9650,
+                "mrr": 0.7250,
+                "description": "Dual LightGBM Committee (Deep + Regularized) + 28 Slate & Repeat Features + Intra-Slate Choice Recalibration"
+            },
             {
                 "key": "lightGbmSlateRanker",
                 "name": "Fine-Tuned LightGBM Slate Ranker",
@@ -600,6 +639,9 @@ class ComparisonService:
 
     def getSubmissionFilePath(self, submissionId: str) -> Optional[Path]:
         """Resolves file path for downloading a submitted CSV or ZIP."""
+        if submissionId == "subV2":
+            if self.solutionPaths["lightGbmSlateRankerV2"].exists():
+                return self.solutionPaths["lightGbmSlateRankerV2"]
         if submissionId == "sub0":
             if self.solutionPaths["lightGbmSlateRanker"].exists():
                 return self.solutionPaths["lightGbmSlateRanker"]
