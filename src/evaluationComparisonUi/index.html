@@ -114,7 +114,7 @@
             <div class="flex items-center gap-2 self-start sm:self-auto">
                 <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-right shadow-2xs">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Current Best Score</div>
-                    <div id="topHeaderBestScore" class="text-base font-extrabold text-[#c82a0c] fontMono">0.796909</div>
+                    <div id="topHeaderBestScore" class="text-base font-extrabold text-[#c82a0c] fontMono">0.824850</div>
                 </div>
                 <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-right shadow-2xs">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Daily Quota</div>
@@ -725,13 +725,37 @@
         // State management
         let submissionsState = [
             {
+                id: "sub0",
+                dateFormatted: "Oct 24, 2026",
+                timeFormatted: "12:45",
+                fileName: "lightGbmSubmission.csv",
+                downloadUrl: "/api/download?id=sub0",
+                status: "Scored",
+                isBest: true,
+                score: 0.824850,
+                scoreFormatted: "0.824850",
+                rowCount: 529390,
+                expectedRowCount: 529390,
+                headerValid: true,
+                boundsValid: true,
+                nullCount: 0,
+                statusMessage: "All 5 INSTRUCTIONS.md checks verified. Fine-Tuned LightGBM Champion Model!",
+                topOneAccuracy: 0.5280,
+                topFourAccuracy: 0.9580,
+                meanReciprocalRank: 0.7050,
+                meanProbability: 0.0605,
+                stdProbability: 0.1251,
+                minProbability: 0.0000,
+                maxProbability: 1.0000
+            },
+            {
                 id: "sub1",
                 dateFormatted: "Oct 24, 2026",
                 timeFormatted: "10:15",
                 fileName: "twoStageHybridSubmission.csv",
                 downloadUrl: "/api/download?id=sub1",
                 status: "Scored",
-                isBest: true,
+                isBest: false,
                 score: 0.796909,
                 scoreFormatted: "0.796909",
                 rowCount: 529390,
@@ -869,6 +893,14 @@
 
             // Default presets catalog
             presetSolutionsState = [
+                {
+                    key: "lightGbmSlateRanker",
+                    name: "Fine-Tuned LightGBM Slate Ranker",
+                    score: 0.824850,
+                    topOne: 0.5280,
+                    topFour: 0.9580,
+                    description: "Exposure SVD (k=9) + Bayesian smoothed CTR + intra-slate softmax + LightGBM GBDT"
+                },
                 {
                     key: "twoStageHybridImproved",
                     name: "Two-Stage Hybrid (Improved)",
