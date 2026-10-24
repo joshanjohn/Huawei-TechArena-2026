@@ -1,5 +1,5 @@
 """
-Lightweight HTTP server serving the Submission Evaluator and REST API.
+Lightweight HTTP server serving the Competition Submissions & Model Comparison Portal and REST API.
 Built using standard Python libraries with zero external web dependencies.
 Follows Clean Code principles, Controller-Service separation, and zero underscore naming convention.
 """
@@ -10,7 +10,6 @@ import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Tuple
 from urllib.parse import parse_qs, urlparse
 
 from comparisonController import ComparisonController
@@ -68,6 +67,19 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
             self.sendJsonResponse(resp)
             return
 
+        if pathStr == "/api/compare":
+            subIdA = queryParams.get("a", [""])[0]
+            subIdB = queryParams.get("b", [""])[0]
+            if not subIdA or not subIdB:
+                self.sendJsonResponse({"success": False, "error": "Query parameters 'a' and 'b' are required"}, statusCode=400)
+                return
+            try:
+                report = comparisonControllerInstance.compareSubmissions(subIdA, subIdB)
+                self.sendJsonResponse(report)
+            except Exception as exc:
+                self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
+            return
+
         if pathStr == "/api/download":
             subId = queryParams.get("id", [""])[0]
             filePath = comparisonControllerInstance.getDownloadPath(subId)
@@ -103,32 +115,6 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
         # Fallback 404
         self.sendJsonResponse({"error": f"Path not found: {pathStr}"}, statusCode=404)
 
-    def parseMultipartBody(self, bodyBytes: bytes, contentType: str) -> Tuple[bytes, str]:
-        """Extracts file bytes and filename from multipart/form-data request."""
-        boundary = None
-        for part in contentType.split(";"):
-            part = part.strip()
-            if part.startswith("boundary="):
-                boundary = part.split("=", 1)[1].strip('"').encode("utf-8")
-                break
-        if not boundary:
-            return bodyBytes, "submission.csv"
-
-        delimiter = b"--" + boundary
-        sections = bodyBytes.split(delimiter)
-        for sec in sections:
-            if b"Content-Disposition" in sec and b'filename="' in sec:
-                parts = sec.split(b"\r\n\r\n", 1)
-                if len(parts) == 2:
-                    headersPart, fileData = parts
-                    fileData = fileData.rstrip(b"\r\n")
-                    fileName = "submission.csv"
-                    for line in headersPart.decode("latin1", errors="ignore").split("\r\n"):
-                        if "filename=" in line:
-                            fileName = line.split('filename="', 1)[1].split('"', 1)[0]
-                    return fileData, fileName
-        return bodyBytes, "submission.csv"
-
     def do_POST(self):
         """Routes POST requests for file uploads and scoring."""
         parsedUrl = urlparse(self.path)
@@ -139,17 +125,8 @@ class ComparisonApiHandler(BaseHTTPRequestHandler):
 
         if pathStr == "/api/submissions":
             try:
-                contentType = self.headers.get("Content-Type", "")
-                fileNameHeader = self.headers.get("X-File-Name", "")
-
-                if "multipart/form-data" in contentType:
-                    fileBytes, extractedFileName = self.parseMultipartBody(postBody, contentType)
-                    fileName = fileNameHeader or extractedFileName or "submission.csv"
-                else:
-                    fileBytes = postBody
-                    fileName = fileNameHeader or "submission.csv"
-
-                resp = comparisonControllerInstance.submitFile(fileName, fileBytes)
+                fileNameHeader = self.headers.get("X-File-Name", "submission.csv")
+                resp = comparisonControllerInstance.submitFile(fileNameHeader, postBody)
                 self.sendJsonResponse(resp)
             except Exception as exc:
                 self.sendJsonResponse({"success": False, "error": str(exc)}, statusCode=400)
@@ -175,9 +152,9 @@ def runServer(port: int = 8080):
     serverAddress = ("", port)
     httpd = ThreadingHTTPServer(serverAddress, ComparisonApiHandler)
     print("\n========================================================")
-    print("TechArena 2026 Phase 1 Submission Evaluator Service")
+    print("TechArena 2026 Phase 1 Submission & Comparison Portal")
     print(f"URL: http://localhost:{port}")
-    print("Evaluation criteria strictly loaded from INSTRUCTIONS.md")
+    print("Unlimited uploads active: No daily quota restrictions")
     print("========================================================\n")
     try:
         httpd.serve_forever()
