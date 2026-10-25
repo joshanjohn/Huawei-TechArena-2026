@@ -184,14 +184,19 @@ def trainChoiceModel(
             optimizer.step()
 
     model.eval()
-    with torch.no_grad():
-        testUserTensor = torch.tensor(trainDict["e_user"][firstEventIndices], dtype=torch.long, device=executionDevice)
-        testCandidateTensor = torch.tensor(candidateItems[firstEventIndices], dtype=torch.long, device=executionDevice)
-        evaluationLogits = model(testUserTensor, testCandidateTensor, torch.ones(len(firstEventIndices), dtype=torch.bool, device=executionDevice))
-        evaluationProbabilities = torch.softmax(evaluationLogits, dim=1)[:, :10].cpu().numpy()
+    if len(firstEventIndices) > 0:
+        with torch.no_grad():
+            testUserTensor = torch.tensor(trainDict["e_user"][firstEventIndices], dtype=torch.long, device=executionDevice)
+            testCandidateTensor = torch.tensor(candidateItems[firstEventIndices], dtype=torch.long, device=executionDevice)
+            evaluationLogits = model(testUserTensor, testCandidateTensor, torch.ones(len(firstEventIndices), dtype=torch.bool, device=executionDevice))
+            evaluationProbabilities = torch.softmax(evaluationLogits, dim=1)[:, :10].cpu().numpy()
 
-    testLabels = clickLabels[firstEventIndices].ravel()
-    validationAuc = computeRocAuc(testLabels, evaluationProbabilities.ravel())
+        testLabels = clickLabels[firstEventIndices].ravel()
+        validationAuc = computeRocAuc(testLabels, evaluationProbabilities.ravel())
+    else:
+        evaluationProbabilities = None
+        testLabels = None
+        validationAuc = None
 
     return {
         "model": model,

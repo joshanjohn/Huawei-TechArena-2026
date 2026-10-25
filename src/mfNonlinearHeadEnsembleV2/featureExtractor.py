@@ -13,7 +13,8 @@ from commonConfig import (
 )
 
 
-def computePriorExposureSequence(eventIndices, candidateSlate, referenceIndices):
+def computePriorExposureSequence(eventIndices, candidateSlate, referenceIndices, targetDataset=None):
+    targetDict = targetDataset if targetDataset is not None else trainDict
     referenceUsers = np.repeat(trainDict["e_user"][referenceIndices], 10).astype(np.int64)
     referenceTimestamps = np.repeat(trainDict["e_ts"][referenceIndices], 10)
     referenceItems = candidateItems[referenceIndices].ravel()
@@ -26,8 +27,8 @@ def computePriorExposureSequence(eventIndices, candidateSlate, referenceIndices)
     sortedTimestamps = referenceTimestamps[sortOrder]
     cumulativeClicks = np.r_[0, np.cumsum(referenceClicks[sortOrder])]
 
-    queryUsers = np.repeat(trainDict["e_user"][eventIndices], 10).astype(np.int64)
-    queryTimestamps = np.repeat(trainDict["e_ts"][eventIndices], 10)
+    queryUsers = np.repeat(targetDict["e_user"][eventIndices], 10).astype(np.int64)
+    queryTimestamps = np.repeat(targetDict["e_ts"][eventIndices], 10)
     queryItems = candidateSlate.ravel()
     queryKeys = queryUsers * totalItems + queryItems
 
@@ -68,17 +69,34 @@ def extractAdvancedFeatures(
     icaComponents,
     referenceEventIndices,
     cutoffTimestamp,
+    targetDataset=None,
 ):
-    users = trainDict["e_user"][eventIndices]
-    historyItems = trainDict["e_hitem"][eventIndices]
-    historyTimestamps = trainDict["e_hts"][eventIndices]
-    historyLengths = trainDict["e_hlen"][eventIndices].astype(int)
-    eventTimestamps = trainDict["e_ts"][eventIndices]
+    targetDict = targetDataset if targetDataset is not None else trainDict
 
-    userVectors = userEmbeddings[users]
+    users = targetDict["e_user"][eventIndices]
+    historyItems = targetDict["e_hitem"][eventIndices]
+    historyTimestamps = targetDict["e_hts"][eventIndices]
+    historyLengths = targetDict["e_hlen"][eventIndices].astype(int)
+    eventTimestamps = targetDict["e_ts"][eventIndices]
+
+    isUserInEmbeddings = users < len(userEmbeddings)
+    safeUserIndices = np.where(isUserInEmbeddings, users, 0)
+    userVectors = userEmbeddings[safeUserIndices]
+
+    hasHistory = historyItems >= 0
+    safeHistoryItems = np.where(hasHistory, historyItems, 0)
+    normalizedItemEmbeddings = itemEmbeddings / (np.linalg.norm(itemEmbeddings, axis=1, keepdims=True) + 1e-9)
+
+    foldedUserVectors = (normalizedItemEmbeddings[safeHistoryItems] * hasHistory[..., None]).sum(axis=1)
+    foldedUserVectors /= np.maximum(np.linalg.norm(foldedUserVectors, axis=1, keepdims=True), 1e-9)
+
+    userVectors = np.where(isUserInEmbeddings[:, None], userVectors, foldedUserVectors)
+
     candidateVectors = itemEmbeddings[candidateSlate]
     rawCandidateScores = np.einsum("ed,ecd->ec", userVectors, candidateVectors) + itemBiases[candidateSlate]
-    userNullLogits = nullBiases[users]
+
+    meanNullBias = float(nullBiases.mean())
+    userNullLogits = np.where(isUserInEmbeddings, nullBiases[safeUserIndices], meanNullBias)
 
     combinedLogits = np.concatenate([rawCandidateScores, userNullLogits[:, None]], axis=1)
     combinedLogits -= combinedLogits.max(axis=1, keepdims=True)
@@ -107,15 +125,9 @@ def extractAdvancedFeatures(
 
     candidateRanks = (-rawCandidateScores).argsort(axis=1).argsort(axis=1)
 
-    hasHistory = historyItems >= 0
-    safeHistoryItems = np.where(hasHistory, historyItems, 0)
-    normalizedItemEmbeddings = itemEmbeddings / (np.linalg.norm(itemEmbeddings, axis=1, keepdims=True) + 1e-9)
-
-    historyVectors = (normalizedItemEmbeddings[safeHistoryItems] * hasHistory[..., None]).sum(axis=1)
-    historyVectors /= np.maximum(np.linalg.norm(historyVectors, axis=1, keepdims=True), 1e-9)
     historyCosine = np.where(
         historyLengths[:, None] > 0,
-        np.einsum("ecd,ed->ec", normalizedItemEmbeddings[candidateSlate], historyVectors),
+        np.einsum("ecd,ed->ec", normalizedItemEmbeddings[candidateSlate], foldedUserVectors),
         -1.0,
     )
 
@@ -133,10 +145,9 @@ def extractAdvancedFeatures(
     recencyWeightedRepeat = np.where(isItemInHistory, 1.0 / (1.0 + timeGapsHours), 0.0).sum(axis=2)
 
     priorImpressions, priorClicks = computePriorExposureSequence(
-        eventIndices, candidateSlate, referenceEventIndices
+        eventIndices, candidateSlate, referenceEventIndices, targetDataset=targetDataset
     )
 
-    allClicks = fetchAllClicks()
     globalItemImpressions = np.bincount(candidateItems.ravel(), minlength=totalItems)
     itemImpressionVolume = np.log1p(globalItemImpressions[candidateSlate])
 
@@ -146,7 +157,8 @@ def extractAdvancedFeatures(
         clickLabels[referenceEventIndices].sum(axis=1),
         minlength=totalUsers,
     )
-    userHistoricalCtr = (referenceUserClicks[users] + 3.15) / (referenceUserEvents[users] + 5.0)
+    safeUserCtrIndices = np.clip(users, 0, totalUsers - 1)
+    userHistoricalCtr = (referenceUserClicks[safeUserCtrIndices] + 3.15) / (referenceUserEvents[safeUserCtrIndices] + 5.0)
 
     alignedUserIca = userVectors @ np.linalg.pinv(icaComponents)
     alignedCandidateIca = candidateVectors @ icaComponents.T
