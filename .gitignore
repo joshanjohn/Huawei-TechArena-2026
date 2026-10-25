@@ -18,5 +18,7 @@ ENV/
 .env.*
 !.env.example
 /data
+*.npz
+*.pt
 src/evaluationComparisonUi/uploads/
 src/evaluationComparisonUi/storage/
