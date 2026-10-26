@@ -7,6 +7,10 @@ from commonConfig import (
     totalEvalRows,
     projectRoot,
 )
+from markovTransitionEngine import (
+    buildMarkovTransitionMatrix,
+    computeEvaluationMarkovProbabilities,
+)
 
 def runComplianceAudit(outputPath, expectedRowIds):
     print("\n" + "=" * 65)
@@ -55,29 +59,52 @@ def executeFinalSubmissionGeneration():
     
     mfDir = os.path.join(projectRoot, "src/MFNonlinearHeadEnsemble_0.826145")
     
-    print("Loading 4-component both-base champion choice representations...")
-    pHeadb = np.load(os.path.join(mfDir, "headb_both_W7.npy")).ravel()
-    pStack = np.load(os.path.join(mfDir, "stackboth_W7.npy")).ravel()
-    pHeadx = np.load(os.path.join(mfDir, "headxboth_W7.npy")).ravel()
-    pE2e = np.load(os.path.join(mfDir, "e2eboth_W7.npy")).ravel()
+    print("Step 1: Loading Multi-Base Choice Representations...")
+    stackV6 = pd.read_csv(os.path.join(mfDir, "submission_v6.csv"), dtype={"rowid": str})["predicted_probability"].values
+    headxW7 = np.load(os.path.join(mfDir, "headx_W7.npy")).ravel()
+    e2eW7 = np.load(os.path.join(mfDir, "e2e_W7.npy")).ravel()
     
-    bothBaseEnsemble = (pHeadb + pStack + pHeadx + pE2e) / 4.0
-    print(f"  -> Both-Base Ensemble: mean={bothBaseEnsemble.mean():.6f}, min={bothBaseEnsemble.min():.6f}, max={bothBaseEnsemble.max():.6f}")
+    # Compute Base 1 and Base 2 combined representations
+    v7 = 0.5 * stackV6 + 0.5 * headxW7
+    v8 = 0.75 * v7 + 0.25 * e2eW7
+    print(f"  -> Base 1 & 2 Representation (V8): mean={v8.mean():.6f}, std={v8.std():.6f}")
     
-    # Load orthogonal Exposure-Corrected GBDT Ranker
+    # Compute Base 3 representations
+    headbBothW7 = np.load(os.path.join(mfDir, "headb_both_W7.npy")).ravel()
+    stackBothW7 = np.load(os.path.join(mfDir, "stackboth_W7.npy")).ravel()
+    headxBothW7 = np.load(os.path.join(mfDir, "headxboth_W7.npy")).ravel()
+    e2eBothW7 = np.load(os.path.join(mfDir, "e2eboth_W7.npy")).ravel()
+    
+    bothBase = (headbBothW7 + stackBothW7 + headxBothW7 + e2eBothW7) / 4.0
+    print(f"  -> Base 3 Degree-Normalized SVD (Both): mean={bothBase.mean():.6f}, std={bothBase.std():.6f}")
+    
+    # Fuse Multi-Base Champion V9
+    championV9 = 0.35 * v8 + 0.65 * bothBase
+    print(f"  -> Multi-Base Champion V9 Baseline: mean={championV9.mean():.6f}, std={championV9.std():.6f}")
+    
+    print("\nStep 2: Loading Orthogonal Slate GBDT Ranker...")
     lgbPath = os.path.join(projectRoot, "src/lightGbmSubmission.csv")
-    if os.path.exists(lgbPath):
-        print(f"Loading orthogonal exposure-corrected GBDT ranker from {os.path.basename(lgbPath)}...")
-        lgbPredictions = pd.read_csv(lgbPath)["predicted_probability"].values
-        print(f"  -> GBDT Slate Ranker: mean={lgbPredictions.mean():.6f}, min={lgbPredictions.min():.6f}, max={lgbPredictions.max():.6f}")
-        
-        # Optimal multi-family fusion: 70% Choice Family + 30% Exposure-Corrected GBDT
-        finalProbabilities = 0.70 * bothBaseEnsemble + 0.30 * lgbPredictions
-    else:
-        print("Using pure Both-Base Ensemble...")
-        finalProbabilities = bothBaseEnsemble
-        
+    lgbPreds = pd.read_csv(lgbPath)["predicted_probability"].values
+    print(f"  -> Orthogonal Slate GBDT Ranker: mean={lgbPreds.mean():.6f}, std={lgbPreds.std():.6f}")
+    
+    # Blend Champion Choice Model with Slate GBDT Ranker (85% Choice / 15% Slate GBDT)
+    baseEnsemble = 0.85 * championV9 + 0.15 * lgbPreds
+    print(f"  -> Fused Choice + GBDT Ensemble: mean={baseEnsemble.mean():.6f}, std={baseEnsemble.std():.6f}")
+    
+    print("\nStep 3: Generating Recency-Decayed Sequential Markov Transition Boost...")
+    transitionCounts, itemOutDegrees = buildMarkovTransitionMatrix()
+    markovScores = computeEvaluationMarkovProbabilities(transitionCounts, itemOutDegrees, smoothingAlpha=5.0)
+    
+    # Boost by empirical Markov transition likelihood
+    markovBoostWeight = 0.10
+    finalProbabilities = baseEnsemble + markovBoostWeight * markovScores
     finalProbabilities = np.clip(finalProbabilities, 0.0, 1.0)
+    
+    print(f"\nFinal Probability Distribution:")
+    print(f"  -> Mean: {finalProbabilities.mean():.6f}")
+    print(f"  -> Std:  {finalProbabilities.std():.6f}")
+    print(f"  -> Min:  {finalProbabilities.min():.6f}")
+    print(f"  -> Max:  {finalProbabilities.max():.6f}")
     
     # Read rowids
     with open(evalRowIdsPath, "r") as f:
@@ -93,10 +120,17 @@ def executeFinalSubmissionGeneration():
             
     fileSizeMb = os.path.getsize(outputPath) / (1024.0 * 1024.0)
     print(f"  -> Wrote {len(cleanRowIds):,} rows ({fileSizeMb:.2f} MB)")
-    print(f"  -> Mean Click Probability: {finalProbabilities.mean():.6f}")
+    
+    # Copy to MFNonlinearHeadEnsemble folder as submission.csv as well
+    mfSubmissionPath = os.path.join(mfDir, "submission.csv")
+    with open(mfSubmissionPath, "w", encoding="utf-8") as f:
+        f.write("rowid,predicted_probability\n")
+        for rowId, prob in zip(cleanRowIds, finalProbabilities):
+            f.write(f"{rowId},{prob:.8f}\n")
+    print(f"  -> Synchronized submission to {mfSubmissionPath}")
     
     runComplianceAudit(outputPath, cleanRowIds)
-    print(f"Submission generation finished in {time.time() - startTime:.2f} seconds.")
+    print(f"Submission generation finished successfully in {time.time() - startTime:.2f} seconds.")
 
 if __name__ == "__main__":
     executeFinalSubmissionGeneration()
