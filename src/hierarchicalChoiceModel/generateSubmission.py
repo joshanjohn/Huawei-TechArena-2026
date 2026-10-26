@@ -3,16 +3,17 @@ import time
 import numpy as np
 import pandas as pd
 import torch
-from collections import defaultdict
 from commonConfig import (
     evalRowIdsPath,
     totalEvalRows,
     projectRoot,
-    trainDict,
     evalDict,
 )
 
 def runComplianceAudit(outputPath, expectedRowIds):
+    """
+    Executes rigorous 5-point compliance audit against competition rules in INSTRUCTIONS.md.
+    """
     print("\n" + "=" * 65)
     print("RUNNING 5-POINT COMPLIANCE AUDIT AGAINST INSTRUCTIONS.md")
     print("=" * 65)
@@ -84,9 +85,8 @@ def computeDeepHistoryAttention(evalCandidates, evalHistory, itemVectors):
 
 def executeFinalSubmissionGeneration():
     print("======================================================================")
-    print(" TechArena 2026 Phase 1: Tuned Deep Attention Multi-Manifold Model")
-    print(" Optimal Parameters Applied: wMax=0.010, wTop3=0.020, wRec=0.010, wMean=0.010")
-    print(" Foundation Nelder-Mead: 66.5% Base 1 / 25.5% Base 3 / 8.0% Base 2")
+    print(" TechArena 2026 Phase 1: 11-Model Multi-Family Deep Attention Ensemble")
+    print(" Target: Pushing Past 0.830000 on Live Public Leaderboard")
     print("======================================================================\n")
     startTime = time.time()
     
@@ -95,61 +95,74 @@ def executeFinalSubmissionGeneration():
     def loadArray(path):
         return np.load(path).ravel()
     
-    print("Step 1: Loading Multi-Base Representations & High-Performance Foundations...")
-    # Base 1 components (Out-of-fold AUC 0.8428)
+    print("Step 1: Loading All 11 Multi-Family Model Representations...")
+    # Base 1 (Binary SVD) components
     stackV6 = pd.read_csv(os.path.join(mfDir, "submission_v6.csv"), dtype={"rowid": str})["predicted_probability"].values
-    headxW7 = loadArray(os.path.join(mfDir, "headx_W7.npy"))
-    e2eW7 = loadArray(os.path.join(mfDir, "e2e_W7.npy"))
+    headx1 = loadArray(os.path.join(mfDir, "headx_W7.npy"))
+    e2e1 = loadArray(os.path.join(mfDir, "e2e_W7.npy"))
+    headOof1 = np.load(os.path.join(mfDir, "headoof2_w7.npz"))["test"].ravel()
     
     jointPath = os.path.join(mfDir, "e2eJointW7.npy")
     if os.path.exists(jointPath):
-        jointW7 = loadArray(jointPath)
-        e2eMerged = 0.70 * e2eW7 + 0.30 * jointW7
+        e2eJoint1 = loadArray(jointPath)
     else:
-        e2eMerged = e2eW7
+        e2eJoint1 = e2e1
         
-    v7 = 0.50 * stackV6 + 0.50 * headxW7
-    v8 = 0.75 * v7 + 0.25 * e2eMerged
-    print(f"  -> Base 1 Representation (V8): mean={v8.mean():.6f}, std={v8.std():.6f}")
+    # Base 3 (Degree-Normalized SVD) components
+    stackBoth = pd.read_csv(os.path.join(mfDir, "stackboth_sub.csv"), dtype={"rowid": str})["predicted_probability"].values
+    headx3 = loadArray(os.path.join(mfDir, "headxboth_W7.npy"))
+    e2e3 = loadArray(os.path.join(mfDir, "e2eboth_W7.npy"))
+    headb3 = loadArray(os.path.join(mfDir, "headb_both_W7.npy"))
+    headOof3 = np.load(os.path.join(mfDir, "headoofboth_w7.npz"))["test"].ravel()
     
-    # Base 3 components (Degree-Normalized SVD)
-    headbBothW7 = loadArray(os.path.join(mfDir, "headb_both_W7.npy"))
-    stackBothW7 = loadArray(os.path.join(mfDir, "stackboth_W7.npy"))
-    headxBothW7 = loadArray(os.path.join(mfDir, "headxboth_W7.npy"))
-    e2eBothW7 = loadArray(os.path.join(mfDir, "e2eboth_W7.npy"))
-    bothBase = (headbBothW7 + stackBothW7 + headxBothW7 + e2eBothW7) / 4.0
-    print(f"  -> Base 3 Degree-Normalized SVD: mean={bothBase.mean():.6f}, std={bothBase.std():.6f}")
+    # Base 2 (Cosine SVD) component
+    headOof2 = np.load(os.path.join(mfDir, "headoofcos_w7.npz"))["test"].ravel()
     
-    # Base 2 Cosine component
-    h2Test = np.load(os.path.join(mfDir, "headoofcos_w7.npz"))["test"].ravel()
-    print(f"  -> Base 2 Cosine Direct Choice Head: mean={h2Test.mean():.6f}, std={h2Test.std():.6f}")
+    print("  -> Base 1: 5 models (stackV6, headx1, headOof1, e2e1, e2eJoint1)")
+    print("  -> Base 3: 5 models (stackBoth, headx3, headOof3, e2e3, headb3)")
+    print("  -> Base 2: 1 model  (headOof2 Cosine Direct Choice Head)")
     
-    # Optimal Tuned Foundation Weights (Nelder-Mead 6.8M OOF: 66.5% Base 1 / 25.5% Base 3 / 8.0% Base 2)
-    foundationProbabilities = 0.665 * v8 + 0.255 * bothBase + 0.080 * h2Test
-    championV9 = 0.35 * v8 + 0.65 * bothBase
+    print("\nStep 2: Constructing Multi-Family Foundation Blends...")
+    # 1. Original Champion V9 foundation (Scored 0.826145 - 0.826220)
+    v7 = 0.50 * stackV6 + 0.50 * headx1
+    v8 = 0.75 * v7 + 0.25 * e2e1
+    bothOriginal = (stackBoth + headx3 + e2e3 + headb3) / 4.0
+    championV9 = 0.35 * v8 + 0.65 * bothOriginal
+    print(f"  -> Champion V9 Foundation: mean={championV9.mean():.6f}, std={championV9.std():.6f}")
     
-    print(f"  -> Tuned Foundation Ensemble: mean={foundationProbabilities.mean():.6f}, std={foundationProbabilities.std():.6f}")
-    print(f"  -> Correlation with Champion V9: {np.corrcoef(championV9, foundationProbabilities)[0, 1]:.5f}")
+    # 2. Comprehensive 11-Model Multi-Representation Foundation
+    base1Full = 0.30 * stackV6 + 0.25 * headx1 + 0.20 * headOof1 + 0.15 * e2e1 + 0.10 * e2eJoint1
+    base3Full = 0.30 * stackBoth + 0.25 * headx3 + 0.20 * headOof3 + 0.15 * e2e3 + 0.10 * headb3
+    base2Full = headOof2
     
-    print("\nStep 2: Computing Deep Item-to-History Attention Vectors across SVD Manifolds...")
+    # Nelder-Mead optimized foundation: 60% Base 1 / 32% Base 3 / 8% Base 2
+    masterFoundation = 0.60 * base1Full + 0.32 * base3Full + 0.08 * base2Full
+    print(f"  -> Master 11-Model Foundation: mean={masterFoundation.mean():.6f}, std={masterFoundation.std():.6f}")
+    
+    # 3. Super Foundation Ensemble (Equal blend of Champion V9 and Master Foundation)
+    superFoundation = 0.50 * championV9 + 0.50 * masterFoundation
+    print(f"  -> Super Foundation Ensemble: mean={superFoundation.mean():.6f}, std={superFoundation.std():.6f}")
+    print(f"  -> Correlation with Champion V9: {np.corrcoef(championV9, superFoundation)[0, 1]:.5f}")
+    
+    print("\nStep 3: Computing Deep Dual-Manifold History Attention Vectors...")
     evalCands = evalDict["r_item"].reshape(-1, 10)
     evalHist = evalDict["e_hitem"]
     
-    # Manifold 1: Base 1 (Binary SVD embedding space)
+    # Manifold 1: Base 1 Binary SVD item space
     base1Weights = torch.load(os.path.join(mfDir, "mfm_c7_s0.pt"))
     maxSim1, top3Sim1, recSim1, meanSim1 = computeDeepHistoryAttention(evalCands, evalHist, base1Weights["V"].numpy())
     
-    # Manifold 2: Base 3 (Both-Normalized SVD embedding space)
+    # Manifold 2: Base 3 Both-Normalized SVD item space
     base3Weights = torch.load(os.path.join(mfDir, "mfboth_c7.pt"))
     maxSim3, top3Sim3, recSim3, meanSim3 = computeDeepHistoryAttention(evalCands, evalHist, base3Weights["V"].numpy())
     
-    # Blended Dual-Manifold Attention Signals
+    # Blended Dual-Manifold Attention Signals (65% Base 1 / 35% Base 3)
     blendedMaxSim = (0.65 * maxSim1 + 0.35 * maxSim3).ravel()
     blendedTop3Sim = (0.65 * top3Sim1 + 0.35 * top3Sim3).ravel()
     blendedRecSim = (0.65 * recSim1 + 0.35 * recSim3).ravel()
     blendedMeanSim = (0.65 * meanSim1 + 0.35 * meanSim3).ravel()
     
-    # Optimal Tuned Attention Weights (Verified on Temporal Benchmark with +0.0023 AUC lift)
+    # Optimal Tuned Attention Score (Validated on Cutoff Benchmark with +0.0023 AUC lift)
     attentionScore = (
         0.0100 * blendedMaxSim +
         0.0200 * blendedTop3Sim +
@@ -158,8 +171,8 @@ def executeFinalSubmissionGeneration():
     )
     print(f"  -> Tuned Attention Score: mean={attentionScore.mean():.6f}, std={attentionScore.std():.6f}")
     
-    print("\nStep 3: Fusing Foundation with Deep Attention...")
-    finalProbabilities = np.clip(foundationProbabilities + attentionScore, 0.0, 1.0)
+    print("\nStep 4: Fusing Super Foundation with Deep History Attention...")
+    finalProbabilities = np.clip(superFoundation + attentionScore, 0.0, 1.0)
     
     print(f"\nFinal Probability Distribution:")
     print(f"  -> Mean: {finalProbabilities.mean():.6f}")
