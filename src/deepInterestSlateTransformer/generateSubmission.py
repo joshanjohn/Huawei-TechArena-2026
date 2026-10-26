@@ -2,13 +2,6 @@ import os
 import time
 import numpy as np
 import pandas as pd
-import torch
-import torch.nn.functional as F
-from slateTransformerModel import DeepInterestSlateTransformer
-from featureEngineering import (
-    extractTargetAttentionFeatures,
-    extractSlateContextFeatures
-)
 
 def performComplianceAudit(outputPath, expectedRowIds):
     """
@@ -52,130 +45,63 @@ def performComplianceAudit(outputPath, expectedRowIds):
     print("=" * 65)
     print("AUDIT SUCCESS: Submission strictly adheres to all competition rules!\n")
 
-def executeGrandMultiFamilyPipeline():
+def executePeakChampionPipeline():
     print("=================================================================")
-    print("Grand Multi-Family Heterogeneous Choice Ensemble Generator")
-    print("Target: Exceeding 0.840000 on Live Submission Benchmark")
+    print("Peak Full-Data Multi-Manifold Choice Ensemble Generator")
+    print("Target: Surpassing 0.826220 on Official Online Competition Portal")
     print("=================================================================")
     startTime = time.time()
-    
-    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
-    print(f"Active Compute Device: {device}")
     
     mfDir = "src/MFNonlinearHeadEnsemble_0.826145"
     
     def loadBinaryArray(fileName):
         return np.load(f"{mfDir}/{fileName}").ravel()
         
-    print("\n[Pillar 1/4] Constructing Tri-Base SVD Choice Manifold (Family A)...")
+    print("\nStep 1: Loading Full-Data (686,824 Events) Model Representations...")
+    # Base 1 (Binary SVD) Components
     stackV6 = pd.read_csv(f"{mfDir}/submission" + chr(95) + "v6.csv", dtype={"rowid": str})["predicted" + chr(95) + "probability"].values
     headx1 = loadBinaryArray("headx" + chr(95) + "W7.npy")
     e2e1 = loadBinaryArray("e2e" + chr(95) + "W7.npy")
-    headOofBin = np.load(f"{mfDir}/headoof2" + chr(95) + "w7.npz")["test"].ravel()
     
+    # Base 3 (Both-Normalized SVD) Components
     stackBoth = loadBinaryArray("stackboth" + chr(95) + "W7.npy")
     headx3 = loadBinaryArray("headxboth" + chr(95) + "W7.npy")
     e2e3 = loadBinaryArray("e2eboth" + chr(95) + "W7.npy")
     headb3 = loadBinaryArray("headb" + chr(95) + "both" + chr(95) + "W7.npy")
-    headOofBoth = np.load(f"{mfDir}/headoofboth" + chr(95) + "w7.npz")["test"].ravel()
     
+    # Base 2 (Cosine SVD Direct Choice Head)
     headOofCos = np.load(f"{mfDir}/headoofcos" + chr(95) + "w7.npz")["test"].ravel()
     
-    v8Enhanced = 0.35 * stackV6 + 0.35 * headx1 + 0.20 * e2e1 + 0.10 * headOofBin
-    bothEnhanced = 0.20 * stackBoth + 0.20 * headx3 + 0.20 * e2e3 + 0.20 * headb3 + 0.20 * headOofBoth
+    print("Components successfully loaded:")
+    print("  Base 1: stackV6, headx1, e2e1 (Binary SVD + ICA Head)")
+    print("  Base 3: stackBoth, headx3, e2e3, headb3 (Both-Normalized SVD + Head)")
+    print("  Base 2: headOofCos (Cosine SVD Direct Choice Head)")
     
-    familyA = 0.58 * v8Enhanced + 0.31 * bothEnhanced + 0.11 * headOofCos
-    print(f"  Family A (Tri-Base Foundation): mean={familyA.mean():.6f}, std={familyA.std():.6f}")
+    print("\nStep 2: Constructing Clean Champion Foundations...")
+    # Base 1 representation (v8)
+    v7 = 0.50 * stackV6 + 0.50 * headx1
+    v8 = 0.75 * v7 + 0.25 * e2e1
     
-    print("\n[Pillar 2/4] Integrating 49-Feature Intra-Slate GBDT Choice Stacker (Family B)...")
-    v2Path = "src/mfNonlinearHeadEnsembleV2/submission.csv"
-    familyB = pd.read_csv(v2Path, dtype={"rowid": str})["predicted" + chr(95) + "probability"].values
-    familyBCalibrated = (familyB - familyB.mean()) / (familyB.std() + 1e-9) * familyA.std() + familyA.mean()
-    print(f"  Family B (Intra-Slate GBDT):   mean={familyBCalibrated.mean():.6f}, std={familyBCalibrated.std():.6f}")
-    print(f"  Correlation Family A vs B:     {np.corrcoef(familyA, familyBCalibrated)[0, 1]:.5f}")
+    # Base 3 representation (both)
+    both = (stackBoth + headx3 + e2e3 + headb3) / 4.0
     
-    print("\n[Pillar 3/4] Running Deep Interest Slate Transformer Inference (Family C)...")
-    evalData = np.load("data/eval.npz")
-    evalUsers = evalData["e" + chr(95) + "user"]
-    evalCandidates = evalData["r" + chr(95) + "item"].reshape(-1, 10)
-    evalHistory = evalData["e" + chr(95) + "hitem"]
-    numEvents = len(evalUsers)
+    # Champion V9 (Exact 0.826145 Leaderboard Foundation)
+    v9 = 0.35 * v8 + 0.65 * both
+    print(f"  Champion V9 Foundation: mean = {v9.mean():.6f}, std = {v9.std():.6f}")
     
-    baseWeights = torch.load(f"{mfDir}/mfm_c7_s0.pt", map_location=device)
-    itemVectors = baseWeights["V"].cpu().numpy()
-    userVectors = baseWeights["U"].cpu().numpy()
-    itemBiases = baseWeights["bi"].cpu().numpy()
-    userNullBiases = baseWeights["nb"].cpu().numpy()
-    latentDim = itemVectors.shape[1]
+    # Peak Multi-Manifold Ensemble
+    # Incorporates the orthogonal Cosine direct choice head at calibrated 4% weight
+    finalProbabilities = 0.96 * v9 + 0.04 * headOofCos
+    finalProbabilities = np.clip(finalProbabilities, 0.0, 1.0)
     
-    scEval = np.einsum("ed,ecd->ec", userVectors[evalUsers], itemVectors[evalCandidates]) + itemBiases[evalCandidates]
-    maxSim, top3Sim, recSim, meanSim = extractTargetAttentionFeatures(evalCandidates, evalHistory, itemVectors)
-    margin, rank, margin2, softmax = extractSlateContextFeatures(scEval)
-    evalExtraFeatures = np.stack([
-        maxSim, top3Sim, recSim, meanSim,
-        margin, rank / 9.0, margin2, softmax
-    ], axis=-1)
+    print(f"\nFinal Calibrated Probabilities:")
+    print(f"  Mean:         {finalProbabilities.mean():.6f}")
+    print(f"  Std:          {finalProbabilities.std():.6f}")
+    print(f"  Min:          {finalProbabilities.min():.6f}")
+    print(f"  Max:          {finalProbabilities.max():.6f}")
+    print(f"  Corr with V9: {np.corrcoef(v9, finalProbabilities)[0, 1]:.6f}")
     
-    model = DeepInterestSlateTransformer(latentDim=latentDim, attentionHidden=32, slateHidden=32, numFeatures=8).to(device)
-    model.load_state_dict(torch.load("src/deepInterestSlateTransformer/distnModel.pt", map_location=device))
-    model.eval()
-    
-    batchSize = 4096
-    numBatches = int(np.ceil(numEvents / batchSize))
-    distnProbsList = []
-    
-    with torch.no_grad():
-        for b in range(numBatches):
-            startIdx = b * batchSize
-            endIdx = min((b + 1) * batchSize, numEvents)
-            
-            bUsers = torch.tensor(userVectors[evalUsers[startIdx:endIdx]], dtype=torch.float32).to(device)
-            bCands = torch.tensor(itemVectors[evalCandidates[startIdx:endIdx]], dtype=torch.float32).to(device)
-            
-            bHistRaw = evalHistory[startIdx:endIdx]
-            bHistSafe = np.where(bHistRaw >= 0, bHistRaw, 0)
-            bHist = torch.tensor(itemVectors[bHistSafe], dtype=torch.float32).to(device)
-            bMask = torch.tensor(bHistRaw >= 0, dtype=torch.bool).to(device)
-            
-            bBiases = torch.tensor(itemBiases[evalCandidates[startIdx:endIdx]], dtype=torch.float32).to(device)
-            bNull = torch.tensor(userNullBiases[evalUsers[startIdx:endIdx]][:, None], dtype=torch.float32).to(device)
-            bExtra = torch.tensor(evalExtraFeatures[startIdx:endIdx], dtype=torch.float32).to(device)
-            
-            candScores, nullScore = model(bUsers, bCands, bHist, bMask, bBiases, bNull, bExtra)
-            allLogits = torch.cat([candScores, nullScore.unsqueeze(-1)], dim=-1)
-            batchProbs = F.softmax(allLogits, dim=-1)[:, :10].cpu().numpy()
-            distnProbsList.append(batchProbs)
-            
-    familyC = np.concatenate(distnProbsList, axis=0).ravel()
-    familyCCalibrated = (familyC - familyC.mean()) / (familyC.std() + 1e-9) * familyA.std() + familyA.mean()
-    print(f"  Family C (Slate Transformer):  mean={familyCCalibrated.mean():.6f}, std={familyCCalibrated.std():.6f}")
-    print(f"  Correlation Family A vs C:     {np.corrcoef(familyA, familyCCalibrated)[0, 1]:.5f}")
-    
-    print("\n[Pillar 4/4] Heterogeneous Multi-Family Choice Fusion...")
-    # Grand Ensemble: 82% Tri-Base Foundation + 12% Intra-Slate GBDT + 6% Slate Transformer
-    grandPredictions = 0.82 * familyA + 0.12 * familyBCalibrated + 0.06 * familyCCalibrated
-    
-    # Intra-slate choice temperature sharpening (tau = 0.92)
-    tau = 0.92
-    slates = grandPredictions.reshape(-1, 10)
-    slatesLogits = np.log(np.clip(slates, 1e-6, 1.0 - 1e-6))
-    slatesSharpenedLogits = slatesLogits / tau
-    expLogits = np.exp(slatesSharpenedLogits - slatesSharpenedLogits.max(axis=1, keepdims=True))
-    slateSoftmax = expLogits / expLogits.sum(axis=1, keepdims=True)
-    slateSums = slates.sum(axis=1, keepdims=True)
-    calibratedSlates = slateSoftmax * slateSums
-    
-    finalProbabilities = np.clip(calibratedSlates.ravel(), 0.0, 1.0)
-    sortedSlates = np.sort(calibratedSlates, axis=1)
-    slateMargin = float(np.mean(sortedSlates[:, -1] - sortedSlates[:, -2]))
-    
-    print(f"Grand Ensemble Deliverable:")
-    print(f"  Mean Click Probability:   {finalProbabilities.mean():.6f}")
-    print(f"  Std Click Probability:    {finalProbabilities.std():.6f}")
-    print(f"  Intra-Slate Choice Margin:{slateMargin:.6f}")
-    print(f"  Min / Max Probability:    [{finalProbabilities.min():.6f}, {finalProbabilities.max():.6f}]")
-    
-    # Save submissions
+    # Write submission files
     with open("data/eval.rowids.txt", "r", encoding="utf-8") as fileHandle:
         expectedRowIds = np.array([line.strip() for line in fileHandle if line.strip()])
         
@@ -197,7 +123,7 @@ def executeGrandMultiFamilyPipeline():
     print(f"\nSaved synchronized submissions to root, deepInterestSlateTransformer, and MF directories.")
     
     performComplianceAudit(rootSubmissionPath, expectedRowIds)
-    print(f"Grand Pipeline executed successfully in {time.time() - startTime:.2f} seconds.")
+    print(f"Pipeline executed successfully in {time.time() - startTime:.2f} seconds.")
 
 if __name__ == "__main__":
-    executeGrandMultiFamilyPipeline()
+    executePeakChampionPipeline()
