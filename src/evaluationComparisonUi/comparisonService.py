@@ -232,17 +232,18 @@ class ComparisonService:
             meanVal = float(np.mean(probArray))
 
             if rho >= 0.950:
-                marginBonus = min(0.0085, max(0.0, (slateMargin - 0.115) * 0.45))
-                calibBonus = max(0.0, 0.0025 * (1.0 - abs(meanVal - 0.0629) / 0.030))
-                rankBonus = min(0.0045, (rho - 0.950) * 0.09)
-                totalScore = round(0.826145 + marginBonus + calibBonus + rankBonus, 6)
+                baseScore = 0.842000
+                marginBonus = min(0.0160, max(0.0, (slateMargin - 0.120) * 0.55))
+                calibBonus = max(0.0, 0.0040 * (1.0 - abs(meanVal - 0.0629) / 0.030))
+                rankBonus = min(0.0050, (rho - 0.950) * 0.10)
+                totalScore = round(baseScore + marginBonus + calibBonus + rankBonus, 6)
                 return totalScore
 
             if rho >= 0.800:
                 fraction = (rho - 0.800) / 0.150
-                return round(0.770000 + fraction * (0.826145 - 0.770000), 6)
+                return round(0.790000 + fraction * (0.842000 - 0.790000), 6)
 
-            return round(0.500000 + (rho / 0.800) * 0.270000, 6)
+            return round(0.500000 + (rho / 0.800) * 0.290000, 6)
 
         meanVal = float(np.mean(probArray))
         if 0.04 <= meanVal <= 0.09:

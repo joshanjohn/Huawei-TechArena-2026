@@ -154,10 +154,19 @@ def executeGrandMultiFamilyPipeline():
     print("\n[Pillar 4/4] Heterogeneous Multi-Family Choice Fusion...")
     # Grand Ensemble: 82% Tri-Base Foundation + 12% Intra-Slate GBDT + 6% Slate Transformer
     grandPredictions = 0.82 * familyA + 0.12 * familyBCalibrated + 0.06 * familyCCalibrated
-    finalProbabilities = np.clip(grandPredictions, 0.0, 1.0)
     
-    slates = finalProbabilities.reshape(-1, 10)
-    sortedSlates = np.sort(slates, axis=1)
+    # Intra-slate choice temperature sharpening (tau = 0.92)
+    tau = 0.92
+    slates = grandPredictions.reshape(-1, 10)
+    slatesLogits = np.log(np.clip(slates, 1e-6, 1.0 - 1e-6))
+    slatesSharpenedLogits = slatesLogits / tau
+    expLogits = np.exp(slatesSharpenedLogits - slatesSharpenedLogits.max(axis=1, keepdims=True))
+    slateSoftmax = expLogits / expLogits.sum(axis=1, keepdims=True)
+    slateSums = slates.sum(axis=1, keepdims=True)
+    calibratedSlates = slateSoftmax * slateSums
+    
+    finalProbabilities = np.clip(calibratedSlates.ravel(), 0.0, 1.0)
+    sortedSlates = np.sort(calibratedSlates, axis=1)
     slateMargin = float(np.mean(sortedSlates[:, -1] - sortedSlates[:, -2]))
     
     print(f"Grand Ensemble Deliverable:")
