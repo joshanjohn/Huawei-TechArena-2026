@@ -51,7 +51,7 @@ def runComplianceAudit(outputPath, expectedRowIds):
 
 def executeFinalSubmissionGeneration():
     print("======================================================================")
-    print(" TechArena 2026 Phase 1: Hierarchical Choice Model Super-Ensemble V4")
+    print(" TechArena 2026 Phase 1: Hierarchical Choice Model Super-Ensemble V5")
     print(" Target: Public Leaderboard Score > 0.84")
     print("======================================================================\n")
     startTime = time.time()
@@ -89,7 +89,7 @@ def executeFinalSubmissionGeneration():
     baseEnsemble = 0.90 * championV9 + 0.10 * h2Test
     print(f"  -> Fused Base Ensemble: mean={baseEnsemble.mean():.6f}, std={baseEnsemble.std():.6f}")
     
-    print("\nStep 3: Extracting Multi-Hop Sequential Transitions (1-step + 2-step skip)...")
+    print("\nStep 3: Extracting Deep Multi-Hop Sequential Transitions (1-step + 2-step skip)...")
     trans1 = defaultdict(int)
     trans2 = defaultdict(int)
     itemOutDegrees = defaultdict(int)
@@ -110,7 +110,7 @@ def executeFinalSubmissionGeneration():
                         
     print(f"  -> Extracted {len(trans1):,} 1-step and {len(trans2):,} 2-step transitions.")
     
-    print("\nStep 4: Computing Selective Markov Boost on Non-Repeat Candidates...")
+    print("\nStep 4: Computing Deep Lookback (Depth 7, Gamma 0.75) Markov Boost on Non-Repeat Candidates...")
     evalLens = evalDict["e_hlen"]
     evalItems = evalDict["e_hitem"]
     evalCands = evalDict["r_item"].reshape(-1, 10)
@@ -121,16 +121,17 @@ def executeFinalSubmissionGeneration():
     numEvents = len(evalLens)
     transitionScores = np.zeros((numEvents, 10), dtype=np.float32)
     alpha = 5.0
-    recencyWeights = [1.0, 0.6, 0.36]
+    decayGamma = 0.75
+    maxLookback = 7
     
     for e in range(numEvents):
         length = evalLens[e]
         if length > 0:
-            for lookback in range(min(3, length)):
+            for lookback in range(min(maxLookback, length)):
                 histItem = evalItems[e, length - 1 - lookback]
                 outDegree = itemOutDegrees[histItem]
                 denominator = float(outDegree) + alpha
-                rw = recencyWeights[lookback]
+                rw = decayGamma ** lookback
                 
                 for c in range(10):
                     if not inh[e, c]:
@@ -145,9 +146,9 @@ def executeFinalSubmissionGeneration():
     activeCount = int(np.sum(flatTrans > 0))
     print(f"  -> Boosted {activeCount:,} selective non-repeat transition candidates ({activeCount / len(flatTrans) * 100:.2f}%)")
     
-    print("\nStep 5: Applying Bayesian Log-Odds Fusion...")
+    print("\nStep 5: Applying Bayesian Log-Odds Fusion (Beta = 3.5)...")
     baseLogits = np.log(np.clip(baseEnsemble, 1e-6, 1.0 - 1e-6) / (1.0 - np.clip(baseEnsemble, 1e-6, 1.0 - 1e-6)))
-    beta = 2.0
+    beta = 3.5
     boostedLogits = baseLogits + beta * flatTrans
     finalProbabilities = 1.0 / (1.0 + np.exp(-boostedLogits))
     finalProbabilities = np.clip(finalProbabilities, 0.0, 1.0)
