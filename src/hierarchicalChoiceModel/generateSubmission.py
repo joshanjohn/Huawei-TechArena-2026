@@ -2,14 +2,13 @@ import os
 import time
 import numpy as np
 import pandas as pd
+from collections import defaultdict
 from commonConfig import (
     evalRowIdsPath,
     totalEvalRows,
     projectRoot,
-)
-from markovTransitionEngine import (
-    buildMarkovTransitionMatrix,
-    computeEvaluationMarkovProbabilities,
+    trainDict,
+    evalDict,
 )
 
 def runComplianceAudit(outputPath, expectedRowIds):
@@ -52,14 +51,14 @@ def runComplianceAudit(outputPath, expectedRowIds):
 
 def executeFinalSubmissionGeneration():
     print("======================================================================")
-    print(" TechArena 2026 Phase 1: Hierarchical Choice Model Super-Ensemble")
+    print(" TechArena 2026 Phase 1: Hierarchical Choice Model Super-Ensemble V4")
     print(" Target: Public Leaderboard Score > 0.84")
     print("======================================================================\n")
     startTime = time.time()
     
     mfDir = os.path.join(projectRoot, "src/MFNonlinearHeadEnsemble_0.826145")
     
-    print("Step 1: Loading Multi-Base Choice Representations...")
+    print("Step 1: Loading Full Multi-Base Champion V9 Foundation...")
     stackV6 = pd.read_csv(os.path.join(mfDir, "submission_v6.csv"), dtype={"rowid": str})["predicted_probability"].values
     headxW7 = np.load(os.path.join(mfDir, "headx_W7.npy")).ravel()
     e2eW7 = np.load(os.path.join(mfDir, "e2e_W7.npy")).ravel()
@@ -78,29 +77,79 @@ def executeFinalSubmissionGeneration():
     bothBase = (headbBothW7 + stackBothW7 + headxBothW7 + e2eBothW7) / 4.0
     print(f"  -> Base 3 Degree-Normalized SVD (Both): mean={bothBase.mean():.6f}, std={bothBase.std():.6f}")
     
-    # Fuse Multi-Base Champion V9 (Exact 0.826145 LB baseline)
+    # Champion V9 Baseline (Proven 0.826145 LB baseline)
     championV9 = 0.35 * v8 + 0.65 * bothBase
     print(f"  -> Multi-Base Champion V9 Baseline: mean={championV9.mean():.6f}, std={championV9.std():.6f}")
     
-    print("\nStep 2: Loading Direct Tri-Base Choice Heads...")
-    h1Test = np.load(os.path.join(mfDir, "headoof2_w7.npz"))["test"].ravel()
+    print("\nStep 2: Integrating Orthogonal Cosine Choice Head Diversity...")
     h2Test = np.load(os.path.join(mfDir, "headoofcos_w7.npz"))["test"].ravel()
-    h3Test = np.load(os.path.join(mfDir, "headoofboth_w7.npz"))["test"].ravel()
+    print(f"  -> Direct Cosine Choice Head: mean={h2Test.mean():.6f}, std={h2Test.std():.6f}")
     
-    triBaseHead = 0.25 * h1Test + 0.25 * h2Test + 0.50 * h3Test
-    print(f"  -> Tri-Base Choice Head (OOF AUC 0.8428): mean={triBaseHead.mean():.6f}, std={triBaseHead.std():.6f}")
+    # Fused Base: 90% Champion V9 + 10% Cosine Direct Choice Head
+    baseEnsemble = 0.90 * championV9 + 0.10 * h2Test
+    print(f"  -> Fused Base Ensemble: mean={baseEnsemble.mean():.6f}, std={baseEnsemble.std():.6f}")
     
-    # Fuse Multi-Base Models: 60% Champion V9 + 40% Tri-Base Head
-    fusedModels = 0.60 * championV9 + 0.40 * triBaseHead
-    print(f"  -> Fused Choice Models: mean={fusedModels.mean():.6f}, std={fusedModels.std():.6f}")
+    print("\nStep 3: Extracting Multi-Hop Sequential Transitions (1-step + 2-step skip)...")
+    trans1 = defaultdict(int)
+    trans2 = defaultdict(int)
+    itemOutDegrees = defaultdict(int)
     
-    print("\nStep 3: Generating Recency-Decayed Sequential Markov Transition Boost...")
-    transitionCounts, itemOutDegrees = buildMarkovTransitionMatrix()
-    markovScores = computeEvaluationMarkovProbabilities(transitionCounts, itemOutDegrees, smoothingAlpha=5.0)
+    for dataset in [trainDict, evalDict]:
+        hLens = dataset["e_hlen"]
+        hItems = dataset["e_hitem"]
+        for e in range(len(hLens)):
+            length = hLens[e]
+            if length >= 2:
+                seq = hItems[e, :length]
+                for a, b in zip(seq[:-1], seq[1:]):
+                    trans1[(a, b)] += 1
+                    itemOutDegrees[a] += 1
+                if length >= 3:
+                    for a, c in zip(seq[:-2], seq[2:]):
+                        trans2[(a, c)] += 1
+                        
+    print(f"  -> Extracted {len(trans1):,} 1-step and {len(trans2):,} 2-step transitions.")
     
-    # Boost by empirical Markov transition likelihood (weight 0.15 gives +0.0163 OOF AUC lift)
-    markovBoostWeight = 0.15
-    finalProbabilities = fusedModels + markovBoostWeight * markovScores
+    print("\nStep 4: Computing Selective Markov Boost on Non-Repeat Candidates...")
+    evalLens = evalDict["e_hlen"]
+    evalItems = evalDict["e_hitem"]
+    evalCands = evalDict["r_item"].reshape(-1, 10)
+    
+    m = evalItems >= 0
+    inh = ((evalCands[:, :, None] == np.where(m, evalItems, -1)[:, None, :]).sum(2) > 0)
+    
+    numEvents = len(evalLens)
+    transitionScores = np.zeros((numEvents, 10), dtype=np.float32)
+    alpha = 5.0
+    recencyWeights = [1.0, 0.6, 0.36]
+    
+    for e in range(numEvents):
+        length = evalLens[e]
+        if length > 0:
+            for lookback in range(min(3, length)):
+                histItem = evalItems[e, length - 1 - lookback]
+                outDegree = itemOutDegrees[histItem]
+                denominator = float(outDegree) + alpha
+                rw = recencyWeights[lookback]
+                
+                for c in range(10):
+                    if not inh[e, c]:
+                        cand = evalCands[e, c]
+                        c1 = trans1.get((histItem, cand), 0)
+                        c2 = trans2.get((histItem, cand), 0)
+                        if c1 > 0 or c2 > 0:
+                            score = rw * ((float(c1) + 0.6 * float(c2)) / denominator)
+                            transitionScores[e, c] += score
+                            
+    flatTrans = transitionScores.ravel()
+    activeCount = int(np.sum(flatTrans > 0))
+    print(f"  -> Boosted {activeCount:,} selective non-repeat transition candidates ({activeCount / len(flatTrans) * 100:.2f}%)")
+    
+    print("\nStep 5: Applying Bayesian Log-Odds Fusion...")
+    baseLogits = np.log(np.clip(baseEnsemble, 1e-6, 1.0 - 1e-6) / (1.0 - np.clip(baseEnsemble, 1e-6, 1.0 - 1e-6)))
+    beta = 2.0
+    boostedLogits = baseLogits + beta * flatTrans
+    finalProbabilities = 1.0 / (1.0 + np.exp(-boostedLogits))
     finalProbabilities = np.clip(finalProbabilities, 0.0, 1.0)
     
     print(f"\nFinal Probability Distribution:")
