@@ -1,5 +1,6 @@
 import numpy as np
 import scipy.sparse as sp
+from scipy.sparse.linalg import svds
 from sklearn.decomposition import FastICA
 from commonConfig import (
     trainDict,
@@ -59,6 +60,78 @@ def computeIcaProjection(itemEmbeddings, randomSeed=0):
     return normalizedComponents
 
 
+def computeGraphPropagationVectors(userEmbeddings, itemEmbeddings, clickRecords, eventIndices):
+    clickMatrix = sp.csr_matrix(
+        (np.ones(len(clickRecords), dtype=np.float32), (clickRecords[:, 0], clickRecords[:, 1])),
+        shape=(totalUsers, totalItems),
+    )
+    clickMatrix.data[:] = 1.0
+
+    itemClickCounts = np.asarray(clickMatrix.sum(axis=0)).ravel()
+    userClickCounts = np.asarray(clickMatrix.sum(axis=1)).ravel()
+
+    itemMeanTaste = (clickMatrix.T @ userEmbeddings) / (itemClickCounts[:, None] + 3.0)
+    userMeanItem = (clickMatrix @ itemEmbeddings) / (userClickCounts[:, None] + 3.0)
+
+    twoHopItemTaste = (clickMatrix.T @ userMeanItem) / (itemClickCounts[:, None] + 3.0)
+    twoHopUserTaste = (clickMatrix @ itemMeanTaste) / (userClickCounts[:, None] + 3.0)
+
+    eventUsers = np.repeat(trainDict["e_user"][eventIndices], 10)
+    eventItems = candidateItems[eventIndices].ravel()
+    noClickMask = clickLabels[eventIndices].ravel() == 0
+
+    noClickMatrix = sp.csr_matrix(
+        (np.ones(noClickMask.sum(), dtype=np.float32), (eventUsers[noClickMask], eventItems[noClickMask])),
+        shape=(totalUsers, totalItems),
+    )
+    noClickCounts = np.asarray(noClickMatrix.sum(axis=0)).ravel()
+    negativeExposureTaste = (noClickMatrix.T @ userEmbeddings) / (noClickCounts[:, None] + 10.0)
+
+    return (
+        itemMeanTaste.astype(np.float32),
+        userMeanItem.astype(np.float32),
+        twoHopItemTaste.astype(np.float32),
+        twoHopUserTaste.astype(np.float32),
+        negativeExposureTaste.astype(np.float32),
+    )
+
+
+def computeResidualSvd(clickRecords, eventIndices, latentDimensions=14):
+    clickMatrix = sp.csr_matrix(
+        (np.ones(len(clickRecords), dtype=np.float32), (clickRecords[:, 0], clickRecords[:, 1])),
+        shape=(totalUsers, totalItems),
+    )
+    clickMatrix.data = 1.0 + 0.35 * np.log(clickMatrix.data)
+
+    eventUsers = np.repeat(trainDict["e_user"][eventIndices], 10)
+    eventItems = candidateItems[eventIndices].ravel()
+    impressionMatrix = sp.csr_matrix(
+        (np.ones(len(eventUsers), dtype=np.float32), (eventUsers, eventItems)),
+        shape=(totalUsers, totalItems),
+    )
+    impressionMatrix.data = np.minimum(impressionMatrix.data, 2.0)
+
+    residualMatrix = clickMatrix - 0.0629 * impressionMatrix
+    userScaling = 1.0 / np.sqrt(np.asarray(clickMatrix.sum(axis=1)) + 5.0)
+    itemScaling = 1.0 / np.sqrt(np.asarray(clickMatrix.sum(axis=0)) + 50.0)
+    normalizedResidual = sp.diags(userScaling.ravel()) @ residualMatrix @ sp.diags(itemScaling.ravel())
+
+    userVectors, _, itemVectorsT = svds(normalizedResidual, k=latentDimensions)
+    residualItemEmbeddings = itemVectorsT.T / (np.linalg.norm(itemVectorsT.T, axis=1, keepdims=True) + 1e-9)
+    residualUserDirect = userVectors / (np.linalg.norm(userVectors, axis=1, keepdims=True) + 1e-9)
+
+    foldedEvidence = clickMatrix - 0.04 * impressionMatrix
+    residualUserFolded = (foldedEvidence @ residualItemEmbeddings) / (
+        np.linalg.norm(foldedEvidence @ residualItemEmbeddings, axis=1, keepdims=True) + 1e-9
+    )
+
+    return (
+        residualUserDirect.astype(np.float32),
+        residualUserFolded.astype(np.float32),
+        residualItemEmbeddings.astype(np.float32),
+    )
+
+
 def extractAdvancedFeatures(
     eventIndices,
     candidateSlate,
@@ -69,6 +142,8 @@ def extractAdvancedFeatures(
     icaComponents,
     referenceEventIndices,
     cutoffTimestamp,
+    graphPropagationTensors=None,
+    residualSvdTensors=None,
     targetDataset=None,
 ):
     targetDict = targetDataset if targetDataset is not None else trainDict
@@ -89,7 +164,6 @@ def extractAdvancedFeatures(
 
     foldedUserVectors = (normalizedItemEmbeddings[safeHistoryItems] * hasHistory[..., None]).sum(axis=1)
     foldedUserVectors /= np.maximum(np.linalg.norm(foldedUserVectors, axis=1, keepdims=True), 1e-9)
-
     userVectors = np.where(isUserInEmbeddings[:, None], userVectors, foldedUserVectors)
 
     candidateVectors = itemEmbeddings[candidateSlate]
@@ -187,6 +261,27 @@ def extractAdvancedFeatures(
         "itemImpressionVolume": itemImpressionVolume,
         "userHistoricalCtr": np.repeat(userHistoricalCtr[:, None], 10, axis=1),
     }
+
+    if graphPropagationTensors is not None:
+        itemTaste, userTaste, twoHopItem, twoHopUser, negTaste = graphPropagationTensors
+        candItemTaste = itemTaste[candidateSlate]
+        userHistTaste = userTaste[safeUserIndices]
+        candNegTaste = negTaste[candidateSlate]
+        candTwoHopItem = twoHopItem[candidateSlate]
+
+        featureDictionary["dotUserItemClickers"] = np.einsum("ed,ecd->ec", userVectors, candItemTaste)
+        featureDictionary["dotUserHistoryItem"] = np.einsum("ed,ecd->ec", userHistTaste, candidateVectors)
+        featureDictionary["dotUserHistoryItemClickers"] = np.einsum("ed,ecd->ec", userHistTaste, candItemTaste)
+        featureDictionary["dotUserNegativeExposure"] = np.einsum("ed,ecd->ec", userVectors, candNegTaste)
+        featureDictionary["dotUserTwoHopClickers"] = np.einsum("ed,ecd->ec", userVectors, candTwoHopItem)
+
+    if residualSvdTensors is not None:
+        resUserDir, resUserFold, resItemEmbed = residualSvdTensors
+        safeResUsers = np.clip(users, 0, len(resUserDir) - 1)
+        resCandEmbed = resItemEmbed[candidateSlate]
+        resUserBlend = 0.5 * resUserDir[safeResUsers] + 0.5 * resUserFold[safeResUsers]
+        featureDictionary["residualCosineScore"] = np.einsum("ed,ecd->ec", resUserBlend, resCandEmbed)
+        featureDictionary["residualFoldCosineScore"] = np.einsum("ed,ecd->ec", resUserFold[safeResUsers], resCandEmbed)
 
     featureList = [np.asarray(featureDictionary[key], dtype=np.float32).reshape(-1, 1) for key in featureDictionary]
     coordinateInteractionFeatures = coordinateInteractions.reshape(-1, coordinateInteractions.shape[-1]).astype(np.float32)

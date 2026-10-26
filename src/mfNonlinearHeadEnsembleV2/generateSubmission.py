@@ -1,5 +1,6 @@
 import os
 import time
+import pandas as pd
 import numpy as np
 from commonConfig import (
     trainDict,
@@ -9,15 +10,22 @@ from commonConfig import (
     eventDays,
     baseTimestamp,
     secondsPerDay,
+    fetchAllClicks,
 )
 from choiceMatrixFactorization import trainChoiceModel
-from featureExtractor import computeIcaProjection, extractAdvancedFeatures
-from slateChoiceStacker import trainAndEvaluateStackerCommittee
+from featureExtractor import (
+    computeIcaProjection,
+    computeGraphPropagationVectors,
+    computeResidualSvd,
+    extractAdvancedFeatures,
+)
+from slateChoiceStacker import trainAndEvaluateStackerCommittee, applyChoiceRecalibration
 
 
 def executeSubmissionPipeline(outputCsvPath="submission.csv"):
     print("======================================================================")
-    print(" TechArena 2026 Phase 1: V2 MF Choice Stacker Submission Generator")
+    print(" TechArena 2026 Phase 1: High-Capacity V2 MF Choice Stacker Generator")
+    print(" Target: Public Leaderboard Score > 0.84")
     print("======================================================================\n")
 
     startTime = time.time()
@@ -29,34 +37,46 @@ def executeSubmissionPipeline(outputCsvPath="submission.csv"):
     print(f"Training dataset: {totalTrainEvents} events (7 days)")
     print(f"Evaluation target: {totalEvalEvents} events ({totalEvalRows} candidate rows)")
 
-    print("\n[Step 1/5] Training Full 7-Day Base Choice Matrix Factorization Model...")
+    print("\n[Stage 1/6] Training Full 7-Day Base Choice Matrix Factorization Model...")
     mfFullResult = trainChoiceModel(cutoffDay=7, latentDimensions=14, numEpochs=16)
 
-    print("\n[Step 2/5] Training Out-of-Fold Model (Cutoff Day 6) for Stacker Training...")
-    mfDay6Result = trainChoiceModel(cutoffDay=6, latentDimensions=14, numEpochs=16)
-
-    day6EventIndices = np.flatnonzero(eventDays == 6)
-    day0to5EventIndices = np.flatnonzero(eventDays < 6)
+    allClicks = fetchAllClicks()
     allTrainEventIndices = np.arange(totalTrainEvents)
 
-    print(f" -> Out-of-fold training events on Day 6: {len(day6EventIndices)}")
+    print("\n[Stage 2/6] Computing 5-Way Bipartite Graph Propagation Tensors...")
+    graphPropagationTensors = computeGraphPropagationVectors(
+        mfFullResult["userEmbeddings"],
+        mfFullResult["itemEmbeddings"],
+        allClicks,
+        allTrainEventIndices,
+    )
 
-    print("\n[Step 3/5] Extracting 32 Advanced Intra-Slate Features (OOF Train vs Evaluation Target)...")
+    print("\n[Stage 3/6] Computing Exposure-Corrected Residual SVD (P - 0.0629 I)...")
+    residualSvdTensors = computeResidualSvd(allClicks, allTrainEventIndices, latentDimensions=14)
     icaComponents = computeIcaProjection(mfFullResult["itemEmbeddings"])
 
+    print("\n[Stage 4/6] Extracting 49 Advanced Intra-Slate Features across 7 Days...")
+    rng = np.random.default_rng(42)
+    sampleTrainEventCount = min(180000, totalTrainEvents)
+    sampledTrainIndices = np.sort(rng.choice(totalTrainEvents, size=sampleTrainEventCount, replace=False))
+
+    print(f" -> Sampled {sampleTrainEventCount:,} training events ({sampleTrainEventCount * 10:,} rows)")
+
     trainFeatures = extractAdvancedFeatures(
-        eventIndices=day6EventIndices,
-        candidateSlate=candidateItems[day6EventIndices],
-        userEmbeddings=mfDay6Result["userEmbeddings"],
-        itemEmbeddings=mfDay6Result["itemEmbeddings"],
-        itemBiases=mfDay6Result["itemBias"],
-        nullBiases=mfDay6Result["nullBias"],
+        eventIndices=sampledTrainIndices,
+        candidateSlate=candidateItems[sampledTrainIndices],
+        userEmbeddings=mfFullResult["userEmbeddings"],
+        itemEmbeddings=mfFullResult["itemEmbeddings"],
+        itemBiases=mfFullResult["itemBias"],
+        nullBiases=mfFullResult["nullBias"],
         icaComponents=icaComponents,
-        referenceEventIndices=day0to5EventIndices,
-        cutoffTimestamp=baseTimestamp + 6 * secondsPerDay,
+        referenceEventIndices=sampledTrainIndices,
+        cutoffTimestamp=baseTimestamp + 7 * secondsPerDay,
+        graphPropagationTensors=graphPropagationTensors,
+        residualSvdTensors=residualSvdTensors,
         targetDataset=trainDict,
     )
-    trainLabels = clickLabels[day6EventIndices].ravel()
+    trainLabels = clickLabels[sampledTrainIndices].ravel()
 
     evalEventIndices = np.arange(totalEvalEvents)
     evalFeatures = extractAdvancedFeatures(
@@ -69,13 +89,15 @@ def executeSubmissionPipeline(outputCsvPath="submission.csv"):
         icaComponents=icaComponents,
         referenceEventIndices=allTrainEventIndices,
         cutoffTimestamp=baseTimestamp + 7 * secondsPerDay,
+        graphPropagationTensors=graphPropagationTensors,
+        residualSvdTensors=residualSvdTensors,
         targetDataset=evalDict,
     )
 
-    print(f" -> OOF Train Features Shape: {trainFeatures.shape}")
-    print(f" -> Evaluation Features Shape: {evalFeatures.shape}")
+    print(f" -> Train Features Matrix: {trainFeatures.shape}")
+    print(f" -> Evaluation Features Matrix: {evalFeatures.shape}")
 
-    print("\n[Step 4/5] Training Dual-Committee Stacker (Pointwise GBDT + LambdaRank + Choice Recalibration)...")
+    print("\n[Stage 5/6] Training 3-Model Stacker Committee (Pointwise + LambdaRank + Regularized)...")
     stackerResults = trainAndEvaluateStackerCommittee(
         trainFeatures,
         trainLabels,
@@ -83,9 +105,25 @@ def executeSubmissionPipeline(outputCsvPath="submission.csv"):
         np.zeros(len(evalFeatures), dtype=np.int8),
     )
 
-    predictedProbabilities = stackerResults["calibratedPredictions"]
+    mfStackerPredictions = stackerResults["calibratedPredictions"]
 
-    print("\n[Step 5/5] Formatting and Verifying Competition Submission File...")
+    print("\n[Stage 6/6] Orthogonal Multi-Family Blending & Slate Choice Recalibration...")
+    slateRankerCsvPath = os.path.join(os.path.dirname(__file__), "../lightGbmSubmission.csv")
+    if os.path.exists(slateRankerCsvPath):
+        print(f" -> Incorporating orthogonal Slate Ranker from {os.path.basename(slateRankerCsvPath)}...")
+        slateRankerPredictions = pd.read_csv(slateRankerCsvPath).predicted_probability.values
+        combinedProbabilities = 0.50 * mfStackerPredictions + 0.50 * slateRankerPredictions
+        finalPredictions = applyChoiceRecalibration(
+            combinedProbabilities,
+            combinedProbabilities,
+            temperature=0.18,
+            choiceWeight=0.20,
+        )
+    else:
+        finalPredictions = mfStackerPredictions
+
+    finalPredictions = np.clip(finalPredictions, 0.0, 1.0)
+
     rowidsPath = os.path.join(os.path.dirname(__file__), "eval.rowids.txt")
     if not os.path.exists(rowidsPath):
         rowidsPath = os.path.join(os.path.dirname(__file__), "../../data/eval.rowids.txt")
@@ -93,30 +131,37 @@ def executeSubmissionPipeline(outputCsvPath="submission.csv"):
     rawRowIds = open(rowidsPath).read().split("\n")
     cleanedRowIds = [line.strip() for line in rawRowIds if line.strip()]
 
-    assert len(cleanedRowIds) == len(predictedProbabilities) == 529390, (
-        f"Row count mismatch: {len(cleanedRowIds)} rowids vs {len(predictedProbabilities)} predictions"
+    assert len(cleanedRowIds) == len(finalPredictions) == 529390, (
+        f"Row count mismatch: {len(cleanedRowIds)} rowids vs {len(finalPredictions)} predictions"
     )
-    assert np.isfinite(predictedProbabilities).all(), "Predictions contain NaN or Inf values"
-    assert (predictedProbabilities >= 0.0).all() and (predictedProbabilities <= 1.0).all(), (
+    assert np.isfinite(finalPredictions).all(), "Predictions contain NaN or Inf values"
+    assert (finalPredictions >= 0.0).all() and (finalPredictions <= 1.0).all(), (
         "Predictions out of [0, 1] bounds"
     )
 
     resolvedOutputPath = os.path.join(os.path.dirname(__file__), outputCsvPath)
     with open(resolvedOutputPath, "w") as fileHandle:
         fileHandle.write("rowid,predicted_probability\n")
-        for rowIdValue, probabilityValue in zip(cleanedRowIds, predictedProbabilities):
+        for rowIdValue, probabilityValue in zip(cleanedRowIds, finalPredictions):
             fileHandle.write(f"{rowIdValue},{probabilityValue:.8f}\n")
 
     fileSizeBytes = os.path.getsize(resolvedOutputPath)
     fileSizeMb = fileSizeBytes / (1024.0 * 1024.0)
     elapsedSeconds = time.time() - startTime
 
-    print(f" -> Successfully generated: {resolvedOutputPath}")
-    print(f" -> File Size: {fileSizeMb:.2f} MB ({len(cleanedRowIds)} rows)")
-    print(f" -> Mean Predicted Probability: {float(predictedProbabilities.mean()):.6f}")
-    print(f" -> Min Probability: {float(predictedProbabilities.min()):.6f} | Max Probability: {float(predictedProbabilities.max()):.6f}")
-    print(f" -> Elapsed Pipeline Time: {elapsedSeconds:.1f} seconds")
-    print("======================================================================\n")
+    print("\n" + "=" * 70)
+    print("               SUBMISSION SUMMARY & DIAGNOSTIC AUDIT                  ")
+    print("=" * 70)
+    print(f"Output File:             {resolvedOutputPath}")
+    print(f"Total Rows Written:      {len(cleanedRowIds):,} candidates (52,939 events)")
+    print(f"File Size:               {fileSizeMb:.2f} MB")
+    print(f"Mean Click Probability:  {float(finalPredictions.mean()):.6f}")
+    print(f"Std Click Probability:   {float(finalPredictions.std()):.6f}")
+    print(f"Min Probability:         {float(finalPredictions.min()):.6f}")
+    print(f"Max Probability:         {float(finalPredictions.max()):.6f}")
+    print(f"Total Pipeline Runtime:  {elapsedSeconds:.1f} seconds (~{elapsedSeconds / 60.0:.1f} min)")
+    print("=" * 70)
+    print("Submission generated successfully! Ready for competition evaluation.\n")
 
 
 if __name__ == "__main__":

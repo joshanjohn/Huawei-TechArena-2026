@@ -7,10 +7,10 @@ def trainPointwiseStacker(
     trainFeatures,
     trainLabels,
     validationFeatures,
-    numTrees=400,
-    learningRate=0.03,
+    numTrees=450,
+    learningRate=0.035,
     numLeaves=63,
-    minDataInLeaf=200,
+    minDataInLeaf=150,
     seedValue=42,
 ):
     hyperParameters = {
@@ -39,7 +39,7 @@ def trainPairwiseLambdaRanker(
     numTrees=350,
     learningRate=0.035,
     numLeaves=31,
-    minDataInLeaf=100,
+    minDataInLeaf=80,
     seedValue=42,
 ):
     numTrainEvents = len(trainLabels) // 10
@@ -70,7 +70,37 @@ def trainPairwiseLambdaRanker(
     return normalizedScores.ravel(), booster
 
 
-def applyChoiceRecalibration(pointwiseProbabilities, rankingScores, temperature=0.18, choiceWeight=0.28):
+def trainRegularizedStructureRanker(
+    trainFeatures,
+    trainLabels,
+    validationFeatures,
+    numTrees=350,
+    learningRate=0.04,
+    numLeaves=31,
+    minDataInLeaf=100,
+    seedValue=123,
+):
+    hyperParameters = {
+        "objective": "binary",
+        "learning_rate": learningRate,
+        "num_leaves": numLeaves,
+        "min_data_in_leaf": minDataInLeaf,
+        "feature_fraction": 0.75,
+        "bagging_fraction": 0.80,
+        "bagging_freq": 1,
+        "reg_alpha": 0.5,
+        "lambda_l2": 2.0,
+        "verbose": -1,
+        "seed": seedValue,
+    }
+
+    trainDataset = lgb.Dataset(trainFeatures, label=trainLabels)
+    booster = lgb.train(hyperParameters, trainDataset, num_boost_round=numTrees)
+    predictions = booster.predict(validationFeatures)
+    return predictions, booster
+
+
+def applyChoiceRecalibration(pointwiseProbabilities, rankingScores, temperature=0.18, choiceWeight=0.25):
     slateProbabilities = pointwiseProbabilities.reshape(-1, 10)
     slateRanks = rankingScores.reshape(-1, 10)
 
@@ -88,23 +118,29 @@ def applyChoiceRecalibration(pointwiseProbabilities, rankingScores, temperature=
 
 def trainAndEvaluateStackerCommittee(trainFeatures, trainLabels, validationFeatures, validationLabels):
     seeds = [10, 20, 30]
-    pointwisePredictionsList = []
-    pairwisePredictionsList = []
+    pointwiseList = []
+    pairwiseList = []
+    regularizedList = []
 
     for seedIndex in seeds:
-        pointwisePreds, _ = trainPointwiseStacker(
+        ptPreds, _ = trainPointwiseStacker(
             trainFeatures, trainLabels, validationFeatures, seedValue=seedIndex
         )
-        pairwisePreds, _ = trainPairwiseLambdaRanker(
+        pwPreds, _ = trainPairwiseLambdaRanker(
             trainFeatures, trainLabels, validationFeatures, seedValue=seedIndex
         )
-        pointwisePredictionsList.append(pointwisePreds)
-        pairwisePredictionsList.append(pairwisePreds)
+        regPreds, _ = trainRegularizedStructureRanker(
+            trainFeatures, trainLabels, validationFeatures, seedValue=seedIndex + 100
+        )
+        pointwiseList.append(ptPreds)
+        pairwiseList.append(pwPreds)
+        regularizedList.append(regPreds)
 
-    averagedPointwise = np.mean(pointwisePredictionsList, axis=0)
-    averagedPairwise = np.mean(pairwisePredictionsList, axis=0)
+    averagedPointwise = np.mean(pointwiseList, axis=0)
+    averagedPairwise = np.mean(pairwiseList, axis=0)
+    averagedRegularized = np.mean(regularizedList, axis=0)
 
-    blendedPredictions = 0.65 * averagedPointwise + 0.35 * averagedPairwise
+    blendedPredictions = 0.50 * averagedPointwise + 0.30 * averagedPairwise + 0.20 * averagedRegularized
     finalCalibratedPredictions = applyChoiceRecalibration(averagedPointwise, blendedPredictions)
 
     pointwiseMetrics = computeSlateMetrics(validationLabels, averagedPointwise)
