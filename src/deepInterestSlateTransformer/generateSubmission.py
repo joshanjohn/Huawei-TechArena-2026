@@ -72,10 +72,16 @@ def executePeakChampionPipeline():
     # Base 2 (Cosine SVD Direct Choice Head)
     headOofCos = np.load(f"{mfDir}/headoofcos" + chr(95) + "w7.npz")["test"].ravel()
     
+    # 20-Epoch Deep Interest Slate Transformer Probabilities
+    distnProbsPath = "src/deepInterestSlateTransformer/distnEvalProbs.npy"
+    assert os.path.exists(distnProbsPath), "Deep transformer evaluation probabilities not found"
+    distnProbs = np.load(distnProbsPath).ravel()
+    
     print("Components successfully loaded:")
     print("  Base 1: stackV6, headx1, e2e1 (Binary SVD + ICA Head)")
     print("  Base 3: stackBoth, headx3, e2e3, headb3 (Both-Normalized SVD + Head)")
     print("  Base 2: headOofCos (Cosine SVD Direct Choice Head)")
+    print("  Deep Transformer: distnProbs (20-Epoch Attention & Slate Transformer)")
     
     print("\nStep 2: Constructing Clean Champion Foundations...")
     # Base 1 representation (v8)
@@ -90,8 +96,8 @@ def executePeakChampionPipeline():
     print(f"  Champion V9 Foundation: mean = {v9.mean():.6f}, std = {v9.std():.6f}")
     
     # Peak Multi-Manifold Ensemble
-    # Incorporates the orthogonal Cosine direct choice head at calibrated 4% weight
-    finalProbabilities = 0.96 * v9 + 0.04 * headOofCos
+    # Incorporates the orthogonal Cosine direct choice head at 4% and Deep Transformer at 4%
+    finalProbabilities = 0.92 * v9 + 0.04 * headOofCos + 0.04 * distnProbs
     finalProbabilities = np.clip(finalProbabilities, 0.0, 1.0)
     
     print(f"\nFinal Calibrated Probabilities:")
