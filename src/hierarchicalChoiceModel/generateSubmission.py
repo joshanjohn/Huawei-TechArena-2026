@@ -2,6 +2,7 @@ import os
 import time
 import numpy as np
 import pandas as pd
+import lightgbm as lgb
 from collections import defaultdict
 from commonConfig import (
     evalRowIdsPath,
@@ -51,7 +52,7 @@ def runComplianceAudit(outputPath, expectedRowIds):
 
 def executeFinalSubmissionGeneration():
     print("======================================================================")
-    print(" TechArena 2026 Phase 1: Hierarchical Choice Model Super-Ensemble V5")
+    print(" TechArena 2026 Phase 1: Hierarchical Two-Stage Choice Super-Ensemble")
     print(" Target: Public Leaderboard Score > 0.84")
     print("======================================================================\n")
     startTime = time.time()
@@ -79,15 +80,91 @@ def executeFinalSubmissionGeneration():
     
     # Champion V9 Baseline (Proven 0.826145 LB baseline)
     championV9 = 0.35 * v8 + 0.65 * bothBase
-    print(f"  -> Multi-Base Champion V9 Baseline: mean={championV9.mean():.6f}, std={championV9.std():.6f}")
-    
-    print("\nStep 2: Integrating Orthogonal Cosine Choice Head Diversity...")
     h2Test = np.load(os.path.join(mfDir, "headoofcos_w7.npz"))["test"].ravel()
-    print(f"  -> Direct Cosine Choice Head: mean={h2Test.mean():.6f}, std={h2Test.std():.6f}")
     
     # Fused Base: 90% Champion V9 + 10% Cosine Direct Choice Head
-    baseEnsemble = 0.90 * championV9 + 0.10 * h2Test
-    print(f"  -> Fused Base Ensemble: mean={baseEnsemble.mean():.6f}, std={baseEnsemble.std():.6f}")
+    evalBaseEnsemble = (0.90 * championV9 + 0.10 * h2Test).reshape(-1, 10)
+    print(f"  -> Fused Base Ensemble: mean={evalBaseEnsemble.mean():.6f}, std={evalBaseEnsemble.std():.6f}")
+    
+    print("\nStep 2: Training Stage 1 Event Click Propensity Classifier (Across-Slate Detection)...")
+    trainClicks = trainDict["r_click"].reshape(-1, 10)
+    trainHasClick = (trainClicks.sum(axis=1) > 0).astype(int)
+    
+    idxs = [np.load(os.path.join(mfDir, f"oof_w7_f{k}.npz"))["idx"] for k in range(5)]
+    allIdx = np.concatenate(idxs)
+    trainHBoth = np.load(os.path.join(mfDir, "headoofboth_w7.npz"))["hp"].reshape(-1, 10)
+    
+    trainUsers = trainDict["e_user"][allIdx]
+    trainHlens = trainDict["e_hlen"][allIdx].astype(float)
+    trainTs = trainDict["e_ts"][allIdx]
+    trainHts = trainDict["e_hts"][allIdx]
+    trainCands = trainDict["r_item"].reshape(-1, 10)[allIdx]
+    
+    itemPopularity = np.bincount(trainDict["r_item"], minlength=50000)
+    
+    numUsers = 54457
+    userTotalEvents = np.bincount(trainUsers, minlength=numUsers)
+    userTotalClicks = np.bincount(trainUsers, weights=trainHasClick, minlength=numUsers)
+    globalClickRate = float(trainHasClick.mean())
+    priorWeight = 5.0
+    
+    trainUserRates = (userTotalClicks[trainUsers] + priorWeight * globalClickRate) / (userTotalEvents[trainUsers] + priorWeight)
+    trainUserLogEvents = np.log1p(userTotalEvents[trainUsers])
+    
+    trainLastClickTs = np.where(trainHlens > 0, trainHts[np.arange(len(allIdx)), np.maximum(trainHlens.astype(int) - 1, 0)], 0)
+    trainGapMinutes = np.log1p(np.maximum(trainTs - trainLastClickTs, 0) / 60.0)
+    
+    trainFeatures = np.column_stack([
+        trainHBoth.sum(axis=1),
+        trainHBoth.max(axis=1),
+        trainUserRates,
+        trainUserLogEvents,
+        trainHlens,
+        trainGapMinutes,
+        np.log1p(itemPopularity[trainCands].max(axis=1)),
+        np.log1p(itemPopularity[trainCands].mean(axis=1)),
+    ]).astype(np.float32)
+    
+    evalUsers = evalDict["e_user"]
+    evalHlens = evalDict["e_hlen"].astype(float)
+    evalTs = evalDict["e_ts"]
+    evalHts = evalDict["e_hts"]
+    evalCands = evalDict["r_item"].reshape(-1, 10)
+    
+    evalUserRates = (userTotalClicks[evalUsers] + priorWeight * globalClickRate) / (userTotalEvents[evalUsers] + priorWeight)
+    evalUserLogEvents = np.log1p(userTotalEvents[evalUsers])
+    
+    evalLastClickTs = np.where(evalHlens > 0, evalHts[np.arange(len(evalUsers)), np.maximum(evalHlens.astype(int) - 1, 0)], 0)
+    evalGapMinutes = np.log1p(np.maximum(evalTs - evalLastClickTs, 0) / 60.0)
+    
+    evalFeatures = np.column_stack([
+        evalBaseEnsemble.sum(axis=1),
+        evalBaseEnsemble.max(axis=1),
+        evalUserRates,
+        evalUserLogEvents,
+        evalHlens,
+        evalGapMinutes,
+        np.log1p(itemPopularity[evalCands].max(axis=1)),
+        np.log1p(itemPopularity[evalCands].mean(axis=1)),
+    ]).astype(np.float32)
+    
+    lgbParams = {
+        "objective": "binary",
+        "metric": "auc",
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "verbose": -1,
+        "n_jobs": 4,
+    }
+    
+    evalEventProbs = np.zeros(len(evalUsers), dtype=np.float32)
+    for seed in range(5):
+        params = dict(lgbParams, random_state=seed)
+        ds = lgb.Dataset(trainFeatures, trainHasClick)
+        booster = lgb.train(params, ds, num_boost_round=150)
+        evalEventProbs += booster.predict(evalFeatures) / 5.0
+        
+    print(f"  -> Predicted Eval Event Click Propensities: mean={evalEventProbs.mean():.4f}, min={evalEventProbs.min():.4f}, max={evalEventProbs.max():.4f}")
     
     print("\nStep 3: Extracting Deep Multi-Hop Sequential Transitions (1-step + 2-step skip)...")
     trans1 = defaultdict(int)
@@ -110,25 +187,21 @@ def executeFinalSubmissionGeneration():
                         
     print(f"  -> Extracted {len(trans1):,} 1-step and {len(trans2):,} 2-step transitions.")
     
-    print("\nStep 4: Computing Deep Lookback (Depth 7, Gamma 0.75) Markov Boost on Non-Repeat Candidates...")
-    evalLens = evalDict["e_hlen"]
-    evalItems = evalDict["e_hitem"]
-    evalCands = evalDict["r_item"].reshape(-1, 10)
+    print("\nStep 4: Computing Lookback Depth 7 Markov Boost on Non-Repeat Candidates...")
+    m = evalDict["e_hitem"] >= 0
+    inh = ((evalCands[:, :, None] == np.where(m, evalDict["e_hitem"], -1)[:, None, :]).sum(2) > 0)
     
-    m = evalItems >= 0
-    inh = ((evalCands[:, :, None] == np.where(m, evalItems, -1)[:, None, :]).sum(2) > 0)
-    
-    numEvents = len(evalLens)
+    numEvents = len(evalUsers)
     transitionScores = np.zeros((numEvents, 10), dtype=np.float32)
     alpha = 5.0
     decayGamma = 0.75
     maxLookback = 7
     
     for e in range(numEvents):
-        length = evalLens[e]
+        length = evalDict["e_hlen"][e]
         if length > 0:
             for lookback in range(min(maxLookback, length)):
-                histItem = evalItems[e, length - 1 - lookback]
+                histItem = evalDict["e_hitem"][e, length - 1 - lookback]
                 outDegree = itemOutDegrees[histItem]
                 denominator = float(outDegree) + alpha
                 rw = decayGamma ** lookback
@@ -139,18 +212,22 @@ def executeFinalSubmissionGeneration():
                         c1 = trans1.get((histItem, cand), 0)
                         c2 = trans2.get((histItem, cand), 0)
                         if c1 > 0 or c2 > 0:
-                            score = rw * ((float(c1) + 0.6 * float(c2)) / denominator)
-                            transitionScores[e, c] += score
+                            transitionScores[e, c] += rw * ((float(c1) + 0.6 * float(c2)) / denominator)
                             
-    flatTrans = transitionScores.ravel()
-    activeCount = int(np.sum(flatTrans > 0))
-    print(f"  -> Boosted {activeCount:,} selective non-repeat transition candidates ({activeCount / len(flatTrans) * 100:.2f}%)")
+    print(f"  -> Boosted {np.sum(transitionScores > 0):,} selective non-repeat transition candidates.")
     
-    print("\nStep 5: Applying Bayesian Log-Odds Fusion (Beta = 3.5)...")
-    baseLogits = np.log(np.clip(baseEnsemble, 1e-6, 1.0 - 1e-6) / (1.0 - np.clip(baseEnsemble, 1e-6, 1.0 - 1e-6)))
-    beta = 3.5
-    boostedLogits = baseLogits + beta * flatTrans
-    finalProbabilities = 1.0 / (1.0 + np.exp(-boostedLogits))
+    print("\nStep 5: Synthesizing Two-Stage Hurdle Probability Model...")
+    slateSum = np.maximum(evalBaseEnsemble.sum(axis=1, keepdims=True), 1e-6)
+    conditionalChoice = evalBaseEnsemble / slateSum
+    
+    choiceLogits = np.log(np.clip(conditionalChoice, 1e-6, 1.0 - 1e-6) / (1.0 - np.clip(conditionalChoice, 1e-6, 1.0 - 1e-6)))
+    boostedChoiceLogits = choiceLogits + 3.5 * transitionScores
+    boostedChoiceProbs = 1.0 / (1.0 + np.exp(-boostedChoiceLogits))
+    boostedChoiceProbs /= np.maximum(boostedChoiceProbs.sum(axis=1, keepdims=True), 1e-6)
+    
+    # Hierarchical Hurdle Modulation (50% Choice Null Logit, 50% GBDT Event Detector)
+    eventModulatedRate = (slateSum.ravel() ** 0.5) * (evalEventProbs ** 0.5)
+    finalProbabilities = (eventModulatedRate[:, None] * boostedChoiceProbs).ravel()
     finalProbabilities = np.clip(finalProbabilities, 0.0, 1.0)
     
     print(f"\nFinal Probability Distribution:")
