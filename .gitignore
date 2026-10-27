@@ -22,4 +22,5 @@ ENV/
 *.pt
 src/evaluationComparisonUi/uploads/
 src/evaluationComparisonUi/storage/
+*.log
 src/MFNonlinearHeadEnsemble_0.826145/submission*.csv

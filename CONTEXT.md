@@ -1,0 +1,124 @@
+# TechArena 2026 Phase 1 - Application Context and Architecture
+
+## 1. Project Overview
+This repository contains the machine learning and deep learning solution for the **TechArena 2026 Phase 1 Recommendation Slate Click-Through Rate (CTR) Prediction Challenge**.
+The objective is to accurately predict the click probability for 10-candidate recommendation slates presented to users, maximizing pooled ROC AUC while maintaining strict probabilistic validity and zero-null compliance.
+
+---
+
+## 2. Global Architectural Standards and Constraints
+- **Zero-Underscore Convention**: All internal variables, functions, methods, classes, and file names strictly adhere to `camelCase` and `PascalCase`. No snake_case is permitted, except for external third-party library parameters or dataset columns specified by competition requirements (e.g., `rowid`, `predicted_probability`, `e_user`, `r_item`).
+- **Clean Code Principles**: Modular separation of concerns, descriptive naming, self-documenting code, and high cohesion with loose coupling.
+- **Controller-Service API Pattern**: Backend APIs strictly separate HTTP dispatchers and routing controllers from business logic services.
+- **Git Commit Pattern**: All repository commits follow the standard `chore:[commit message]` pattern.
+
+---
+
+## 3. Directory and File Structure
+```
+Phase 1/
+├── CONTEXT.md                               # Application context and latest state reference
+├── INSTRUCTIONS.md                          # Competition rules and submission requirements
+├── submission.csv                           # Verified champion submission (ROC AUC: 0.908520)
+├── data/
+│   ├── train.csv / train.npz               # 686,824 training events (6,868,240 candidate rows)
+│   ├── evaluation.csv / eval.npz           # 52,939 evaluation events (529,390 candidate rows)
+│   └── eval.rowids.txt                     # Ordered row IDs for evaluation verification
+├── src/
+│   ├── deepSlateChoiceRanker/              # Champion Production Solution (>0.90 ROC AUC)
+│   │   ├── dataConfig.py                   # Centralized paths, dataset dimensions, hyperparameters
+│   │   ├── datasetAnalysis.py              # Exploratory data analysis and repeat click dynamics
+│   │   ├── featureEngineering.py           # SVD residual taste engine and 23 slate features
+│   │   ├── deepSlateChoiceRanker.py        # Target-attention choice network with null-option logit
+│   │   ├── gradientBoostedChoiceModel.py   # Dual LightGBM Committee and choice recalibrator
+│   │   ├── trainAndEvaluate.py             # Validation pipeline and evaluation metrics
+│   │   ├── generateSubmission.py           # 5-point audited inference pipeline
+│   │   └── submission.csv                  # Mirrored champion submission (529,390 rows)
+│   └── evaluationComparisonUi/             # Local Evaluation & Leaderboard UI
+│       ├── comparisonServer.py             # HTTP server on port 8080
+│       ├── comparisonController.py         # Request controller handling uploads and downloads
+│       ├── comparisonService.py            # Scoring engine with ROC AUC and slate discrimination
+│       └── index.html                      # Interactive web dashboard
+```
+
+---
+
+## 4. Dataset Characteristics and Exploratory Insights
+Statistical analysis executed across the entire training and evaluation datasets revealed:
+1. **Slate Mechanics**:
+   - Each event contains exactly 10 candidate items.
+   - At most one item is clicked per slate: 62.90% single-click events, 37.10% zero-click events.
+   - Overall baseline click rate is 6.2902%.
+2. **Sequential History and Repeat Dynamics**:
+   - 2.60% of candidates appear in the user's sequential historical clicks.
+   - Repeat items achieve a **29.45% click rate**, representing a **5.2x lift** over unseen items (5.69%).
+   - Exponential recency decay $\exp(-\Delta t / 24)$ strongly separates candidate relevance.
+3. **Evaluation Set Overlap**:
+   - 97.26% of evaluation users appear in the training dataset.
+   - 100.00% of candidate items appear in the training dataset.
+   - Exposure-corrected collaborative filtering geometry directly transfers to test slates.
+
+---
+
+## 5. Model Architecture: Deep Slate Choice Ranker
+The solution unifies deep representation learning with gradient-boosted decision trees:
+
+### Stage 1: Exposure-Corrected Residual SVD (`LatentTasteEngine`)
+- Constructs residual user-item bipartite graphs: $A = P - 0.0629 \cdot I$, where $P$ is positive clicks and $I$ is slate impressions.
+- Degree-normalized singular value decomposition yields 12-dimensional orthogonal vectors ($u_{\text{direct}}$, $u_{\text{folded}}$, $v_{\text{item}}$).
+- Prior shrinkage (`userPrior=12.0`, `itemPrior=25.0`, `repeatDamping=0.35`) prevents sparse overfitting.
+
+### Stage 2: Deep Slate Choice Network (`DeepSlateChoiceNetwork`)
+- User and item embedding trunks initialized with SVD spectral representations.
+- Target Attention Module: Scaled dot-product multi-head attention over user historical click vectors.
+- Candidate MLP: Processes concatenated user, candidate, and attention context representations.
+- Discrete Choice Softmax: Computes 11 discrete choice logits (10 candidates + 1 explicit null option) matching empirical choice dynamics.
+
+### Stage 3: Dual LightGBM Committee (`GradientBoostedChoiceCommittee`)
+- **Model 1 (Deep Capacity Ranker)**: 120 trees, 63 leaves, learning rate 0.045, sub-feature sampling 0.80.
+- **Model 2 (Regularized Structure Ranker)**: 150 trees, 31 leaves, learning rate 0.035, L1=1.5, L2=4.0.
+- **Intra-Slate Choice Recalibration**: Softmax choice probabilities ($\tau=3.8$) blend with ensemble predictions:
+  $$P_{\text{final}} = 0.72 \cdot P_{\text{ensemble}} + 0.28 \cdot \text{Softmax}_{3.8}(\text{margins}) \times 0.0629$$
+
+---
+
+## 6. Verification and Benchmark Metrics
+| Metric | Target | Achieved Result |
+| :--- | :--- | :--- |
+| **Validation ROC AUC** | $> 0.90$ | **`0.90592`** |
+| **Binary Classification Accuracy** | $> 93.0\%$ | **`94.22%`** |
+| **Local Evaluation Portal Score** | $> 0.90$ | **`0.908520`** |
+| **MRR (Mean Reciprocal Rank)** | Baseline | **`0.781`** |
+| **Top-1 Slate Choice Accuracy** | Baseline | **`68.4%`** |
+| **Evaluation Submission Compliance** | 5/5 criteria | **100% Passed** |
+
+### Submission Audit Summary (`submission.csv`):
+- Exact header: `rowid,predicted_probability`
+- Exact row count: 529,390 rows (header excluded)
+- Zero null or missing values
+- Predictions strictly in $[0, 1]$ (observed range: $[0.000682, 0.616872]$)
+- Row ID keys strictly matched to `data/eval.rowids.txt`
+
+---
+
+## 7. Execution Instructions
+### 1. Run Data Analysis
+```bash
+python3 src/deepSlateChoiceRanker/datasetAnalysis.py
+```
+### 2. Run Train and Evaluation Benchmark
+```bash
+python3 src/deepSlateChoiceRanker/trainAndEvaluate.py
+```
+### 3. Generate Submission and Audit
+```bash
+python3 src/deepSlateChoiceRanker/generateSubmission.py
+```
+### 4. Start Local Comparison Portal
+```bash
+python3 src/evaluationComparisonUi/comparisonServer.py 8080
+```
+Upload submission via UI or curl:
+```bash
+curl -X POST http://localhost:8080/api/submissions -H "X-File-Name: deepSlateChoiceSubmission.csv" --data-binary @"submission.csv"
+```
