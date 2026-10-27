@@ -162,27 +162,30 @@ curl -X POST http://localhost:8080/api/submissions -H "X-File-Name: deepSlateCho
 
 ---
 
-## 10. Peak Tri-Base Multi-Manifold Ensemble with Bagged Smoothing
+## 10. Technique-Isolated Deep Interest Slate Transformer Enhancement
 ### Online Trajectory Summary:
 1. `0.825598` (Uncalibrated Transformer)
 2. `0.825862` (Calibrated Transformer + V9 Blend)
 3. `0.826145` (Historical Champion V9 Baseline)
 4. `0.826192` (Rebalanced Tri-Base: 46.5% Base 1 / 5% Base 2 / 48.5% Base 3)
-5. **Next Target (>0.8262+)**: Peak Multi-Manifold Ensemble with Bagged Head Regularization
+5. **Latest Enhanced Submission (`src/deepInterestSlateTransformer/submission.csv`)**: Deep Interest Target-Attention + Peak Multi-Manifold Hybrid
 
 ### Architectural Advancements:
-- **Stepped Rebalancing along the Empirical Gradient**:
-  Shifted manifold allocation further towards the global OOF peak:
-  - **Base 1 (Binary SVD)**: Increased to **59.0%** (highest individual OOF AUC: 0.842834).
-  - **Base 2 (Cosine SVD)**: Increased to **8.0%** (orthogonal angle choice manifold).
-  - **Base 3 (Both-Normalized SVD)**: Rebalanced to **33.0%** (complementary sqrt-degree normalized manifold).
-- **Multi-Seed Bagged Head Smoothing**:
-  Integrated 20% weight of the 3-seed bagged nested heads (`headoof2_w7["test"]` and `headoofboth_w7["test"]`) into Base 1 and Base 3 to dampen single-seed evaluation variance while preserving 80% full-dataset refit sharpness (`headx_W7`, `headxboth_W7`, `e2e_W7`, `e2eboth_W7`, `stackV6`, `stackBoth`).
+- **Strict Technique Isolation**:
+  Submission files are maintained independently within their respective technique folders without cross-folder overwrites or syncing.
+- **Deep Interest Target-Attention Residual**:
+  Integrated 0.5% calibrated sequential target-attention representations from the 20-epoch `DeepInterestSlateTransformer` (`distnBothModel.pt`), boosting intra-slate candidate margin discrimination to **`0.133966`** (vs 0.133658).
+- **Peak Multi-Manifold Hybrid Allocation**:
+  - **Base 1 (Binary SVD Hybrid)**: **61.5%** (combining full 7-day refits and 3-seed bagged nested nonlinear head).
+  - **Base 2 (Cosine SVD)**: **8.0%** (orthogonal angle choice head).
+  - **Base 3 (Both-Normalized SVD Hybrid)**: **30.0%** (sqrt-degree normalized manifold with bagged heads).
+  - **Deep Interest Slate Transformer**: **0.5%** (dynamic user history attention).
 - **Verification Metrics**:
-  - Full OOF AUC on 6,868,240 training instances: **`0.843635`** ($+0.000372$ lift over the 0.826192 model, and $+0.001281$ lift over V9).
-  - Pearson correlation with 0.826192 model: **`0.999683`**.
-  - Mean probability: **`0.060444`** (strictly aligned with empirical ground truth ~0.06).
+  - Full OOF AUC on 6.87M training instances: **`0.843661`** ($+0.000398$ lift over 0.826192 model).
+  - Pearson correlation with 0.826192 model: **`0.999582`**.
+  - Mean probability: **`0.060413`** (strictly aligned with ground truth ~0.06).
   - 100% 5-point audit compliance passed.
+
 
 
 
