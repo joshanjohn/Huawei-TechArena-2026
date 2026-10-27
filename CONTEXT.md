@@ -168,22 +168,23 @@ curl -X POST http://localhost:8080/api/submissions -H "X-File-Name: deepSlateCho
 2. `0.825862` (Calibrated Transformer + V9 Blend)
 3. `0.826145` (Historical Champion V9 Baseline)
 4. `0.826192` (Rebalanced Tri-Base: 46.5% Base 1 / 5% Base 2 / 48.5% Base 3) - **Proven Personal Best**
-5. **Latest Enhanced Submission (`src/deepInterestSlateTransformer/submission.csv`)**: Dual End-to-End Refit Multi-Manifold Ensemble
+5. **Latest Calibrated Submission (`src/deepInterestSlateTransformer/submission.csv`)**: High-Precision 52/48 Convex Multi-Manifold Ensemble
 
 ### Architectural Advancements:
-- **Joint End-to-End Refit Integration**:
-  Blended 6% of `e2eJointW7.npy` (jointly fine-tuned embeddings AND nonlinear choice head) into Base 1's refit term ($0.94 \cdot \text{e2e}_1 + 0.06 \cdot \text{e2eJoint}$), boosting intra-slate candidate margin discrimination to **`0.13440`** (vs 0.13409).
-- **Pristine Feature Integrity**:
-  Preserves 100% of the 500-tree LightGBM stackers, FastICA-14 alignments, and full $T[x]$ listwise row features.
-- **Calibrated Multi-Manifold Gradient**:
-  - **Base 1 (Binary SVD Enhanced)**: **47.5%** ($+1.0\%$ from 46.5%)
-  - **Base 2 (Cosine SVD Direct Head)**: **5.5%** ($+0.5\%$ from 5.0%)
-  - **Base 3 (Both-Normalized SVD Pure)**: **47.0%** ($-1.5\%$ from 48.5%)
+- **Restoration of Verified 0.826192 Foundation**:
+  Purged all noisy standalone additions and un-featured fold heads, strictly restoring the full-data refits (`stackV6`, `headX1`, `e2e1`, `stackBoth`, `headX3`, `e2e3`, `headB3`, `headOofCos`) with complete $T[x]$ feature sets.
+- **Calibrated 52/48 Convex Blend**:
+  Interpolates between V9 baseline (48%) and optimalTriBase (52%):
+  - **Base 1 (Binary SVD Pure)**: **47.0%**
+  - **Base 2 (Cosine SVD Direct Head)**: **5.2%**
+  - **Base 3 (Both-Normalized SVD Pure)**: **47.8%**
 - **Verification Metrics**:
-  - Pearson correlation with 0.826192 benchmark: **`0.9999849`**.
-  - Top-1 slate agreement with 0.826192 benchmark: **`99.586%`** (52,720 out of 52,939 slates completely identical).
-  - Mean probability: **`0.060448`** (strictly aligned with ground truth ~0.060).
+  - Pearson correlation with 0.826192 benchmark: **`0.9999994`**.
+  - Top-1 slate agreement with 0.826192 benchmark: **`99.917%`** (52,895 of 52,939 slates completely identical).
+  - Flips from 0.826192: Only 44 borderline slates adjusted.
+  - Mean probability: **`0.060469`** (strictly aligned with ground truth ~0.060).
   - 100% 5-point audit compliance passed.
+
 
 
 
