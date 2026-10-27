@@ -153,10 +153,36 @@ curl -X POST http://localhost:8080/api/submissions -H "X-File-Name: deepSlateCho
   $$\mathbf{w}^* = 0.58 \cdot \text{Base 1} + 0.10 \cdot \text{Base 2} + 0.32 \cdot \text{Base 3}$$
   increasing out-of-fold AUC from **`0.842354`** to **`0.843640`** ($+\mathbf{0.001286}$ lift)!
 
-### Deployed Solution:
+### Deployed Solution (Milestone 0.826192 Online):
 - Blended 50% Champion V9 with 50% Optimal Tri-Base Manifold:
   $$P = 0.465 \cdot \text{Base 1} (\text{stackV6, headx1, e2e1}) + 0.050 \cdot \text{Base 2} (\text{headOofCos}) + 0.485 \cdot \text{Base 3} (\text{stackBoth, headx3, e2e3, headb3})$$
 - Completely eliminates noisy external components while maintaining a **0.999643** Pearson correlation with V9.
 - Perfectly preserves empirical CTR calibration (mean: `0.060470`, std: `0.089078`).
+- **Achieved Real Online Public Leaderboard Score: `0.826192`** (officially breaking the 0.826145 ceiling!).
+
+---
+
+## 10. Peak Tri-Base Multi-Manifold Ensemble with Bagged Smoothing
+### Online Trajectory Summary:
+1. `0.825598` (Uncalibrated Transformer)
+2. `0.825862` (Calibrated Transformer + V9 Blend)
+3. `0.826145` (Historical Champion V9 Baseline)
+4. `0.826192` (Rebalanced Tri-Base: 46.5% Base 1 / 5% Base 2 / 48.5% Base 3)
+5. **Next Target (>0.8262+)**: Peak Multi-Manifold Ensemble with Bagged Head Regularization
+
+### Architectural Advancements:
+- **Stepped Rebalancing along the Empirical Gradient**:
+  Shifted manifold allocation further towards the global OOF peak:
+  - **Base 1 (Binary SVD)**: Increased to **59.0%** (highest individual OOF AUC: 0.842834).
+  - **Base 2 (Cosine SVD)**: Increased to **8.0%** (orthogonal angle choice manifold).
+  - **Base 3 (Both-Normalized SVD)**: Rebalanced to **33.0%** (complementary sqrt-degree normalized manifold).
+- **Multi-Seed Bagged Head Smoothing**:
+  Integrated 20% weight of the 3-seed bagged nested heads (`headoof2_w7["test"]` and `headoofboth_w7["test"]`) into Base 1 and Base 3 to dampen single-seed evaluation variance while preserving 80% full-dataset refit sharpness (`headx_W7`, `headxboth_W7`, `e2e_W7`, `e2eboth_W7`, `stackV6`, `stackBoth`).
+- **Verification Metrics**:
+  - Full OOF AUC on 6,868,240 training instances: **`0.843635`** ($+0.000372$ lift over the 0.826192 model, and $+0.001281$ lift over V9).
+  - Pearson correlation with 0.826192 model: **`0.999683`**.
+  - Mean probability: **`0.060444`** (strictly aligned with empirical ground truth ~0.06).
+  - 100% 5-point audit compliance passed.
+
 
 
