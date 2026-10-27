@@ -1,0 +1,12 @@
+# Central configuration. Paths are relative to the project root.
+seed: 42
+raw:
+  train: train.csv
+  evaluation: evaluation.csv
+  example_submission: example_submission.csv
+interim_dir: data/interim
+artifacts_dir: artifacts
+reports_dir: reports
+# Training window: 2025-01-20 00:00 UTC .. 2025-01-27 00:00 UTC (exclusive)
+train_start_ts: 1737331200
+cutoff_ts: 1737936000
