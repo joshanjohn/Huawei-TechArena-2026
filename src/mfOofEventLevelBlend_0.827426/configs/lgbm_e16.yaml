@@ -1,0 +1,18 @@
+# E15: LightGBM on base + out-of-fold MF features (oof.py)
+fset: [base, cf6, oofp]
+exclude: [event_idx, item, user, ts, clicked, is_holdout, dow]
+params:
+  objective: binary
+  learning_rate: 0.03
+  num_leaves: 31
+  min_data_in_leaf: 1000
+  feature_fraction: 0.5
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  lambda_l2: 1.0
+  verbose: -1
+  num_threads: 10
+num_boost_round: 3000
+early_stopping_rounds: 100
+refit_round_scale: 1.1   # rounds for the refit on all fit rows = best_iter * scale
+fixed_rounds: 900
