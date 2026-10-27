@@ -86,12 +86,14 @@ def computeTransformerEvaluationProbabilities():
             nullTensor = torch.tensor(userNullBiases[bUsers][:, None], dtype=torch.float32).to(device)
             extraTensor = torch.tensor(bExtra, dtype=torch.float32).to(device)
             
-            finalLogits, unusedState = model(
+            finalLogits, nullLogit = model(
                 userTensor, candTensor, histTensor, maskTensor,
                 biasTensor, nullTensor, extraTensor
             )
             
-            batchProbs = torch.softmax(finalLogits, dim=-1)[:, :10]
+            # Full 11-way discrete choice softmax including outside null option
+            fullLogits = torch.cat([finalLogits, nullLogit.unsqueeze(-1)], dim=-1)
+            batchProbs = torch.softmax(fullLogits, dim=-1)[:, :10]
             allProbabilities.append(batchProbs.cpu().numpy())
             
     transformerProbs = np.concatenate(allProbabilities, axis=0).ravel()
