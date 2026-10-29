@@ -1,0 +1,101 @@
+{
+  "baselineReference": {
+    "E5_svdRefinement_VB": 0.8002,
+    "E9b_rollingMf_VB": 0.8148,
+    "E16_oofMfLgb_VB": 0.8159,
+    "V2_hierarchical_VB": 0.81925,
+    "V3_hierarchical_VB": 0.8195,
+    "V4_hierarchical_VB": 0.81956,
+    "publicLeaderboard_v9": 0.826145,
+    "publicLeaderboard_triBase": 0.826192,
+    "publicLeaderboard_mfOofEventLevelBlend": 0.827426,
+    "publicLeaderboard_v3": 0.827434
+  },
+  "validationVB": {
+    "split": "VB",
+    "numFeatures": 198,
+    "lgbInfo": {
+      "bestInnerIter": 900,
+      "refitRounds": 990,
+      "cached": true
+    },
+    "eventPropensityInfo": {
+      "rounds": 380,
+      "cached": true
+    },
+    "runtimeSeconds": 116.18,
+    "metricsLgbOnly": {
+      "auc": 0.8184452423298241,
+      "eventAuc": 0.6759496901340194,
+      "withinAuc": 0.8073746948154531,
+      "numEvents": 43964
+    },
+    "metricsLgbDeepOnly": {
+      "auc": 0.8185016705505777,
+      "eventAuc": 0.676357303325237,
+      "withinAuc": 0.8077576715017474,
+      "numEvents": 43964
+    },
+    "metricsGpuOnly": {
+      "auc": 0.8184590874642929,
+      "eventAuc": 0.6763438437579198,
+      "withinAuc": 0.8072510252605039,
+      "numEvents": 43964
+    },
+    "metricsXgbOnly": {
+      "auc": 0.8183219024330434,
+      "eventAuc": 0.6748439777652939,
+      "withinAuc": 0.8070236328530167,
+      "numEvents": 43964
+    },
+    "metricsPointwiseBlend": {
+      "auc": 0.8194666503922872,
+      "eventAuc": 0.678067410433443,
+      "withinAuc": 0.8078015542470519,
+      "numEvents": 43964
+    },
+    "metricsWithLambdaRank": {
+      "auc": 0.8194558536610005,
+      "eventAuc": 0.6780607898416385,
+      "withinAuc": 0.8078055435875341,
+      "numEvents": 43964
+    },
+    "metricsFullHierarchy": {
+      "auc": 0.8195577040264647,
+      "eventAuc": 0.6788244576133088,
+      "withinAuc": 0.8078055435875341,
+      "numEvents": 43964,
+      "aucCi95": [
+        0.8176780542964082,
+        0.8213340451091736
+      ]
+    }
+  },
+  "finalRun": {
+    "split": "FINAL",
+    "numFeatures": 198,
+    "lgbInfo": {
+      "bestInnerIter": 900,
+      "refitRounds": 990,
+      "cached": true
+    },
+    "eventPropensityInfo": {
+      "rounds": 380,
+      "cached": true
+    },
+    "runtimeSeconds": 431.83
+  },
+  "submissionAudit": {
+    "rows": 529390,
+    "headerValid": true,
+    "boundsValid": true,
+    "nullCount": 0,
+    "min": 3.48e-06,
+    "max": 0.99986383,
+    "mean": 0.06048,
+    "std": 0.097354,
+    "md5": "85a83bdb85f4aa5c56cc09b5c823099a",
+    "spearmanWith0827426": 0.99981,
+    "top1SlateAgreementWith0827426": 0.997034
+  }
+}
