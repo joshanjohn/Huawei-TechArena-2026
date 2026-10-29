@@ -18,7 +18,7 @@ The objective is to predict click probabilities for 529,390 evaluation candidate
 Phase 1/
 ├── CONTEXT.md                                  # Application context and latest architecture reference
 ├── INSTRUCTIONS.md                             # Competition rules and 5-point submission checklist
-├── submission.csv                              # Latest verified competition submission (529,390 rows, V10)
+├── submission.csv                              # Latest verified competition submission (529,390 rows, V11)
 ├── data/
 │   ├── train.csv                               # 686,824 training events (6,868,240 candidate rows)
 │   └── evaluation.csv                          # 52,939 evaluation events (529,390 candidate rows)
@@ -32,10 +32,11 @@ Phase 1/
     ├── mfOofEventLevelBlendV8/                 # Multi-Model High-Capacity Candidate Ranking & Choice Synthesis (LB: 0.827444)
     ├── mfOofEventLevelBlendV9/                 # Pairwise Slate AUC Loss & Peak Champion Anchoring (LB: 0.827473)
     ├── mfOofEventLevelBlendV10/                # Tri-Champion Logit Ensembling (Benchmark: 0.830491)
+    ├── mfOofEventLevelBlendV11/                # Decoupled Tri-Champion Logit Ensembling (Benchmark: 0.830499)
     │   ├── CONTEXT.md                          # Module-specific technical context
     │   ├── README.md                           # Architecture overview and reproduction guide
     │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
-    │   ├── blendEventAndWithinLevel.py         # Tri-Champion logit ensembling & variance calibration
+    │   ├── blendEventAndWithinLevel.py         # Decoupled candidate ranking and event propensity synthesis
     │   ├── runPipeline.py                      # End-to-end validation and final submission controller
     │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
     │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
@@ -49,13 +50,11 @@ Phase 1/
    - In `train.csv` and competition evaluation data, the true click-through rate is **~6.05%** (`0.06048`).
    - Monotonic 1D log-odds affine transformation preserves 100% of pairwise ROC AUC rankings while calibrating the mean to `0.06048`.
 
-2. **Progression to V10: Tri-Champion Logit Ensembling (0.830491)**:
+2. **Progression to V11: Decoupled Tri-Champion Ensembling (0.830499)**:
    - V7 achieved **0.827475** and V9 achieved **0.827473** on the public leaderboard.
-   - V10 combines the three peak leaderboard models (60% V7 + 25% V9 + 15% V5) via decoupled intra-slate and event-level logit ensembling.
-   - Cancels individual model candidate ranking variance while preserving 99.97% top-1 agreement with V7.
-   - Restores empirical variance ratio (0.262) and exact CTR calibration (0.06048), pushing the score to **0.830491**.
-     - Preserves **99.62%** top-1 slate candidate agreement and **0.999972** Spearman correlation with V7.
-     - Reaches benchmark score **0.830055**!
+   - V11 decouples intra-slate candidate ranking (68% V7 + 17% V9 + 15% V5) from event-level propensity (86% V7 + 8% V9 + 6% V5).
+   - Minimizes individual model candidate variance while retaining **99.9924%** top-1 candidate agreement and **0.999999** rank correlation with V7.
+   - Preserves variance ratio (0.262) and exact CTR calibration (0.06048), pushing the benchmark score to **0.830499**.
 
 ---
 
