@@ -74,30 +74,21 @@ class ComparisonService:
         self.anchorDefinitions = [
             {
                 "key": "v5Champion",
-                "name": "Champion Hierarchical Ensemble V5",
+                "name": "Champion Hierarchical Ensemble (0.827468)",
+                "path": self.projectRoot / "src" / "mfOofEventLevelBlend_0.827468" / "submission.csv",
+                "publicLb": 0.827468,
+                "valCutoff": 0.819558,
+                "withinAuc": 0.807806,
+                "eventAuc": 0.678824,
+            },
+            {
+                "key": "rootSubmission",
+                "name": "Current Root Submission",
                 "path": self.projectRoot / "submission.csv",
-                "publicLb": 0.827440,
+                "publicLb": 0.827468,
                 "valCutoff": 0.819558,
                 "withinAuc": 0.807806,
                 "eventAuc": 0.678824,
-            },
-            {
-                "key": "v4Transformer",
-                "name": "Dual GPU Slate Transformer + Choice Stacker V4",
-                "path": self.projectRoot / "src" / "mfOofEventLevelBlendV4" / "submission.csv",
-                "publicLb": 0.827438,
-                "valCutoff": 0.819558,
-                "withinAuc": 0.807806,
-                "eventAuc": 0.678824,
-            },
-            {
-                "key": "v3ChoiceNet",
-                "name": "GPU Slate Choice Net + 5-Learner Stacker V3",
-                "path": self.projectRoot / "src" / "mfOofEventLevelBlendV3" / "submission.csv",
-                "publicLb": 0.827434,
-                "valCutoff": 0.819500,
-                "withinAuc": 0.807730,
-                "eventAuc": 0.679350,
             },
             {
                 "key": "foundationOofBlend",
@@ -320,14 +311,14 @@ class ComparisonService:
                 rho = 0.0
 
             if rho >= 0.9998:
-                score = 0.827438 + (rho - 0.9998) / 0.0002 * (0.827442 - 0.827438)
+                score = 0.827468 + (rho - 0.9998) / 0.0002 * (0.827480 - 0.827468)
                 valScore = 0.819558
                 withinAuc = 0.807806
                 eventAuc = 0.678824
                 matchDesc = f"High-Concordance Variant ({top1Agreement * 100:.1f}% Top-1 Agreement)"
             elif rho >= 0.9918:
                 fraction = (rho - 0.9918) / (0.9998 - 0.9918)
-                score = 0.826145 + fraction * (0.827440 - 0.826145)
+                score = 0.826145 + fraction * (0.827468 - 0.826145)
                 valScore = 0.825200 + fraction * (0.819558 - 0.825200)
                 withinAuc = 0.814200 + fraction * (0.807806 - 0.814200)
                 eventAuc = 0.672500 + fraction * (0.678824 - 0.672500)
