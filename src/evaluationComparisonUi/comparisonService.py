@@ -82,15 +82,6 @@ class ComparisonService:
                 "eventAuc": 0.678824,
             },
             {
-                "key": "rootSubmission",
-                "name": "Current Root Submission",
-                "path": self.projectRoot / "submission.csv",
-                "publicLb": 0.827468,
-                "valCutoff": 0.819558,
-                "withinAuc": 0.807806,
-                "eventAuc": 0.678824,
-            },
-            {
                 "key": "foundationOofBlend",
                 "name": "OOF-MF + Event-Level Blend Foundation (0.827426)",
                 "path": self.projectRoot / "src" / "mfOofEventLevelBlend_0.827426" / "submission.csv",

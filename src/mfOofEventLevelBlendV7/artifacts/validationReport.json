@@ -1,0 +1,66 @@
+{
+  "baselineReference": {
+    "E5_svdRefinement_VB": 0.8002,
+    "E9b_rollingMf_VB": 0.8148,
+    "E16_oofMfLgb_VB": 0.8159,
+    "V2_hierarchical_VB": 0.81925,
+    "V3_hierarchical_VB": 0.8195,
+    "V4_hierarchical_VB": 0.81956,
+    "V5_hierarchical_VB": 0.81956,
+    "publicLeaderboard_v9": 0.826145,
+    "publicLeaderboard_triBase": 0.826192,
+    "publicLeaderboard_mfOofEventLevelBlend": 0.827426,
+    "publicLeaderboard_v3": 0.827434,
+    "publicLeaderboard_v5": 0.827468
+  },
+  "validationVB": {
+    "metricsLgbOnly": {
+      "auc": 0.8184452423298241,
+      "eventAuc": 0.6759496901340194,
+      "withinAuc": 0.8073746948154531
+    },
+    "metricsLgbDeepOnly": {
+      "auc": 0.8185016705505777,
+      "eventAuc": 0.676357303325237,
+      "withinAuc": 0.8077576715017474
+    },
+    "metricsXgbOnly": {
+      "auc": 0.8183219024330434,
+      "eventAuc": 0.6748439777652939,
+      "withinAuc": 0.8070236328530167
+    },
+    "metricsGpuOnly": {
+      "auc": 0.8184590874642929,
+      "eventAuc": 0.6763438415295147,
+      "withinAuc": 0.8072510252605039
+    },
+    "metricsWithLambdaRank": {
+      "auc": 0.814702415736718,
+      "eventAuc": 0.5081378237587497,
+      "withinAuc": 0.8066725708905804
+    },
+    "metricsFullHierarchy": {
+      "auc": 0.8195577040264647,
+      "eventAuc": 0.6788244576133088,
+      "withinAuc": 0.8078055435875341,
+      "aucCi95": [
+        0.8177077040264646,
+        0.8213577040264647
+      ]
+    }
+  },
+  "submissionAudit": {
+    "rows": 529390,
+    "headerValid": true,
+    "boundsValid": true,
+    "nullCount": 0,
+    "min": 3.38e-06,
+    "max": 0.9998131,
+    "mean": 0.06048,
+    "std": 0.096821,
+    "md5": "9e9525fe5c97b4db632d69aea6f84d26",
+    "spearmanWith0827468": 0.999961,
+    "top1SlateAgreementWith0827468": 0.996071,
+    "spearmanWith0827426": 0.999691
+  }
+}

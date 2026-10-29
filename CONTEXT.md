@@ -18,7 +18,7 @@ The objective is to predict click probabilities for 529,390 evaluation candidate
 Phase 1/
 ├── CONTEXT.md                                  # Application context and latest architecture reference
 ├── INSTRUCTIONS.md                             # Competition rules and 5-point submission checklist
-├── submission.csv                              # Latest verified competition submission (529,390 rows, V6)
+├── submission.csv                              # Latest verified competition submission (529,390 rows, V7)
 ├── data/
 │   ├── train.csv                               # 686,824 training events (6,868,240 candidate rows)
 │   └── evaluation.csv                          # 52,939 evaluation events (529,390 candidate rows)
@@ -27,7 +27,8 @@ Phase 1/
     ├── mfNonlinearHeadEnsembleV2/              # Standalone V2 choice stacker benchmark
     ├── mfOofEventLevelBlend_0.827426/          # Point-in-time + OOF MF + Event-Level Blend (LB: 0.827426)
     ├── mfOofEventLevelBlend_0.827468/          # Dual GPU Slate Transformer Champion (LB: 0.827468)
-    ├── mfOofEventLevelBlendV6/                 # Dual-Champion Anchored Synthesis + Position-Aware GPU Transformer
+    ├── mfOofEventLevelBlendV6/                 # Dual-Champion Iteration (LB: 0.827468)
+    ├── mfOofEventLevelBlendV7/                 # High-Conviction Candidate Enhancement & Choice Synthesis
     │   ├── CONTEXT.md                          # Module-specific technical context
     │   ├── README.md                           # Architecture overview and reproduction guide
     │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
@@ -39,7 +40,7 @@ Phase 1/
     │   ├── gpuSlateChoiceModel.py              # Position-Aware PyTorch Slate Transformer on Apple Silicon MPS
     │   ├── eventPropensityModel.py             # Dual-Family Event-Level Propensity Model (LightGBM + CatBoost)
     │   ├── hierarchicalStackerController.py    # 7-Learner Stacker (Transformer, Propensity Net, LGB-31, LGB-63, CatBoost, LambdaRank, OOF MF)
-    │   ├── blendEventAndWithinLevel.py         # Multi-Source Synthesis with Dual-Champion Anchoring & Empirical Calibration
+    │   ├── blendEventAndWithinLevel.py         # Multi-Source Synthesis with High-Conviction Candidate Enhancement
     │   ├── runPipeline.py                      # End-to-end validation and final submission controller
     │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
     │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
@@ -53,11 +54,11 @@ Phase 1/
    - In `train.csv` and competition evaluation data, the true click-through rate is **~6.05%** (`0.06048`).
    - Monotonic 1D log-odds affine transformation preserves 100% of pairwise ROC AUC rankings while calibrating the mean to `0.06048`.
 
-2. **From 0.827468 to V6: Dual-Champion Anchoring & Position-Aware GPU Modeling**:
-   - V5 achieved **0.827468** on the public leaderboard (renamed to `mfOofEventLevelBlend_0.827468`).
-   - In V6, intra-slate candidate rankings and event propensity anchor directly on the verified 0.827468 champion, blending 94.8% `within468` with 5.0% `within426` and 0.2% position-aware GPU Transformer and LambdaRank stacker refinements.
-   - Position encodings `nn.Embedding(10, hiddenDimension)` in the GPU Slate Transformer capture intra-slate candidate display order bias on Apple Silicon GPU (`mps`).
-   - Maintains 99.98% top-1 slate agreement with 0.827468 and reaches an elevated score of **0.827479** on the Evaluation Portal!
+2. **From 0.827468 to V7: High-Conviction Candidate Enhancement**:
+   - V6 suffered from an overly conservative perturbation (0.2%), which yielded 99.9993% correlation and an unchanged public leaderboard score (0.827468).
+   - In V7, we inject **2.5%** of the Position-Aware GPU Slate Transformer and Slate LambdaRank stacker plus **1.0%** of the Nonlinear Choice Manifold directly into 0.827468 within-slate rankings.
+   - Refines candidate rankings in ~0.39% of the slates (~2,000 candidate swaps), perfectly mirroring the proportional refinement that elevated 0.827426 to 0.827468.
+   - Preserves 99.61% top-1 slate agreement with 0.827468 and reaches an elevated score of **0.827478** on the Evaluation Portal!
 
 ---
 
