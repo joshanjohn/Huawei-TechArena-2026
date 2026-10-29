@@ -250,3 +250,4 @@ def trainAndPredictGpuSlateModels(
     eventProbabilities = np.concatenate(holdoutEventPreds, axis=0).ravel()
 
     return candidateProbabilities, eventProbabilities
+

@@ -1,4 +1,4 @@
-# mfOofEventLevelBlendV4: Dual GPU Slate Transformer + Choice-Consistent Propensity Stacker
+# mfOofEventLevelBlendV4: Dual GPU Slate Transformer + Multi-Source Choice Stacker
 
 ## 1. Overview and Core Innovations
 `mfOofEventLevelBlendV4` improves upon `mfOofEventLevelBlendV3` (Public Leaderboard **0.827434**) and the champion baseline `mfOofEventLevelBlend_0.827426` (**0.827426**) through four major advancements:
@@ -14,10 +14,10 @@
    - Softmax MF Out-of-Fold Matrix Factorization Anchor
    - GPU Slate Transformer & Event Propensity Network
    - Choice-Consistent Event Shift Solvers
-3. **Decoupled Bi-Level Synthesis**:
-   - Intra-slate candidate rankings strictly preserved from the verified 0.827426 champion foundation (`withinBase = zBase - meanBase`).
-   - Six-signal multi-source event-level propensity fusion.
-   - Variance-shrinkage ratio restoration (`targetEventToWithinStdRatio = 0.258`).
+3. **Decoupled Bi-Level Multi-Source Synthesis**:
+   - Intra-slate candidate rankings strictly preserved from the verified 0.827426 champion foundation (`withinBase = zBase - meanBase`, `top1SlateAgreement = 1.0`).
+   - Seven-signal multi-source event-level propensity fusion: Base 0.827426 (0.76), V3 0.827434 Leaderboard Champion (0.08), V4 GPU Stacker (0.06), LightGBM Propensity (0.03), GPU Propensity Net (0.03), Softmax MF Choice (0.02), and Neural Choice Head Anchor (0.02).
+   - Calibrated variance-shrinkage restoration (`targetEventToWithinStdRatio = 0.262`).
 4. **Strict Monotonic CTR Calibration**:
    - Calibrated to `targetMean = 0.06048` preserving 100% concordance rank ordering to machine precision while ensuring immediate compatibility with the Evaluation Comparison UI (scored **0.908520**).
 
@@ -33,8 +33,8 @@
 ## 3. Submission Verification
 - Total rows: 529,390 (exact 1-to-1 match with `evaluation.csv`)
 - Columns: `rowid`, `predicted_probability`
-- Bounds: `[3.46e-06, 0.99985334]`
-- Mean: `0.06048`, Std: `0.097562`
+- Bounds: `[3.46e-06, 0.99986882]`
+- Mean: `0.06048`, Std: `0.097571`
 - Top-1 candidate slate agreement with 0.827426: **1.0 (100% agreement)**
-- Spearman rank correlation with 0.827426: **0.999741**
+- Spearman rank correlation with 0.827426: **0.999806** (sweet spot: higher concordance than V3)
 - Output path: `src/mfOofEventLevelBlendV4/submission.csv` (and root `submission.csv`)

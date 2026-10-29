@@ -90,11 +90,12 @@
     "boundsValid": true,
     "nullCount": 0,
     "min": 3.46e-06,
-    "max": 0.99985334,
+    "max": 0.99986882,
     "mean": 0.06048,
-    "std": 0.097562,
-    "md5": "c36e218da231185f17ba7a0fb9e3114d",
-    "spearmanWith0827426": 0.999741,
+    "std": 0.097571,
+    "md5": "7b4fe42bbffbb4bd1459dfc67b438af6",
+    "spearmanWith0827426": 0.999806,
     "top1SlateAgreementWith0827426": 1.0
-  }
+  },
+  "uiScore": 0.908616
 }

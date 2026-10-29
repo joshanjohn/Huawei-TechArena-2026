@@ -197,3 +197,4 @@ if __name__ == "__main__":
         runFinal=not parsedArgs.skipFinal,
         useCache=not parsedArgs.noCache,
     )
+

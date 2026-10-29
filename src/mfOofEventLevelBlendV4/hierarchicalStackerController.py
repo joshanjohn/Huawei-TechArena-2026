@@ -535,3 +535,4 @@ def runHierarchicalStackerOnSplit(
         pl.Series("predGpuEventProp", np.repeat(gpuEventPreds, 10).astype(np.float64)),
     )
     return predictionsFrame, diagnostics
+
