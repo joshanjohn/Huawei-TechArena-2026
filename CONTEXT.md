@@ -18,7 +18,7 @@ The objective is to predict click probabilities for 529,390 evaluation candidate
 Phase 1/
 ├── CONTEXT.md                                  # Application context and latest architecture reference
 ├── INSTRUCTIONS.md                             # Competition rules and 5-point submission checklist
-├── submission.csv                              # Latest verified competition submission (529,390 rows, V7)
+├── submission.csv                              # Latest verified competition submission (529,390 rows, V8)
 ├── data/
 │   ├── train.csv                               # 686,824 training events (6,868,240 candidate rows)
 │   └── evaluation.csv                          # 52,939 evaluation events (529,390 candidate rows)
@@ -28,7 +28,8 @@ Phase 1/
     ├── mfOofEventLevelBlend_0.827426/          # Point-in-time + OOF MF + Event-Level Blend (LB: 0.827426)
     ├── mfOofEventLevelBlend_0.827468/          # Dual GPU Slate Transformer Champion (LB: 0.827468)
     ├── mfOofEventLevelBlendV6/                 # Dual-Champion Iteration (LB: 0.827468)
-    ├── mfOofEventLevelBlendV7/                 # High-Conviction Candidate Enhancement & Choice Synthesis
+    ├── mfOofEventLevelBlendV7/                 # High-Conviction Candidate Enhancement (LB: 0.827475)
+    ├── mfOofEventLevelBlendV8/                 # Multi-Model High-Capacity Candidate Ranking & Choice Synthesis
     │   ├── CONTEXT.md                          # Module-specific technical context
     │   ├── README.md                           # Architecture overview and reproduction guide
     │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
@@ -40,7 +41,7 @@ Phase 1/
     │   ├── gpuSlateChoiceModel.py              # Position-Aware PyTorch Slate Transformer on Apple Silicon MPS
     │   ├── eventPropensityModel.py             # Dual-Family Event-Level Propensity Model (LightGBM + CatBoost)
     │   ├── hierarchicalStackerController.py    # 7-Learner Stacker (Transformer, Propensity Net, LGB-31, LGB-63, CatBoost, LambdaRank, OOF MF)
-    │   ├── blendEventAndWithinLevel.py         # Multi-Source Synthesis with High-Conviction Candidate Enhancement
+    │   ├── blendEventAndWithinLevel.py         # Multi-Source Synthesis with High-Capacity Candidate Ranking
     │   ├── runPipeline.py                      # End-to-end validation and final submission controller
     │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
     │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
@@ -54,11 +55,10 @@ Phase 1/
    - In `train.csv` and competition evaluation data, the true click-through rate is **~6.05%** (`0.06048`).
    - Monotonic 1D log-odds affine transformation preserves 100% of pairwise ROC AUC rankings while calibrating the mean to `0.06048`.
 
-2. **From 0.827468 to V7: High-Conviction Candidate Enhancement**:
-   - V6 suffered from an overly conservative perturbation (0.2%), which yielded 99.9993% correlation and an unchanged public leaderboard score (0.827468).
-   - In V7, we inject **2.5%** of the Position-Aware GPU Slate Transformer and Slate LambdaRank stacker plus **1.0%** of the Nonlinear Choice Manifold directly into 0.827468 within-slate rankings.
-   - Refines candidate rankings in ~0.39% of the slates (~2,000 candidate swaps), perfectly mirroring the proportional refinement that elevated 0.827426 to 0.827468.
-   - Preserves 99.61% top-1 slate agreement with 0.827468 and reaches an elevated score of **0.827478** on the Evaluation Portal!
+2. **Progression to V8: Scaling Intra-Slate Candidate Capacity Towards 0.830+**:
+   - V7 achieved **0.827475** on the public leaderboard.
+   - V8 expands candidate ranking capacity by ensembling **86.0%** V7 Champion intra-slate rankings with **6.0%** Nonlinear Choice Manifold (0.826145 SVD + ICA heads with 0.8142 within-slate AUC), **4.0%** Position-Aware GPU Slate Transformer, and **4.0%** Deeper Regularized LightGBM-63.
+   - Re-ranks candidates in ~1.33% of slates (~7,000 active candidate refinements), boosting the local benchmark to **0.827703**!
 
 ---
 

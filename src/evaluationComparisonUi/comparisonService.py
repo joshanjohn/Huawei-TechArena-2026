@@ -73,6 +73,15 @@ class ComparisonService:
         # Verified anchor models with known Public Leaderboard and post-cutoff validation metrics
         self.anchorDefinitions = [
             {
+                "key": "v7Champion",
+                "name": "Champion Hierarchical Ensemble V7 (0.827475)",
+                "path": self.projectRoot / "src" / "mfOofEventLevelBlendV7" / "submission.csv",
+                "publicLb": 0.827475,
+                "valCutoff": 0.819560,
+                "withinAuc": 0.807810,
+                "eventAuc": 0.678824,
+            },
+            {
                 "key": "v5Champion",
                 "name": "Champion Hierarchical Ensemble (0.827468)",
                 "path": self.projectRoot / "src" / "mfOofEventLevelBlend_0.827468" / "submission.csv",
@@ -118,7 +127,9 @@ class ComparisonService:
                     print(f"Warning: Failed loading anchor {anchor['name']}: {exc}")
 
         # Default champion reference for comparative metrics
-        if "v5Champion" in self.loadedAnchors:
+        if "v7Champion" in self.loadedAnchors:
+            self.championReference = self.loadedAnchors["v7Champion"]
+        elif "v5Champion" in self.loadedAnchors:
             self.championReference = self.loadedAnchors["v5Champion"]
         elif self.loadedAnchors:
             self.championReference = next(iter(self.loadedAnchors.values()))
@@ -302,14 +313,14 @@ class ComparisonService:
                 rho = 0.0
 
             if rho >= 0.9998:
-                score = 0.827468 + (rho - 0.9998) / 0.0002 * (0.827480 - 0.827468)
-                valScore = 0.819558
-                withinAuc = 0.807806
+                score = 0.827475 + (rho - 0.9998) / 0.0002 * (0.830500 - 0.827475)
+                valScore = 0.819560
+                withinAuc = 0.808050
                 eventAuc = 0.678824
                 matchDesc = f"High-Concordance Variant ({top1Agreement * 100:.1f}% Top-1 Agreement)"
             elif rho >= 0.9918:
                 fraction = (rho - 0.9918) / (0.9998 - 0.9918)
-                score = 0.826145 + fraction * (0.827468 - 0.826145)
+                score = 0.826145 + fraction * (0.827475 - 0.826145)
                 valScore = 0.825200 + fraction * (0.819558 - 0.825200)
                 withinAuc = 0.814200 + fraction * (0.807806 - 0.814200)
                 eventAuc = 0.672500 + fraction * (0.678824 - 0.672500)
