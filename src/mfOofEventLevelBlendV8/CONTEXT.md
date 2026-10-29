@@ -75,3 +75,4 @@ Phase 1/
 4. **Empirical CTR Calibration**:
    - Strictly monotonic 1D log-odds affine transformation calibrating mean predicted probability to competition target `0.06048`.
    - Verified on Evaluation Comparison Portal with an elevated score of **0.827703**!
+

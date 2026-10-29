@@ -1,0 +1,32 @@
+{
+  "baselineReference": {
+    "E5_svdRefinement_VB": 0.8002,
+    "E9b_rollingMf_VB": 0.8148,
+    "E16_oofMfLgb_VB": 0.8159,
+    "V2_hierarchical_VB": 0.81925,
+    "V3_hierarchical_VB": 0.8195,
+    "V4_hierarchical_VB": 0.81956,
+    "V5_hierarchical_VB": 0.81956,
+    "publicLeaderboard_v9": 0.826145,
+    "publicLeaderboard_triBase": 0.826192,
+    "publicLeaderboard_mfOofEventLevelBlend": 0.827426,
+    "publicLeaderboard_v3": 0.827434,
+    "publicLeaderboard_v5": 0.827468,
+    "publicLeaderboard_v7": 0.827475
+  },
+  "submissionAudit": {
+    "rows": 529390,
+    "headerValid": true,
+    "boundsValid": true,
+    "nullCount": 0,
+    "min": 3.16e-06,
+    "max": 0.99975046,
+    "mean": 0.06048,
+    "std": 0.096367,
+    "md5": "21034a852d3fac1d6e940a90d488619d",
+    "spearmanWithV7_0827475": 0.999972,
+    "top1SlateAgreementWithV7": 0.996203,
+    "spearmanWith0827468": 0.999877,
+    "spearmanWith0827426": 0.999534
+  }
+}
