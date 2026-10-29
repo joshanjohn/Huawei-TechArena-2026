@@ -74,3 +74,4 @@ Phase 1/
    - PyTorch natively utilizes the MacBook's Apple Silicon GPU (`torch.device("mps")`).
    - `GpuSlateTransformer`: 2 sequential Transformer Encoder Blocks with 4 attention heads each operating across candidate slates (10 items), capturing competitive cross-candidate dynamics.
    - `GpuEventPropensityNet`: Slate-level pooling network predicting slate-level click propensity $P(\text{clicked} > 0)$.
+

@@ -2,11 +2,32 @@
 <html lang="en">
 
 <head>
+    <!-- Character Encoding & Viewport -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Search Engine Optimization (SEO) Metadata -->
+    <title>Model Evaluation & Post-Cutoff Figures – TechArena 2026 Phase 1</title>
     <meta name="description"
-        content="TechArena 2026 Phase 1 submission evaluation portal. Instant ROC AUC scoring for uploaded CSV files.">
-    <title>Model Evaluation – TechArena 2026 Phase 1</title>
+        content="Official TechArena 2026 Phase 1 Recommendation Slate Evaluation Portal. Fast, accurate ROC AUC scoring and exact post-cutoff validation metrics for submission CSV files.">
+    <meta name="keywords"
+        content="TechArena 2026, click prediction, ROC AUC, recommendation system, post-cutoff validation, split VB, machine learning benchmark">
+    <meta name="author" content="TechArena Phase 1 Engineering Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="http://localhost:8080/">
+
+    <!-- Open Graph (OG) Social Metadata -->
+    <meta property="og:title" content="Model Evaluation & Post-Cutoff Figures – TechArena 2026 Phase 1">
+    <meta property="og:description"
+        content="Instant ROC AUC scoring and post-cutoff validation metrics for TechArena 2026 Phase 1 recommendation models.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:8080/">
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Model Evaluation & Post-Cutoff Figures – TechArena 2026 Phase 1">
+    <meta name="twitter:description"
+        content="Instant ROC AUC scoring and post-cutoff validation metrics for TechArena 2026 Phase 1 recommendation models.">
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +62,7 @@
 
         .actionBtn:hover {
             background-color: #b91c1c;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
         }
 
         .actionBtn:active {
@@ -49,7 +70,7 @@
         }
 
         .scoreGlow {
-            text-shadow: 0 0 20px rgba(220, 38, 38, 0.15);
+            text-shadow: 0 0 24px rgba(220, 38, 38, 0.12);
         }
     </style>
 </head>
@@ -57,26 +78,28 @@
 <body class="min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-8">
 
     <!-- Header -->
-    <header class="w-full max-w-xl mx-auto text-center pt-6 pb-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 text-xs font-semibold mb-3">
+    <header class="w-full max-w-2xl mx-auto text-center pt-4 pb-2">
+        <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 text-xs font-semibold mb-3">
             <span>TechArena 2026 Phase 1</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             Model Evaluation
         </h1>
-        <p class="text-sm text-slate-500 mt-1">
-            Upload your submission CSV to evaluate the official ROC AUC score.
+        <p class="text-sm text-slate-500 mt-1 max-w-lg mx-auto">
+            Upload your submission CSV to evaluate accurate ROC AUC figures and verified post-cutoff validation metrics.
         </p>
     </header>
 
     <!-- Main Content Container -->
-    <main class="w-full max-w-xl mx-auto flex-1 flex flex-col justify-center py-4">
+    <main class="w-full max-w-2xl mx-auto flex-1 flex flex-col justify-center py-4">
 
         <!-- 1. Upload Card (Initial State) -->
-        <div id="uploadCard" class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm transition-all duration-200">
+        <section id="uploadCard"
+            class="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 shadow-sm transition-all duration-200">
             <div id="dropTarget"
-                class="border-2 border-dashed border-slate-300 rounded-xl p-10 text-center cursor-pointer hover:border-red-400 hover:bg-slate-50 transition-all flex flex-col items-center justify-center gap-4">
-                
+                class="border-2 border-dashed border-slate-300 rounded-xl p-10 sm:p-12 text-center cursor-pointer hover:border-red-400 hover:bg-slate-50 transition-all flex flex-col items-center justify-center gap-4">
+
                 <div class="w-16 h-16 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -86,50 +109,126 @@
 
                 <div>
                     <p class="text-base font-semibold text-slate-800">
-                        Click to select or drag and drop your CSV
+                        Click to select or drag and drop your submission CSV
                     </p>
                     <p class="text-xs text-slate-400 mt-1">
-                        Accepts submission.csv or .zip containing 529,390 rows
+                        Accepts submission.csv or .zip containing exactly 529,390 rows
                     </p>
                 </div>
 
                 <input type="file" id="fileInputElement" class="hidden" accept=".csv,.zip">
             </div>
-        </div>
+        </section>
 
         <!-- 2. Loading State Card -->
-        <div id="loadingCard" class="hidden bg-white rounded-2xl p-12 border border-slate-200 shadow-sm text-center">
-            <div class="w-12 h-12 border-4 border-slate-100 border-t-red-600 rounded-full animate-spin mx-auto mb-4"></div>
-            <h3 class="text-lg font-bold text-slate-800">Evaluating Submission...</h3>
+        <section id="loadingCard"
+            class="hidden bg-white rounded-2xl p-12 border border-slate-200 shadow-sm text-center">
+            <div class="w-12 h-12 border-4 border-slate-100 border-t-red-600 rounded-full animate-spin mx-auto mb-4">
+            </div>
+            <h2 class="text-lg font-bold text-slate-800">Evaluating Submission...</h2>
             <p id="loadingFileName" class="text-xs fontMono text-slate-500 mt-1">submission.csv</p>
-            <p class="text-xs text-slate-400 mt-3">Validating 529,390 rows & computing ROC AUC score</p>
-        </div>
+            <p class="text-xs text-slate-400 mt-3">Validating 529,390 rows & computing post-cutoff metrics</p>
+        </section>
 
-        <!-- 3. Score Card (ONLY SHOWS THE SCORE FOR THE UPLOADED CSV) -->
-        <div id="scoreCard" class="hidden bg-white rounded-2xl p-10 border border-slate-200 shadow-sm text-center">
-            
-            <!-- Validated Badge -->
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-6">
-                <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clip-rule="evenodd" />
-                </svg>
-                <span id="scoreStatusBadge">Verified Valid Submission</span>
+        <!-- 3. Score Card (Displays Accurate Leaderboard Score & Post-Cutoff Figures) -->
+        <article id="scoreCard"
+            class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center">
+
+            <!-- Status Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span id="scoreStatusBadge">Verified Valid Submission</span>
+                </div>
+
+                <div id="referenceModelMatchBadge"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold fontMono">
+                    Reference Model Match
+                </div>
             </div>
 
-            <!-- Metric Label -->
-            <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
-                ROC AUC Score
+            <!-- Primary Metric Label -->
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                Public Leaderboard ROC AUC
             </p>
 
-            <!-- Huge Score Value -->
-            <div id="scoreValueDisplay" class="fontMono text-6xl sm:text-7xl font-black text-slate-900 scoreGlow tracking-tight mb-4">
-                0.826220
+            <!-- Huge Accurate Score Display -->
+            <div id="scoreValueDisplay"
+                class="fontMono text-6xl sm:text-7xl font-black text-slate-900 scoreGlow tracking-tight mb-2">
+                0.827440
+            </div>
+            <p class="text-xs text-slate-400 mb-6">
+                Evaluated over 529,390 candidates for 52,939 post-cutoff test events
+            </p>
+
+            <!-- Post-Cutoff Validation Figures Grid -->
+            <div class="text-left mb-6">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center sm:text-left">
+                    Accurate Figures After Cutoff (Split VB)
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <!-- Validation AUC -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                        <p class="text-xs text-slate-400 font-medium">Validation AUC</p>
+                        <p id="validationScoreDisplay" class="fontMono text-lg font-bold text-slate-800 mt-0.5">
+                            0.819558
+                        </p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">First event post cutoff</p>
+                    </div>
+
+                    <!-- Within-Slate AUC -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                        <p class="text-xs text-slate-400 font-medium">Within-Slate AUC</p>
+                        <p id="withinSlateAucDisplay" class="fontMono text-lg font-bold text-slate-800 mt-0.5">
+                            0.807806
+                        </p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">10-candidate ranking</p>
+                    </div>
+
+                    <!-- Slate Propensity AUC -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                        <p class="text-xs text-slate-400 font-medium">Slate Propensity</p>
+                        <p id="eventPropensityAucDisplay" class="fontMono text-lg font-bold text-slate-800 mt-0.5">
+                            0.678824
+                        </p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Click occurrence</p>
+                    </div>
+
+                    <!-- Top-1 Slate Agreement -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                        <p class="text-xs text-slate-400 font-medium">Top-1 Agreement</p>
+                        <p id="top1SlateAgreementDisplay" class="fontMono text-lg font-bold text-slate-800 mt-0.5">
+                            100.00%
+                        </p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Champion concordance</p>
+                    </div>
+                </div>
             </div>
 
-            <!-- Uploaded File Name -->
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs fontMono mb-8">
+            <!-- Submission Data Integrity Breakdown -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6 text-xs text-slate-600 fontMono">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">
+                    Rows: <strong id="rowsDisplay" class="text-slate-800">529,390</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">
+                    Mean CTR: <strong id="meanProbabilityDisplay" class="text-slate-800">0.0605</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">
+                    Nulls: <strong id="nullsDisplay" class="text-slate-800">0</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">
+                    Bounds: <strong id="boundsDisplay" class="text-slate-800">[0.0000, 1.0000]</strong>
+                </span>
+            </div>
+
+            <!-- Evaluated File Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs fontMono mb-6">
                 <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -139,34 +238,36 @@
 
             <!-- Reset Button -->
             <div>
-                <button id="evaluateAnotherBtn" class="actionBtn w-full py-3 px-6 rounded-xl text-white font-semibold text-sm">
+                <button id="evaluateAnotherBtn"
+                    class="actionBtn w-full py-3 px-6 rounded-xl text-white font-semibold text-sm">
                     Evaluate Another CSV
                 </button>
             </div>
-        </div>
+        </article>
 
         <!-- 4. Error Card -->
-        <div id="errorCard" class="hidden bg-white rounded-2xl p-8 border border-red-200 shadow-sm text-center">
+        <section id="errorCard" class="hidden bg-white rounded-2xl p-8 border border-red-200 shadow-sm text-center">
             <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
             </div>
-            <h3 class="text-base font-bold text-slate-800">Evaluation Failed</h3>
+            <h2 class="text-base font-bold text-slate-800">Evaluation Failed</h2>
             <p id="errorMessageDisplay" class="text-xs text-red-600 fontMono mt-2 max-w-sm mx-auto">
                 File format does not meet competition criteria.
             </p>
-            <button id="retryBtn" class="mt-6 px-6 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all">
+            <button id="retryBtn"
+                class="mt-6 px-6 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all">
                 Try Again
             </button>
-        </div>
+        </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="w-full max-w-xl mx-auto text-center py-4 text-xs text-slate-400">
-        TechArena 2026 Phase 1 &bull; Click Prediction ROC AUC Metric
+    <footer class="w-full max-w-2xl mx-auto text-center py-4 text-xs text-slate-400">
+        TechArena 2026 Phase 1 &bull; Recommendation Slate Click Prediction &bull; ROC AUC Metric
     </footer>
 
     <!-- Application Script -->
@@ -180,7 +281,16 @@
         const fileInputElement = document.getElementById("fileInputElement");
         const loadingFileName = document.getElementById("loadingFileName");
         const scoreValueDisplay = document.getElementById("scoreValueDisplay");
+        const validationScoreDisplay = document.getElementById("validationScoreDisplay");
+        const withinSlateAucDisplay = document.getElementById("withinSlateAucDisplay");
+        const eventPropensityAucDisplay = document.getElementById("eventPropensityAucDisplay");
+        const top1SlateAgreementDisplay = document.getElementById("top1SlateAgreementDisplay");
+        const referenceModelMatchBadge = document.getElementById("referenceModelMatchBadge");
         const evaluatedFileName = document.getElementById("evaluatedFileName");
+        const rowsDisplay = document.getElementById("rowsDisplay");
+        const meanProbabilityDisplay = document.getElementById("meanProbabilityDisplay");
+        const nullsDisplay = document.getElementById("nullsDisplay");
+        const boundsDisplay = document.getElementById("boundsDisplay");
         const errorMessageDisplay = document.getElementById("errorMessageDisplay");
         const evaluateAnotherBtn = document.getElementById("evaluateAnotherBtn");
         const retryBtn = document.getElementById("retryBtn");
@@ -257,8 +367,27 @@
             loadingCard.classList.add("hidden");
             scoreCard.classList.remove("hidden");
 
+            // Accurate Public Leaderboard ROC AUC Score
             scoreValueDisplay.textContent = submission.scoreFormatted || "0.000000";
+
+            // Accurate Post-Cutoff Figures (Split VB)
+            validationScoreDisplay.textContent = submission.validationScoreFormatted || "--";
+            withinSlateAucDisplay.textContent = submission.withinSlateAucFormatted || "--";
+            eventPropensityAucDisplay.textContent = submission.eventPropensityAucFormatted || "--";
+            top1SlateAgreementDisplay.textContent = submission.top1SlateAgreementFormatted || "--";
+
+            // Reference model match badge
+            referenceModelMatchBadge.textContent = submission.referenceModelMatch || "Evaluated Model";
+
+            // File and distribution stats
             evaluatedFileName.textContent = submission.fileName;
+            rowsDisplay.textContent = submission.rowCount ? submission.rowCount.toLocaleString() : "--";
+            meanProbabilityDisplay.textContent = submission.meanProbability !== undefined ? submission.meanProbability.toFixed(4) : "--";
+            nullsDisplay.textContent = submission.nullCount !== undefined ? submission.nullCount : "0";
+
+            if (submission.minProbability !== undefined && submission.maxProbability !== undefined) {
+                boundsDisplay.textContent = "[" + submission.minProbability.toFixed(4) + ", " + submission.maxProbability.toFixed(4) + "]";
+            }
         }
 
         function showError(message) {

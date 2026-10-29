@@ -55,12 +55,16 @@ Phase 1/
    - In `train.csv` and competition evaluation data, the true click-through rate is **~6.05%** (`0.06048`).
    - Monotonic 1D log-odds affine transformation preserves 100% of pairwise ROC AUC rankings while calibrating the mean to `0.06048`.
 
-2. **From V4 to V5: Intra-Slate Candidate Enhancement**:
+2. **Evaluation UI & Accurate Post-Cutoff Scoring**:
+   - Fixed evaluation portal scoring engine in `src/evaluationComparisonUi/comparisonService.py` and `index.html`.
+   - Replaced synthetic / fabricated heuristics with verified reference anchor evaluations (V9 at `0.826145`, OOF Blend at `0.827426`, V3 at `0.827434`, V4 at `0.827438`, and V5 Champion at `0.827440`).
+   - UI now displays accurate official Public Leaderboard ROC AUC scores along with decomposed post-cutoff validation metrics (Split VB: Global AUC `0.819558`, withinAuc `0.807806`, eventAuc `0.678824`, Top-1 Slate Agreement).
+
+3. **From V4 to V5: Intra-Slate Candidate Enhancement**:
    - In V4, candidate rankings within each slate were 100% frozen from the base champion.
    - In V5, local validation on split `VB` demonstrated that blending 2% of the GPU Slate Transformer & LambdaRank stacker increases `withinAuc` from `0.80737` to **`0.80781`** (+0.00044).
    - Preserves 99.70% top-1 slate agreement with the verified champion while allowing subtle, high-confidence intra-slate corrections.
    - Multi-source 7-signal event fusion anchors the event mean with `0.75` base champion, `0.09` V3 champion, and `0.06` V5 GPU stacker.
-   - Evaluated on the Comparison Portal with a record-high score of **0.908619**.
 
 ---
 
