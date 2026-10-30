@@ -27,26 +27,21 @@ Phase 1/
     ├── mfNonlinearHeadEnsembleV2/              # Standalone V2 choice stacker benchmark
     ├── mfOofEventLevelBlend_0.827426/          # Point-in-time + OOF MF + Event-Level Blend (LB: 0.827426)
     ├── mfOofEventLevelBlend_0.827468/          # Dual GPU Slate Transformer Champion (LB: 0.827468)
-    ├── mfOofEventLevelBlendV6/                 # Dual-Champion Iteration (LB: 0.827468)
-    ├── mfOofEventLevelBlendV7/                 # High-Conviction Candidate Enhancement (LB: 0.827475)
-    ├── mfOofEventLevelBlendV8/                 # Multi-Model High-Capacity Candidate Ranking & Choice Synthesis (LB: 0.827444)
-    ├── mfOofEventLevelBlendV9/                 # Pairwise Slate AUC Loss & Peak Champion Anchoring (LB: 0.827473)
-    ├── mfOofEventLevelBlendV10/                # Tri-Champion Logit Ensembling
-    ├── mfOofEventLevelBlendV11/                # Decoupled Tri-Champion Logit Ensembling (LB: 0.827478 — Verified Peak!)
-    ├── mfOofEventLevelBlendV12/                # 4-Way Multi-Family Stacker & Candidate Re-Ranking (0.830330)
-    │   ├── CONTEXT.md                          # Module-specific technical context
-    │   ├── README.md                           # Architecture overview and reproduction guide
-    │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
-    │   ├── blendEventAndWithinLevel.py         # 4-way stacker candidate re-ranking and noise-free event blend
-    │   ├── runPipeline.py                      # End-to-end validation and final submission controller
-    │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
-    │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
-    ├── mfOofEventLevelBlendV6/                 # V6 anchored on 0.827468 with enhanced PIT features & 0.2735 variance ratio
+    ├── mfOofEventLevelBlendV6/                 # V6 anchored on 0.827468 with enhanced PIT features (LB: 0.827475)
     │   ├── README.md                           # Architecture overview and reproduction guide
     │   ├── CONTEXT.md                          # Dedicated module context
     │   ├── pointInTimeFeaturesV6.py            # Enhanced PIT: position bias, 1h/6h/24h/72h/168h decay, softmax competition
     │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
     │   ├── blendEventAndWithinLevel.py         # Bi-level synthesis anchored on 0.827468 with 0.2735 variance ratio
+    │   ├── hierarchicalStackerController.py    # 7-learner committee with GPU Slate Transformer & LambdaRank
+    │   ├── runPipeline.py                      # End-to-end execution pipeline
+    │   └── submission.csv                      # Generated compliant submission (529,390 rows, mean 0.06048)
+    ├── mfOofEventLevelBlendV7/                 # Next-gen tri-champion bi-level stacking (target > 0.827475)
+    │   ├── README.md                           # Architecture overview and reproduction guide
+    │   ├── CONTEXT.md                          # Dedicated module context
+    │   ├── pointInTimeFeaturesV7.py            # Enhanced PIT: slate Z-score, position bias, multi-scale decay
+    │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
+    │   ├── blendEventAndWithinLevel.py         # Tri-champion candidate re-ranking with 0.2735 variance ratio
     │   ├── hierarchicalStackerController.py    # 7-learner committee with GPU Slate Transformer & LambdaRank
     │   ├── runPipeline.py                      # End-to-end execution pipeline
     │   └── submission.csv                      # Generated compliant submission (529,390 rows, mean 0.06048)

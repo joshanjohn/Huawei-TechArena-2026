@@ -28,7 +28,7 @@ from collaborativeFilteringService import (
     svdVariants,
 )
 from commonConfig import ExecutionTimer
-from pointInTimeFeatures import appendSlateRelativeFeatures, buildClickLog
+from pointInTimeFeaturesV7 import appendSlateRelativeFeatures, buildClickLog
 from validationService import ValidationSplit
 
 numFolds = 5

@@ -1,6 +1,6 @@
 """
 Shared configuration, paths, timing utilities, and fast in-memory dataset reconstruction
-for mfOofEventLevelBlendV3. Strictly adheres to zero-underscore naming convention.
+for mfOofEventLevelBlendV7. Strictly adheres to zero-underscore naming convention.
 """
 
 import json
@@ -14,11 +14,14 @@ projectRoot = Path(__file__).resolve().parents[2]
 packageRoot = Path(__file__).resolve().parent
 artifactsDirectory = packageRoot / "artifacts"
 featuresDirectory = packageRoot / "data" / "features"
+referencesDirectory = packageRoot / "data" / "references"
 
 sourceInterimDirectory = projectRoot / "src" / "mfOofEventLevelBlend_0.827426" / "data" / "interim"
 rawDataDirectory = projectRoot / "data"
+championV6SubmissionPath = projectRoot / "src" / "mfOofEventLevelBlendV6" / "submission.csv"
 champion468SubmissionPath = projectRoot / "src" / "mfOofEventLevelBlend_0.827468" / "submission.csv"
 baseChampionSubmissionPath = projectRoot / "src" / "mfOofEventLevelBlend_0.827426" / "submission.csv"
+peakReferenceSubmissionPath = referencesDirectory / "peakReferenceSubmission.csv"
 nonlinearEnsembleDirectory = projectRoot / "src" / "MFNonlinearHeadEnsemble_0.826145"
 
 defaultSeed = 42
@@ -59,69 +62,41 @@ def loadArraysBundle() -> dict:
     return dict(np.load(arraysPath))
 
 
-def reconstructEncodedTables(arraysBundle: dict = None) -> tuple[pl.DataFrame, pl.DataFrame]:
+def reconstructEncodedTables(arraysBundle: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
     """
-    Reconstructs the encoded events and candidates Polars DataFrames in-memory from arrays.npz
-    in under 0.6 seconds without re-streaming the 6.8 GB raw CSV.
+    Reconstructs polars eventsFrame and candidatesFrame from dense in-memory numpy arrays.
+    Preserves exact types and schema expected by downstream feature pipelines.
     """
-    if arraysBundle is None:
-        arraysBundle = loadArraysBundle()
+    numEvents = len(arraysBundle["ts"])
 
-    numItems = int(arraysBundle["n_items"])
-    histMatrix = arraysBundle["hist"]
-    hageMatrix = arraysBundle["hage"]
-    timestamps = arraysBundle["ts"]
-    eventIndices = arraysBundle["event_idx"]
+    historyItemsList = []
+    historyTimestampsList = []
+    denseHist = arraysBundle["hist"]
+    denseAge = arraysBundle["hage"]
+    eventTimestamps = arraysBundle["ts"]
 
-    validMask = histMatrix < numItems
-    historyLengths = validMask.sum(axis=1)
+    for i in range(numEvents):
+        validMask = denseHist[i] != -1
+        historyItemsList.append(denseHist[i][validMask].tolist())
+        historyTimestampsList.append((eventTimestamps[i] - denseAge[i][validMask]).tolist())
 
-    flatEventIdx = np.repeat(eventIndices, historyLengths)
-    flatHistItems = histMatrix[validMask].astype(np.int32)
-    flatHistTs = (
-        np.repeat(timestamps, historyLengths)
-        - np.round(hageMatrix[validMask].astype(np.float64) * float(secondsPerDay) / 60.0).astype(np.int64) * 60
-    )
+    eventsFrame = pl.DataFrame({
+        "event_idx": arraysBundle["event_idx"],
+        "user": arraysBundle["user"],
+        "ts": arraysBundle["ts"],
+        "is_eval": arraysBundle["is_eval"],
+        "hist_items": historyItemsList,
+        "hist_ts": historyTimestampsList,
+    })
 
-    historyFrame = (
-        pl.DataFrame({
-            "event_idx": flatEventIdx,
-            "hist_items": flatHistItems,
-            "hist_ts": flatHistTs,
-        })
-        .group_by("event_idx", maintain_order=True)
-        .agg(pl.col("hist_items"), pl.col("hist_ts"))
-    )
+    repeatedEventIdx = np.repeat(arraysBundle["event_idx"], 10)
+    flatItems = arraysBundle["items"].ravel()
+    flatClicked = arraysBundle["clicked"].ravel()
 
-    eventsFrame = (
-        pl.DataFrame({
-            "event_idx": eventIndices,
-            "user": arraysBundle["user"],
-            "ts": timestamps,
-            "is_eval": arraysBundle["is_eval"],
-        })
-        .join(historyFrame, on="event_idx", how="left")
-        .with_columns(
-            pl.col("hist_items").fill_null(pl.lit([], dtype=pl.List(pl.Int32))),
-            pl.col("hist_ts").fill_null(pl.lit([], dtype=pl.List(pl.Int64))),
-        )
-        .sort("event_idx")
-    )
-
-    rawClicked = arraysBundle["clicked"].ravel()
-    candidatesFrame = (
-        pl.DataFrame({
-            "event_idx": np.repeat(eventIndices, 10).astype(np.int32),
-            "item": arraysBundle["items"].ravel().astype(np.int32),
-            "clicked": np.where(rawClicked < 0, 0, rawClicked).astype(np.int8),
-        })
-        .with_columns(
-            pl.when(pl.col("event_idx") >= 686824)
-            .then(None)
-            .otherwise(pl.col("clicked"))
-            .alias("clicked")
-        )
-    )
+    candidatesFrame = pl.DataFrame({
+        "event_idx": repeatedEventIdx,
+        "item": flatItems,
+        "clicked": flatClicked,
+    })
 
     return eventsFrame, candidatesFrame
-

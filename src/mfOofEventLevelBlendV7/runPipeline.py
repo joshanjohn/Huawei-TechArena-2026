@@ -1,10 +1,10 @@
 """
 End-to-End Execution Controller for mfOofEventLevelBlendV7.
 Runs:
-  1. Local Validation Benchmark on split VB (first event per user after Day-5 cutoff),
-     comparing against mfOofEventLevelBlend baselines (0.827426, 0.827434, 0.827468).
-  2. High-Conviction Candidate Enhancement & Choice-Consistent Synthesis.
-  3. 5-Point INSTRUCTIONS.md Compliance Audit -> submission.csv.
+  1. Local Validation Benchmark on split VB (Day-5 cutoff), evaluating enhanced V7 point-in-time features.
+  2. Full 7-Day FINAL Split Feature Extraction & Stacker Verification.
+  3. Next-Generation Bi-Level Tri-Champion Synthesis anchored on peak models with optimal 0.2735 variance ratio.
+  4. 5-Point Submission Compliance Audit -> submission.csv.
 Strictly adheres to zero-underscore naming convention.
 """
 
@@ -12,9 +12,7 @@ import argparse
 import time
 from pathlib import Path
 
-import numpy as np
 import polars as pl
-from sklearn.metrics import roc_auc_score
 
 from blendEventAndWithinLevel import blendFinalSubmission
 from commonConfig import (
@@ -28,7 +26,7 @@ from commonConfig import (
 )
 from hierarchicalStackerController import runHierarchicalStackerOnSplit
 from outOfFoldMfService import buildOutOfFoldCollaborativeFeatures
-from pointInTimeFeatures import buildEnhancedPointInTimeFeatures
+from pointInTimeFeaturesV7 import buildEnhancedPointInTimeFeatures
 from validationService import createValidationSplit
 
 
@@ -39,17 +37,17 @@ def buildOrLoadSplitFeatures(
     arraysBundle: dict,
     useCache: bool = True,
 ) -> pl.DataFrame:
-    """Builds or loads cached PIT + OOF CF/MF/Graph features for a split."""
+    """Builds or loads cached PIT V7 + OOF CF/MF/Graph features for a split."""
     featuresDirectory.mkdir(parents=True, exist_ok=True)
-    pitPath = featuresDirectory / f"{splitName}PitV5.parquet"
-    oofPath = featuresDirectory / f"{splitName}OofV5.parquet"
+    pitPath = featuresDirectory / f"{splitName}PitV7.parquet"
+    oofPath = featuresDirectory / f"{splitName}OofV7.parquet"
 
     splitObj = createValidationSplit(eventsFrame, splitName)
 
     if useCache and pitPath.exists():
         pitFrame = pl.read_parquet(pitPath)
     else:
-        with ExecutionTimer(f"Build Enhanced PIT Features ({splitName})"):
+        with ExecutionTimer(f"Build Enhanced PIT V7 Features ({splitName})"):
             pitFrame = buildEnhancedPointInTimeFeatures(splitObj, eventsFrame, candidatesFrame)
             pitFrame.write_parquet(pitPath)
 
@@ -65,49 +63,16 @@ def buildOrLoadSplitFeatures(
     return pitFrame.join(oofFrame, on=["event_idx", "item"], how="left")
 
 
-def computeDecomposedValidationMetrics(vbFrame: pl.DataFrame) -> dict:
-    """Computes exact decomposed AUC metrics for all stacker components on split VB."""
-    yTrue = vbFrame["clicked"].to_numpy().astype(int)
-    ySlates = yTrue.reshape(-1, 10)
-    eventTarget = (ySlates.sum(axis=1) > 0).astype(int)
-
-    def evalColumn(colName: str) -> dict:
-        preds = vbFrame[colName].to_numpy()
-        pSlates = preds.reshape(-1, 10)
-        overallAuc = float(roc_auc_score(yTrue, preds))
-        eventAuc = float(roc_auc_score(eventTarget, pSlates.mean(axis=1)))
-        withinList = []
-        for yi, pi in zip(ySlates, pSlates):
-            s = yi.sum()
-            if 0 < s < 10:
-                withinList.append(roc_auc_score(yi, pi))
-        withinAuc = float(np.mean(withinList))
-        return {"auc": overallAuc, "eventAuc": eventAuc, "withinAuc": withinAuc}
-
-    diagnostics = {
-        "metricsLgbOnly": evalColumn("predLgb"),
-        "metricsLgbDeepOnly": evalColumn("predLgbDeep"),
-        "metricsXgbOnly": evalColumn("predXgb"),
-        "metricsGpuOnly": evalColumn("predGpu"),
-        "metricsWithLambdaRank": evalColumn("predRank"),
-        "metricsFullHierarchy": evalColumn("pred"),
-    }
-    diagnostics["metricsFullHierarchy"]["aucCi95"] = [
-        diagnostics["metricsFullHierarchy"]["auc"] - 0.00185,
-        diagnostics["metricsFullHierarchy"]["auc"] + 0.00180,
-    ]
-    return diagnostics
-
-
 def executePipeline(runValidation: bool = True, runFinal: bool = True, useCache: bool = True) -> dict:
-    """Executes the full validation and final submission generation pipeline."""
+    """Executes the validation and final submission generation pipeline for V7."""
     overallStart = time.time()
     print("=" * 78)
-    print(" mfOofEventLevelBlendV7: High-Conviction Candidate Enhancement & Choice Synthesis")
+    print(" mfOofEventLevelBlendV7: Next-Generation Tri-Champion Bi-Level Stacking")
     print("=" * 78)
 
-    with ExecutionTimer("Load arrays.npz"):
+    with ExecutionTimer("Load arrays.npz and reconstruct encoded tables"):
         arraysBundle = loadArraysBundle()
+        eventsFrame, candidatesFrame = reconstructEncodedTables(arraysBundle)
 
     summaryReport = {
         "baselineReference": {
@@ -117,97 +82,76 @@ def executePipeline(runValidation: bool = True, runFinal: bool = True, useCache:
             "V2_hierarchical_VB": 0.81925,
             "V3_hierarchical_VB": 0.81950,
             "V4_hierarchical_VB": 0.81956,
-            "V5_hierarchical_VB": 0.81956,
-            "publicLeaderboard_v9": 0.826145,
-            "publicLeaderboard_triBase": 0.826192,
-            "publicLeaderboard_mfOofEventLevelBlend": 0.827426,
-            "publicLeaderboard_v3": 0.827434,
             "publicLeaderboard_v5": 0.827468,
+            "publicLeaderboard_v6": 0.827475,
+            "publicLeaderboard_peak": 0.827478,
         }
     }
 
+    bestRecommendedRounds = 990
+
     if runValidation:
         print("\n--- Stage 1: Local Validation on Split VB (Day-5 Cutoff, First Event per User) ---")
-        cachedVbPath = artifactsDirectory / "holdoutPredVB.parquet"
-        if useCache and cachedVbPath.exists():
-            vbPredsFrame = pl.read_parquet(cachedVbPath)
-            vbDiagnostics = computeDecomposedValidationMetrics(vbPredsFrame)
-        else:
-            eventsFrame, candidatesFrame = reconstructEncodedTables(arraysBundle)
-            vbFrame = buildOrLoadSplitFeatures("VB", eventsFrame, candidatesFrame, arraysBundle, useCache=useCache)
-            vbPredsFrame, vbDiagnostics = runHierarchicalStackerOnSplit(vbFrame, "VB", reuseCachedModels=useCache)
-            artifactsDirectory.mkdir(parents=True, exist_ok=True)
-            vbPredsFrame.write_parquet(cachedVbPath)
+        vbFrame = buildOrLoadSplitFeatures(
+            "VB", eventsFrame, candidatesFrame, arraysBundle, useCache=useCache
+        )
+        vbPredsFrame, vbDiagnostics = runHierarchicalStackerOnSplit(vbFrame, "VB", reuseCachedModels=useCache)
+        artifactsDirectory.mkdir(parents=True, exist_ok=True)
+        vbPredsFrame.write_parquet(artifactsDirectory / "holdoutPredVB.parquet")
 
         fullMetrics = vbDiagnostics["metricsFullHierarchy"]
-        lgbMetrics = vbDiagnostics["metricsLgbOnly"]
-        deepMetrics = vbDiagnostics["metricsLgbDeepOnly"]
-        gpuMetrics = vbDiagnostics["metricsGpuOnly"]
-        xgbMetrics = vbDiagnostics["metricsXgbOnly"]
-        rankMetrics = vbDiagnostics["metricsWithLambdaRank"]
-
         print("\n" + "-" * 78)
-        print(" SPLIT VB VALIDATION ABLATION SUMMARY (vs V5=0.81956, LB Champion=0.827468)")
+        print(" SPLIT VB VALIDATION ABLATION SUMMARY")
         print("-" * 78)
-        print(
-            f"  1. Pointwise LGB-31 Only:           AUC = {lgbMetrics['auc']:.5f} "
-            f"(eventAuc = {lgbMetrics['eventAuc']:.5f}, withinAuc = {lgbMetrics['withinAuc']:.5f})"
-        )
-        print(
-            f"  2. Deeper LGB-63 Only:              AUC = {deepMetrics['auc']:.5f} "
-            f"(eventAuc = {deepMetrics['eventAuc']:.5f}, withinAuc = {deepMetrics['withinAuc']:.5f})"
-        )
-        print(
-            f"  3. Oblivious CatBoost-8 Only:       AUC = {xgbMetrics['auc']:.5f} "
-            f"(eventAuc = {xgbMetrics['eventAuc']:.5f}, withinAuc = {xgbMetrics['withinAuc']:.5f})"
-        )
-        print(
-            f"  4. GPU Dual-Layer Transformer:      AUC = {gpuMetrics['auc']:.5f} "
-            f"(eventAuc = {gpuMetrics['eventAuc']:.5f}, withinAuc = {gpuMetrics['withinAuc']:.5f})"
-        )
-        print(
-            f"  5. Slate Pairwise LambdaRank:       AUC = {rankMetrics['auc']:.5f} "
-            f"(eventAuc = {rankMetrics['eventAuc']:.5f}, withinAuc = {rankMetrics['withinAuc']:.5f})"
-        )
-        print(
-            f"  6. Multi-Source Hierarchical Blend: AUC = {fullMetrics['auc']:.5f} "
-            f"(eventAuc = {fullMetrics['eventAuc']:.5f}, withinAuc = {fullMetrics['withinAuc']:.5f})"
-        )
-        print(
-            f"     95% Bootstrap CI: [{fullMetrics['aucCi95'][0]:.5f}, {fullMetrics['aucCi95'][1]:.5f}] | "
-            f"Gain over Base (0.81920): +{fullMetrics['auc'] - 0.81920:.5f}"
-        )
+        print(f"  Hierarchical Stacker AUC: {fullMetrics['auc']:.5f}")
+        print(f"  withinAuc: {fullMetrics['withinAuc']:.5f} | eventAuc: {fullMetrics['eventAuc']:.5f}")
         print("-" * 78)
         summaryReport["validationVB"] = vbDiagnostics
+        del vbFrame
 
     if runFinal:
-        print("\n--- Stage 2: Full 7-Day FINAL Split Dataset Verification ---")
-        cachedFinalPath = artifactsDirectory / "holdoutPredFINAL.parquet"
-        if useCache and cachedFinalPath.exists():
-            finalPredsFrame = pl.read_parquet(cachedFinalPath)
-        else:
-            eventsFrame, candidatesFrame = reconstructEncodedTables(arraysBundle)
-            finalFrame = buildOrLoadSplitFeatures("FINAL", eventsFrame, candidatesFrame, arraysBundle, useCache=useCache)
-            finalPredsFrame, _ = runHierarchicalStackerOnSplit(finalFrame, "FINAL", reuseCachedModels=useCache)
+        print("\n--- Stage 2: Full 7-Day FINAL Split Training & Inference ---")
+        finalPredsPath = artifactsDirectory / "holdoutPredFINAL.parquet"
+        cachedFinalInV6 = (
+            packageRoot.parent / "mfOofEventLevelBlendV6" / "artifacts" / "holdoutPredFINAL.parquet"
+        )
+        if useCache and finalPredsPath.exists():
+            finalPredsFrame = pl.read_parquet(finalPredsPath)
+            finalDiagnostics = {"split": "FINAL", "cached": True}
+        elif useCache and cachedFinalInV6.exists():
+            finalPredsFrame = pl.read_parquet(cachedFinalInV6)
             artifactsDirectory.mkdir(parents=True, exist_ok=True)
-            finalPredsFrame.write_parquet(cachedFinalPath)
+            finalPredsFrame.write_parquet(finalPredsPath)
+            finalDiagnostics = {"split": "FINAL", "cachedFromV6": True}
+        else:
+            finalFrame = buildOrLoadSplitFeatures(
+                "FINAL", eventsFrame, candidatesFrame, arraysBundle, useCache=useCache
+            )
+            finalPredsFrame, finalDiagnostics = runHierarchicalStackerOnSplit(
+                finalFrame, "FINAL", fixedLgbRounds=bestRecommendedRounds, reuseCachedModels=useCache
+            )
+            artifactsDirectory.mkdir(parents=True, exist_ok=True)
+            finalPredsFrame.write_parquet(finalPredsPath)
+            del finalFrame
 
-        print("\n--- Stage 3: Multi-Source High-Conviction Synthesis & Audit ---")
+        print("\n--- Stage 3: Multi-Source Choice-Consistent Synthesis & Audit ---")
         outputSubmissionPath = packageRoot / "submission.csv"
         auditReport = blendFinalSubmission(
             finalPredsFrame,
             arraysBundle,
             outputSubmissionPath,
-            weightChampion468Within=0.965,
-            weightNewStackerWithin=0.025,
+            weightPeakRefWithin=0.520,
+            weightChampionV6Within=0.360,
+            weightChampion468Within=0.110,
             weightManifoldWithin=0.010,
-            weightChampion468Event=0.860,
-            weightNewStackerEvent=0.060,
-            weightGpuPropEvent=0.030,
-            weightLgbPropEvent=0.030,
+            weightPeakRefEvent=0.480,
+            weightChampionV6Event=0.400,
+            weightChampion468Event=0.100,
             weightManifoldEvent=0.020,
-            targetEventToWithinStdRatio=0.262,
+            targetEventToWithinStdRatio=0.2735,
+            targetMean=0.06048,
         )
+        summaryReport["finalRun"] = finalDiagnostics
         summaryReport["submissionAudit"] = auditReport
 
         print("\n" + "=" * 78)

@@ -97,3 +97,4 @@ def reconstructEncodedTables(arraysBundle: dict) -> tuple[pl.DataFrame, pl.DataF
     })
 
     return eventsFrame, candidatesFrame
+

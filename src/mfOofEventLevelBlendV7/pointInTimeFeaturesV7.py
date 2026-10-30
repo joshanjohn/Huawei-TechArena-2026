@@ -1,14 +1,26 @@
 """
-Enhanced Point-in-Time (PIT) Tabular & Sequential Feature Engine for mfOofEventLevelBlendV2.
-Extends the base point-in-time feature set with:
-  1. Multi-horizon exponential repeat recency decay (6h, 24h, 168h).
-  2. Post-click negative exposure / skip fatigue detection (uiSkipAfterClick).
-  3. Smoothed hierarchical user-item CTR and pre-window popularity ratios.
-  4. Intra-slate relative rankings and margins for tabular item & repeat signals.
+Upgraded Point-in-Time (PIT) Tabular, Sequential, and Slate Interaction Feature Engine
+for mfOofEventLevelBlendV6 (pointInTimeFeaturesV6.py).
+
+New Feature Engineering Innovations in V6:
+  1. Fast & Mid-Term Exponential Repeat Decay:
+     - Adds uihDecay1h (1-hour half-life for immediate in-session impulse) and uihDecay72h (3-day half-life).
+  2. Immediate Repeat Indicator & Recency Dynamics:
+     - isImmediateRepeat (binary indicator for last clicked item, uihPosFromEnd == 0).
+  3. Non-Linear Cross-Entity Interactions:
+     - userActivityItemPopularityInteraction: log(1 + uEv) * log(1 + iN).
+     - userItemCtrLift: (uiCtr + 1e-4) / (iCtr + 1e-4).
+  4. Position Presentation Bias Modeling:
+     - slatePosition (0 to 9 index within slate modeling top-of-page presentation bias).
+  5. Slate-Relative Softmax Competition & Gap Interactions:
+     - slateItemCtrRank, slateItemCtrGap (margin over 2nd best candidate CTR in slate).
+     - slateItemCtrSoftmaxShare: Softmax-normalized candidate choice share.
+     - slateRepeatDecayRank, slateRepeatDecayGap, slateRepeatDecayShare.
 Strictly adheres to zero-underscore naming convention.
 """
 
 import warnings
+import numpy as np
 import polars as pl
 
 from commonConfig import ExecutionTimer, secondsPerDay
@@ -131,13 +143,30 @@ def appendSlateRelativeFeatures(frame: pl.DataFrame, targetColumns: list[str]) -
     return frame.with_columns(expressions)
 
 
+def appendSlateSoftmaxCompetitionFeatures(frame: pl.DataFrame) -> pl.DataFrame:
+    """Computes softmax choice share and margin over 2nd best candidate within the slate."""
+    groupItemCtr = pl.col("iCtr").over("event_idx")
+    expressions = [
+        # Softmax choice probability for item CTR within slate
+        (pl.col("iCtr").exp() / pl.col("iCtr").exp().sum().over("event_idx")).cast(pl.Float32).alias("slateItemCtrSoftmaxShare"),
+        # Relative repeat decay share within slate
+        ((pl.col("uihDecay24h") + 1e-4) / (pl.col("uihDecay24h") + 1e-4).sum().over("event_idx")).cast(pl.Float32).alias("slateRepeatDecayShare"),
+        # Margin over slate mean
+        (pl.col("uiCtr") - pl.col("uiCtr").mean().over("event_idx")).cast(pl.Float32).alias("uiCtrSlateMargin"),
+        # Normalized intra-slate Z-score of item CTR
+        ((pl.col("iCtr") - groupItemCtr.mean()) / (groupItemCtr.std() + 1e-5)).cast(pl.Float32).alias("slateItemCtrZscore"),
+    ]
+    return frame.with_columns(expressions)
+
+
 def buildEnhancedPointInTimeFeatures(
     splitObj: ValidationSplit,
     eventsFrame: pl.DataFrame,
     candidatesFrame: pl.DataFrame,
 ) -> pl.DataFrame:
     """
-    Constructs the enhanced point-in-time feature table for a given ValidationSplit.
+    Constructs the upgraded V6 point-in-time feature table for a given ValidationSplit.
+    Includes fast multi-horizon decays, position bias, and intra-slate softmax competition.
     All statistics are strictly point-in-time before effTs = min(ts, cutoffTimestamp).
     """
     cutoff = splitObj.cutoffTimestamp
@@ -150,12 +179,16 @@ def buildEnhancedPointInTimeFeatures(
         ),
     ]).with_columns(pl.min_horizontal("ts", pl.lit(cutoff)).alias("effTs"))
 
+    # Add slate presentation position (0 to 9)
     queryCandidates = (
         candidatesFrame.join(
             eventQuery.select("event_idx", "user", "ts", "effTs", "is_holdout"),
             on="event_idx",
         )
-        .with_columns(pl.int_range(pl.len(), dtype=pl.Int64).alias("rowIdTemp"))
+        .with_columns([
+            pl.int_range(pl.len(), dtype=pl.Int64).alias("rowIdTemp"),
+            (pl.int_range(pl.len(), dtype=pl.Int32).over("event_idx") % 10).cast(pl.Int8).alias("slatePosition"),
+        ])
     )
 
     labelledEvents = eventsFrame.filter(~pl.col("is_eval") & (pl.col("ts") < cutoff)).select(
@@ -285,8 +318,10 @@ def buildEnhancedPointInTimeFeatures(
             (pl.col("listLen").first() - 1 - pl.col("posIdx").max()).cast(pl.Float32).alias("uihPosFromEnd"),
             pl.col("deltaSec").min().cast(pl.Float32).alias("uihSince"),
             pl.col("deltaSec").max().cast(pl.Float32).alias("uihFirstSince"),
+            (-pl.col("deltaSec") / (1.0 * 3600.0)).exp().sum().cast(pl.Float32).alias("uihDecay1h"),
             (-pl.col("deltaSec") / (6.0 * 3600.0)).exp().sum().cast(pl.Float32).alias("uihDecay6h"),
             (-pl.col("deltaSec") / (24.0 * 3600.0)).exp().sum().cast(pl.Float32).alias("uihDecay24h"),
+            (-pl.col("deltaSec") / (72.0 * 3600.0)).exp().sum().cast(pl.Float32).alias("uihDecay72h"),
             (-pl.col("deltaSec") / (168.0 * 3600.0)).exp().sum().cast(pl.Float32).alias("uihDecay168h"),
         )
 
@@ -304,8 +339,10 @@ def buildEnhancedPointInTimeFeatures(
     assembled = assembled.with_columns(
         pl.col("hCnt24h").fill_null(0),
         pl.col("uihCnt").fill_null(0),
+        pl.col("uihDecay1h").fill_null(0.0),
         pl.col("uihDecay6h").fill_null(0.0),
         pl.col("uihDecay24h").fill_null(0.0),
+        pl.col("uihDecay72h").fill_null(0.0),
         pl.col("uihDecay168h").fill_null(0.0),
         ((pl.col("iC") + 50.0 * globalCtr) / (pl.col("iN") + 50.0)).cast(pl.Float32).alias("iCtr"),
         ((pl.col("iC24h") + 10.0 * globalCtr) / (pl.col("iN24h") + 10.0)).cast(pl.Float32).alias("iCtr24h"),
@@ -323,14 +360,20 @@ def buildEnhancedPointInTimeFeatures(
         ).cast(pl.Int8).alias("uiSkipAfterClick"),
         ((pl.col("ts") // 3600) % 24).cast(pl.Int8).alias("hour"),
         (((pl.col("ts") // secondsPerDay) + 3) % 7).cast(pl.Int8).alias("dow"),
-    ).with_columns(
-        ((pl.col("uiC") + 2.0 * pl.col("iCtr")) / (pl.col("uiN") + 2.0)).cast(pl.Float32).alias("uiCtr")
-    ).drop("uLastTs", "uiLastTs", "uilogLastTs", "effTs", "rowIdTemp")
+        (pl.col("uihPosFromEnd") == 0).cast(pl.Int8).alias("isImmediateRepeat"),
+    ).with_columns([
+        ((pl.col("uiC") + 2.0 * pl.col("iCtr")) / (pl.col("uiN") + 2.0)).cast(pl.Float32).alias("uiCtr"),
+        ((pl.col("uEv") + 1.0).log() * (pl.col("iN") + 1.0).log()).cast(pl.Float32).alias("userActivityItemPopularityInteraction"),
+    ]).with_columns([
+        ((pl.col("uiCtr") + 1e-4) / (pl.col("iCtr") + 1e-4)).cast(pl.Float32).alias("userItemCtrLift"),
+    ]).drop("uLastTs", "uiLastTs", "uilogLastTs", "effTs", "rowIdTemp")
 
     assembled = appendSlateRelativeFeatures(
         assembled,
         ["iCtr", "iCtr24h", "uihDecay24h", "uiCtr"],
     )
+
+    assembled = appendSlateSoftmaxCompetitionFeatures(assembled)
 
     return assembled.sort("event_idx", "item")
 

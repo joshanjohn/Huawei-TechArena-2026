@@ -373,3 +373,4 @@ def buildEnhancedPointInTimeFeatures(
     assembled = appendSlateSoftmaxCompetitionFeatures(assembled)
 
     return assembled.sort("event_idx", "item")
+
