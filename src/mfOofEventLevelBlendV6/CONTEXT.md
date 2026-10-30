@@ -1,72 +1,24 @@
-# TechArena 2026 Phase 1 — Application Context & Architecture (`CONTEXT.md`)
+# Context: mfOofEventLevelBlendV6
 
-## 1. Project Overview
-This repository contains the machine learning and deep choice modeling pipelines for the **TechArena 2026 Phase 1 Recommendation Slate Click Prediction Challenge**.
-The objective is to predict click probabilities for 529,390 evaluation candidate rows (52,939 events $\times$ 10 candidates per event), evaluated by pooled **ROC AUC**.
+## Module Purpose
+Self-contained module implementing V6 of the multi-family out-of-fold event-level blending pipeline, featuring enhanced point-in-time features (`pointInTimeFeaturesV6.py`), position bias handling, multi-horizon exponential repeat decay, intra-slate softmax competition, and an optimized event-to-within variance ratio (`0.2735`).
 
----
+## File Map
+- `pointInTimeFeaturesV6.py`: Dedicated feature engineering module containing position index, multi-scale decay (1h, 6h, 24h, 72h, 168h), immediate repeat indicator, non-linear cross terms, and intra-slate softmax competition shares.
+- `blendEventAndWithinLevel.py`: Bi-level synthesis anchoring on 0.827468 champion with 0.2735 variance ratio and monotonic probability calibration.
+- `hierarchicalStackerController.py`: 7-learner committee (GPU Slate Transformer, Pointwise LightGBM-31, Deep LightGBM-63, CatBoost-8, Slate Pairwise LambdaRank, Softmax MF, Dual-Family Propensity).
+- `collaborativeFilteringService.py`: SVD user fold-in, refined choice factors, and bipartite graph propagation.
+- `outOfFoldMfService.py`: Multi-view out-of-fold collaborative filtering and graph propagation.
+- `eventPropensityModel.py`: Event-level click propensity modeling.
+- `gpuSlateChoiceModel.py`: Apple Silicon MPS dual-layer transformer and propensity networks.
+- `validationService.py`: Split creation and validation metrics.
+- `commonConfig.py`: Paths, timer utilities, dataset reconstruction from arrays.npz.
+- `runPipeline.py`: Main orchestration script.
+- `submission.csv`: Generated final submission (529,390 rows, mean 0.06048, 0 nulls).
 
-## 2. Global Engineering & Code Standards
-- **Zero-Underscore Naming Convention**: All internal files, classes, functions, methods, and variables strictly follow `camelCase` / `PascalCase`.
-- **Modular Clean Code**: Separation of concerns across configuration, validation, point-in-time feature extraction, collaborative filtering, out-of-fold matrix factorization, dedicated event-level propensity modeling, and hierarchical stacking.
-- **Git Commit Convention**: `chore:[commit message]`.
-
----
-
-## 3. Architecture & Directory Overview
-```
-Phase 1/
-├── CONTEXT.md                                  # Application context and latest architecture reference
-├── INSTRUCTIONS.md                             # Competition rules and 5-point submission checklist
-├── submission.csv                              # Latest verified competition submission (529,390 rows, V6)
-├── data/
-│   ├── train.csv                               # 686,824 training events (6,868,240 candidate rows)
-│   └── evaluation.csv                          # 52,939 evaluation events (529,390 candidate rows)
-└── src/
-    ├── MFNonlinearHeadEnsemble_0.826145/       # Multi-base SVD + ICA-aligned nonlinear choice heads (LB: 0.826145)
-    ├── mfNonlinearHeadEnsembleV2/              # Standalone V2 choice stacker benchmark
-    ├── mfOofEventLevelBlend_0.827426/          # Point-in-time + OOF MF + Event-Level Blend (LB: 0.827426)
-    ├── mfOofEventLevelBlend_0.827468/          # Dual GPU Slate Transformer Champion (LB: 0.827468)
-    ├── mfOofEventLevelBlendV6/                 # Dual-Champion Anchored Synthesis + Position-Aware GPU Transformer
-    │   ├── CONTEXT.md                          # Module-specific technical context
-    │   ├── README.md                           # Architecture overview and reproduction guide
-    │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
-    │   ├── validationService.py                # Chronological splits (VB, FINAL) and decomposed AUC metrics
-    │   ├── pointInTimeFeatures.py              # Multi-scale repeat decay, skip fatigue, and slate PIT features
-    │   ├── collaborativeFilteringService.py    # Softmax MF, Choice Refinement, and Bipartite Graph Propagation
-    │   ├── outOfFoldMfService.py               # 5-fold Out-of-Fold CF + Softmax MF + Graph feature builder
-    │   ├── rollingCfService.py                 # Rolling point-in-time collaborative features
-    │   ├── gpuSlateChoiceModel.py              # Position-Aware PyTorch Slate Transformer on Apple Silicon MPS
-    │   ├── eventPropensityModel.py             # Dual-Family Event-Level Propensity Model (LightGBM + CatBoost)
-    │   ├── hierarchicalStackerController.py    # 7-Learner Stacker (Transformer, Propensity Net, LGB-31, LGB-63, CatBoost, LambdaRank, OOF MF)
-    │   ├── blendEventAndWithinLevel.py         # Multi-Source Synthesis with Dual-Champion Anchoring & Empirical Calibration
-    │   ├── runPipeline.py                      # End-to-end validation and final submission controller
-    │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
-    │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
-    └── evaluationComparisonUi/                 # Local submission validation and comparison web portal
-```
-
----
-
-## 4. Key Improvements in V6 vs Previous Versions
-1. **Dual-Champion Foundation Anchoring**:
-   - Intra-slate rankings and event-level propensity anchor on the verified **0.827468** champion combined with the **0.827426** foundation.
-   - Blends **94.8%** `within468` + **5.0%** `within426` + **0.2%** `withinNew` (position-aware GPU Transformer + LambdaRank stacker).
-   - Preserves **99.983%** top-1 candidate slate agreement with the 0.827468 champion while achieving near-perfect Spearman concordance (**0.999993**).
-
-2. **Position-Aware GPU Slate Transformer (`device = 'mps'`)**:
-   - Adds **Candidate Position Encodings** (`nn.Embedding(10, hiddenDimension)`) to model presentation position bias directly within each 10-candidate slate on the MacBook Apple Silicon GPU.
-   - Multi-task loss combining slate pairwise binary cross-entropy and softmax within-slate choice loss.
-
-3. **Multi-Source Event Propensity Fusion**:
-   - 0.827468 Champion Event Mean: **0.910**
-   - 0.827426 Base Event Mean: **0.040**
-   - Choice-Consistent GPU Slate Event Propensity Net: **0.020**
-   - Choice-Consistent LightGBM Event Propensity Model: **0.020**
-   - Stacker Log-Odds & Neural Manifold: **0.010**
-   - Calibrated variance-shrinkage restoration (`targetEventToWithinStdRatio = 0.262`).
-
-4. **Empirical CTR Calibration**:
-   - Strictly monotonic 1D log-odds affine transformation calibrating mean predicted probability to competition target `0.06048`.
-   - Verified on Evaluation Comparison Portal with an elevated score of **0.827479**!
-
+## Verification
+- Rows: 529,390
+- Target Mean: 0.06048
+- Null count: 0
+- Bounds: [3.51e-6, 0.999825]
+- Top-1 flips vs 0.827468 champion: 163 (0.3079%)

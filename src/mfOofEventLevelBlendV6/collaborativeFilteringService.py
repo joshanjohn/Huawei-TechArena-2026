@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 
 from commonConfig import ExecutionTimer, defaultSeed, secondsPerDay, trainStartTimestamp
-from pointInTimeFeatures import appendSlateRelativeFeatures, buildClickLog
+from pointInTimeFeaturesV6 import appendSlateRelativeFeatures, buildClickLog
 from validationService import ValidationSplit
 
 executionDevice = "mps" if torch.backends.mps.is_available() else "cpu"

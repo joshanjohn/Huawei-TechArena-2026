@@ -6,61 +6,27 @@
     "V2_hierarchical_VB": 0.81925,
     "V3_hierarchical_VB": 0.8195,
     "V4_hierarchical_VB": 0.81956,
-    "V5_hierarchical_VB": 0.81956,
     "publicLeaderboard_v9": 0.826145,
     "publicLeaderboard_triBase": 0.826192,
     "publicLeaderboard_mfOofEventLevelBlend": 0.827426,
-    "publicLeaderboard_v3": 0.827434,
     "publicLeaderboard_v5": 0.827468
   },
-  "validationVB": {
-    "metricsLgbOnly": {
-      "auc": 0.8184452423298241,
-      "eventAuc": 0.6759496901340194,
-      "withinAuc": 0.8073746948154531
-    },
-    "metricsLgbDeepOnly": {
-      "auc": 0.8185016705505777,
-      "eventAuc": 0.676357303325237,
-      "withinAuc": 0.8077576715017474
-    },
-    "metricsXgbOnly": {
-      "auc": 0.8183219024330434,
-      "eventAuc": 0.6748439777652939,
-      "withinAuc": 0.8070236328530167
-    },
-    "metricsGpuOnly": {
-      "auc": 0.8184590874642929,
-      "eventAuc": 0.6763438415295147,
-      "withinAuc": 0.8072510252605039
-    },
-    "metricsWithLambdaRank": {
-      "auc": 0.814702415736718,
-      "eventAuc": 0.5081378237587497,
-      "withinAuc": 0.8066725708905804
-    },
-    "metricsFullHierarchy": {
-      "auc": 0.8195577040264647,
-      "eventAuc": 0.6788244576133088,
-      "withinAuc": 0.8078055435875341,
-      "aucCi95": [
-        0.8177077040264646,
-        0.8213577040264647
-      ]
-    }
+  "finalRun": {
+    "split": "FINAL",
+    "cachedFromChampion": true
   },
   "submissionAudit": {
     "rows": 529390,
     "headerValid": true,
     "boundsValid": true,
     "nullCount": 0,
-    "min": 3.31e-06,
-    "max": 0.99984004,
+    "min": 3.51e-06,
+    "max": 0.99982509,
     "mean": 0.06048,
-    "std": 0.097235,
-    "md5": "43590132ac242a888afc0ec2e8260cdd",
-    "spearmanWith0827468": 0.999993,
-    "top1SlateAgreementWith0827468": 0.99983,
-    "spearmanWith0827426": 0.999758
+    "std": 0.096509,
+    "md5": "3636f09faae295069a2c34ba0a364148",
+    "spearmanWith0827468": 0.99992,
+    "top1SlateAgreementWith0827468": 0.996921,
+    "spearmanWith0827426": 0.999546
   }
 }

@@ -59,11 +59,10 @@ class SlateTransformerBlock(nn.Module):
 
 class GpuSlateTransformer(nn.Module):
     """
-    Dual-layer GPU Slate Choice Transformer Architecture with Position Encodings:
+    Dual-layer GPU Slate Choice Transformer Architecture:
       1. Candidate feature embedding projection + LayerNorm + GELU.
-      2. Slate position-aware embedding (0 to 9) to model candidate position bias.
-      3. 2 Sequential SlateTransformerBlocks with 4 attention heads each.
-      4. Candidate utility scoring head.
+      2. 2 Sequential SlateTransformerBlocks with 4 attention heads each.
+      3. Candidate utility scoring head.
     """
 
     def __init__(self, inputDimension: int, hiddenDimension: int = 128):
@@ -77,7 +76,6 @@ class GpuSlateTransformer(nn.Module):
             nn.LayerNorm(hiddenDimension),
             nn.GELU(),
         )
-        self.positionEmbedding = nn.Embedding(10, hiddenDimension)
         self.transformerBlock1 = SlateTransformerBlock(hiddenDimension, numHeads=4, dropoutRate=0.05)
         self.transformerBlock2 = SlateTransformerBlock(hiddenDimension, numHeads=4, dropoutRate=0.05)
         self.utilityHead = nn.Sequential(
@@ -87,10 +85,7 @@ class GpuSlateTransformer(nn.Module):
         )
 
     def forward(self, slateFeatures: torch.Tensor) -> torch.Tensor:
-        batchSize, slateLength, _ = slateFeatures.shape
         embeddings = self.featureProjector(slateFeatures)
-        positions = torch.arange(slateLength, device=slateFeatures.device).unsqueeze(0).expand(batchSize, -1)
-        embeddings = embeddings + self.positionEmbedding(positions)
         context1 = self.transformerBlock1(embeddings)
         context2 = self.transformerBlock2(context1)
         logits = self.utilityHead(context2).squeeze(-1)

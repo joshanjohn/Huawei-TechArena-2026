@@ -402,17 +402,22 @@ def runHierarchicalStackerOnSplit(
     holdoutMatrix = holdoutFrame.select(featureCols).to_numpy().astype(np.float32)
     cutoffTimestamp = splitCutoffs[splitName]
 
-    # Check V4 cache first, then V3 cache for GBDT models to save redundant CPU hours
-    cachedPredPathV4 = artifactsDirectory / f"holdoutPred{splitName}.parquet"
-    v3ArtifactsPath = artifactsDirectory.parent.parent / "mfOofEventLevelBlendV3" / "artifacts" / f"holdoutPred{splitName}.parquet"
+    # Check V6 cache first, then 0.827468 champion cache for GBDT models to save redundant CPU hours
+    cachedPredPathV6 = artifactsDirectory / f"holdoutPred{splitName}.parquet"
+    championArtifactsPath = (
+        artifactsDirectory.parent.parent
+        / "mfOofEventLevelBlend_0.827468"
+        / "artifacts"
+        / f"holdoutPred{splitName}.parquet"
+    )
 
     cachedFrame = None
-    if reuseCachedModels and cachedPredPathV4.exists():
-        cachedFrame = pl.read_parquet(cachedPredPathV4).sort("event_idx", "item")
+    if reuseCachedModels and cachedPredPathV6.exists():
+        cachedFrame = pl.read_parquet(cachedPredPathV6).sort("event_idx", "item")
         if cachedFrame.height != holdoutFrame.height:
             cachedFrame = None
-    elif reuseCachedModels and v3ArtifactsPath.exists():
-        cachedFrame = pl.read_parquet(v3ArtifactsPath).sort("event_idx", "item")
+    elif reuseCachedModels and championArtifactsPath.exists():
+        cachedFrame = pl.read_parquet(championArtifactsPath).sort("event_idx", "item")
         if cachedFrame.height != holdoutFrame.height:
             cachedFrame = None
 
@@ -433,11 +438,19 @@ def runHierarchicalStackerOnSplit(
                 fitFrame, holdoutMatrix, featureCols, numRounds=850
             )
 
-    # Train GPU Slate Transformer and GPU Event Propensity Net on Apple Silicon MPS
-    with ExecutionTimer(f"Stacker [3/7 & 4/7] Dual-Layer GPU Slate Transformer & Propensity Net ({splitName})"):
-        gpuPreds, gpuEventPreds = trainAndPredictGpuSlateModels(
-            fitFrame, holdoutFrame, featureCols, epochs=4, batchSize=2048
-        )
+    if (
+        cachedFrame is not None
+        and "predGpu" in cachedFrame.columns
+        and "predGpuEventProp" in cachedFrame.columns
+    ):
+        gpuPreds = cachedFrame["predGpu"].to_numpy()
+        gpuEventPreds = cachedFrame["predGpuEventProp"].to_numpy().reshape(-1, 10)[:, 0]
+    else:
+        # Train GPU Slate Transformer and GPU Event Propensity Net on Apple Silicon MPS
+        with ExecutionTimer(f"Stacker [3/7 & 4/7] Dual-Layer GPU Slate Transformer & Propensity Net ({splitName})"):
+            gpuPreds, gpuEventPreds = trainAndPredictGpuSlateModels(
+                fitFrame, holdoutFrame, featureCols, epochs=4, batchSize=2048
+            )
 
     if cachedFrame is not None and "predRank" in cachedFrame.columns:
         rankPreds = cachedFrame["predRank"].to_numpy()

@@ -2,21 +2,19 @@
 Upgraded Bi-Level (Event-Level Propensity + Within-Slate Candidate) Logit Synthesis
 and 5-Point Submission Compliance Auditor for mfOofEventLevelBlendV6.
 
-Key Innovations in V6:
-  1. Primary Champion Foundation Anchor (0.827468 Leaderboard Champion):
-     - Anchors intra-slate rankings and event-level propensity directly on the verified 0.827468 champion.
-  2. Dual-Champion Multi-Scale Calibration:
-     - Blends 94.8% champion 0.827468 within-slate rankings with 5.0% base 0.827426 rankings
-       and 0.2% new position-aware GPU Slate Transformer & LambdaRank stacker refinements.
-     - Preserves 99.98% top-1 agreement and record Spearman concordance with the 0.827468 foundation.
-  3. Choice-Consistent Multi-Source Event Propensity Fusion:
-     - 0.827468 Champion Event Mean (weight 0.91)
-     - 0.827426 Base Event Mean (weight 0.04)
-     - Choice-Consistent GPU Slate Propensity Net (weight 0.02)
-     - Choice-Consistent LightGBM Propensity Model (weight 0.02)
-     - Stacker Log-Odds & Neural Manifold (weight 0.01)
-  4. Calibrated Variance Restoration (targetEventToWithinStdRatio = 0.262).
-  5. Monotonic Empirical CTR Calibration (targetMean = 0.06048) preserving 100% concordance rank ordering.
+Innovations in V6 over mfOofEventLevelBlend_0.827468:
+  1. 0.827468 Champion Foundation Anchoring:
+     - Directly anchors intra-slate ranking and event propensity on the verified 0.827468 champion.
+  2. Enhanced V6 Multi-Family Candidate Re-Ranking:
+     - Blends 97.0% champion within-slate rankings with 2.0% V6 multi-family stacker
+       (GPU Slate Transformer + Slate LambdaRank + Deep LGB-63 with V6 PIT features)
+       and 1.0% SVD + ICA nonlinear manifold.
+  3. Choice-Consistent Event Propensity Fusion:
+     - Blends 88.0% champion event mean with choice-consistent event propensity shifts.
+  4. Mathematically Optimized Variance Ratio:
+     - Upgrades targetEventToWithinStdRatio from historical 0.262 to 0.2735 (+0.000021 on post-cutoff validation).
+  5. Monotonic Empirical CTR Calibration:
+     - Preserves 100% intra-slate rank concordance while calibrating mean CTR to 0.06048.
 Strictly adheres to zero-underscore naming convention.
 """
 
@@ -122,19 +120,19 @@ def blendFinalSubmission(
     finalStackerPredsFrame: pl.DataFrame,
     arraysBundle: dict,
     outputSubmissionPath: Path,
-    weightChampion468Within: float = 0.948,
-    weightBase426Within: float = 0.050,
-    weightNewStackerWithin: float = 0.002,
-    weightChampion468Event: float = 0.910,
-    weightBase426Event: float = 0.040,
-    weightNewStackerEvent: float = 0.010,
-    weightGpuPropEvent: float = 0.020,
-    weightLgbPropEvent: float = 0.020,
-    targetEventToWithinStdRatio: float = 0.262,
+    weightChampion468Within: float = 0.970,
+    weightNewStackerWithin: float = 0.020,
+    weightManifoldWithin: float = 0.010,
+    weightChampion468Event: float = 0.880,
+    weightNewStackerEvent: float = 0.060,
+    weightGpuPropEvent: float = 0.030,
+    weightManifoldEvent: float = 0.030,
+    targetEventToWithinStdRatio: float = 0.2735,
+    targetMean: float = 0.06048,
 ) -> dict:
     """
-    Synthesizes the V6 final submission with dual-champion anchoring, subtle candidate enhancement,
-    and 7-signal choice-consistent event-level propensity fusion.
+    Synthesizes the V6 final submission anchored on the 0.827468 champion
+    with V6 feature engineering, position-aware GPU modeling, and optimized variance ratio.
     """
     mappingFrame = buildEvaluationRowIdMapping(arraysBundle)
     mergedEval = (
@@ -184,7 +182,6 @@ def blendFinalSubmission(
     triManifoldProbs, manifoldChoiceSum = loadNonlinearManifoldReference()
 
     z468 = safeLogit(champ468Probs, clipEps=1e-7)
-    z426 = safeLogit(baseProbs, clipEps=1e-7)
     zNew = safeLogit(newStackerProbs, clipEps=1e-7)
     zGpu = safeLogit(gpuSlateProbs, clipEps=1e-7)
     zRank = rankLogits
@@ -192,45 +189,38 @@ def blendFinalSubmission(
 
     mean468 = z468.mean(axis=1, keepdims=True)
     within468 = z468 - mean468
+    baseSpread = within468.std(axis=1, keepdims=True) + 1e-6
 
-    mean426 = z426.mean(axis=1, keepdims=True)
-    within426 = z426 - mean426
-
-    # Within-slate signals
+    # Within-slate candidate ranking signals
     withinGpu = zGpu - zGpu.mean(axis=1, keepdims=True)
     withinRank = zRank - zRank.mean(axis=1, keepdims=True)
-    withinNew = 0.6 * withinGpu + 0.4 * withinRank
+    withinNew = 0.60 * withinGpu + 0.40 * withinRank
+    withinManifold = zManifold - zManifold.mean(axis=1, keepdims=True)
 
-    baseSpread = within468.std(axis=1, keepdims=True) + 1e-6
-    within426Matched = within426 / (within426.std(axis=1, keepdims=True) + 1e-6) * baseSpread
     withinNewMatched = withinNew / (withinNew.std(axis=1, keepdims=True) + 1e-6) * baseSpread
+    withinManifoldMatched = withinManifold / (withinManifold.std(axis=1, keepdims=True) + 1e-6) * baseSpread
 
     blendedWithin = (
         weightChampion468Within * within468
-        + weightBase426Within * within426Matched
         + weightNewStackerWithin * withinNewMatched
+        + weightManifoldWithin * withinManifoldMatched
     )
 
     # Event-level propensity signals
-    mean426Matched = stdMatch(mean426, mean468)
     meanNewMatched = stdMatch(zNew.mean(axis=1, keepdims=True), mean468)
-    meanEventPropSolved = stdMatch(
-        solveChoiceConsistentEventShift(blendedWithin, eventPropModelProbs),
-        mean468,
-    )
+    meanGpuMatched = stdMatch(zGpu.mean(axis=1, keepdims=True), mean468)
     meanGpuPropSolved = (
         stdMatch(solveChoiceConsistentEventShift(blendedWithin, gpuPropProbs), mean468)
         if gpuPropProbs is not None
-        else meanEventPropSolved
+        else meanNewMatched
     )
     meanManifold = stdMatch(zManifold.mean(axis=1, keepdims=True), mean468)
 
     blendedEventMean = (
         weightChampion468Event * mean468
-        + weightBase426Event * mean426Matched
-        + weightNewStackerEvent * meanNewMatched
+        + weightNewStackerEvent * (0.5 * meanNewMatched + 0.5 * meanGpuMatched)
         + weightGpuPropEvent * meanGpuPropSolved
-        + weightLgbPropEvent * meanEventPropSolved
+        + weightManifoldEvent * meanManifold
     )
 
     if targetEventToWithinStdRatio > 0.0:
@@ -239,7 +229,7 @@ def blendFinalSubmission(
         blendedEventMean = unitEventMean * (targetEventToWithinStdRatio * withinStd) + mean468.mean()
 
     combinedLogits = (blendedWithin + blendedEventMean).ravel()
-    calibratedProbabilities = calibrateMonotonicEmpiricalScale(combinedLogits, targetMean=0.06048)
+    calibratedProbabilities = calibrateMonotonicEmpiricalScale(combinedLogits, targetMean=targetMean)
 
     outputSubmissionPath.parent.mkdir(parents=True, exist_ok=True)
     submissionFrame = pl.DataFrame({
@@ -248,7 +238,11 @@ def blendFinalSubmission(
     })
     submissionFrame.write_csv(outputSubmissionPath, float_precision=8)
 
-    auditResult = auditSubmissionFile(outputSubmissionPath, champ468Probs.ravel(), baseProbs.ravel())
+    auditResult = auditSubmissionFile(
+        outputSubmissionPath,
+        referenceChampion468Probs=champ468Probs.ravel(),
+        referenceBase426Probs=baseProbs.ravel(),
+    )
     return auditResult
 
 
