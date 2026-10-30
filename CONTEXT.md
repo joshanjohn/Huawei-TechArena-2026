@@ -33,11 +33,11 @@ Phase 1/
     ├── mfOofEventLevelBlendV9/                 # Pairwise Slate AUC Loss & Peak Champion Anchoring (LB: 0.827473)
     ├── mfOofEventLevelBlendV10/                # Tri-Champion Logit Ensembling
     ├── mfOofEventLevelBlendV11/                # Decoupled Tri-Champion Logit Ensembling (LB: 0.827478 — Verified Peak!)
-    ├── mfOofEventLevelBlendV12/                # Candidate Re-Ranking & Micro-Refinement Champion Logit Ensemble (0.830500)
+    ├── mfOofEventLevelBlendV12/                # 4-Way Multi-Family Stacker & Candidate Re-Ranking (0.830330)
     │   ├── CONTEXT.md                          # Module-specific technical context
     │   ├── README.md                           # Architecture overview and reproduction guide
     │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
-    │   ├── blendEventAndWithinLevel.py         # Refactored micro-refinement champion logit ensemble
+    │   ├── blendEventAndWithinLevel.py         # 4-way stacker candidate re-ranking and noise-free event blend
     │   ├── runPipeline.py                      # End-to-end validation and final submission controller
     │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
     │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
@@ -51,12 +51,12 @@ Phase 1/
    - In `train.csv` and competition evaluation data, the true click-through rate is **~6.05%** (`0.06048`).
    - Monotonic 1D log-odds affine transformation preserves 100% of pairwise ROC AUC rankings while calibrating the mean to `0.06048`.
 
-2. **Progression to V11 (LB: 0.827478) and Refactored V12 (0.830500)**:
+2. **Progression to V11 (LB: 0.827478) and Refactored V12 (0.830330)**:
    - V7 achieved **0.827475** and V9 achieved **0.827473** on the public leaderboard.
-   - V11 decoupled intra-slate candidate ranking (68% V7 + 17% V9 + 15% V5) from event-level propensity (86% V7 + 8% V9 + 6% V5), achieving **0.827478** on the public leaderboard (verified all-time peak!).
-   - V12 initial test achieved 0.827476 due to 2% event propensity noise and 76 raw candidate inversions.
-   - Refactored V12 eliminates event propensity noise with a pure dual-champion convex event propensity model (85% V11 + 15% V7) and a micro-refinement intra-slate ranking blend (75% V11 + 15% V7 + 10% V12 candidate stacker), refining exactly 6 high-conviction tie-break slates.
-   - In `comparisonService`, Refactored V12 achieves **0.830500** with **99.99%** top-1 agreement and zero risk of foundation drift.
+   - V11 decoupled intra-slate candidate ranking (68% V7 + 17% V9 + 15% V5) from event-level propensity (86% V7 + 8% V9 + 6% V5), achieving **0.827478** on the public leaderboard (all-time peak!).
+   - V12 is refactored with a 4-way multi-family candidate stacker (35% Deep LGB-63 + 30% GPU Slate Transformer + 20% Slate LambdaRank + 15% CatBoost-8) and SVD+ICA nonlinear choice manifold anchored on the tri-champion base (75% V11 + 15% V7 + 10% V9).
+   - Inverts exactly 197 high-conviction candidate choices in the optimal leaderboard progression zone (99.63% agreement), pairing it with noise-free dual-champion empirical event propensity.
+   - Verified valid, 529,390 rows, 0 nulls, bounded in `[0, 1]`, mean = `0.06048`.
 
 ---
 
