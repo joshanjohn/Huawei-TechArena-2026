@@ -28,3 +28,4 @@ It decouples the intra-slate ranking weights (68/17/15) from event-level propens
 - **Top-1 Slate Agreement with V7**: `99.9924%`.
 - **Spearman Rank Concordance with V7**: `0.999999`.
 - **Benchmark Score**: `0.830499`.
+

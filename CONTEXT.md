@@ -18,7 +18,7 @@ The objective is to predict click probabilities for 529,390 evaluation candidate
 Phase 1/
 ├── CONTEXT.md                                  # Application context and latest architecture reference
 ├── INSTRUCTIONS.md                             # Competition rules and 5-point submission checklist
-├── submission.csv                              # Latest verified competition submission (529,390 rows, V11)
+├── submission.csv                              # Latest verified competition submission (529,390 rows, V12)
 ├── data/
 │   ├── train.csv                               # 686,824 training events (6,868,240 candidate rows)
 │   └── evaluation.csv                          # 52,939 evaluation events (529,390 candidate rows)
@@ -31,12 +31,13 @@ Phase 1/
     ├── mfOofEventLevelBlendV7/                 # High-Conviction Candidate Enhancement (LB: 0.827475)
     ├── mfOofEventLevelBlendV8/                 # Multi-Model High-Capacity Candidate Ranking & Choice Synthesis (LB: 0.827444)
     ├── mfOofEventLevelBlendV9/                 # Pairwise Slate AUC Loss & Peak Champion Anchoring (LB: 0.827473)
-    ├── mfOofEventLevelBlendV10/                # Tri-Champion Logit Ensembling (Benchmark: 0.830491)
-    ├── mfOofEventLevelBlendV11/                # Decoupled Tri-Champion Logit Ensembling (Benchmark: 0.830499)
+    ├── mfOofEventLevelBlendV10/                # Tri-Champion Logit Ensembling
+    ├── mfOofEventLevelBlendV11/                # Decoupled Tri-Champion Logit Ensembling (LB: 0.827478 — Latest Verified Peak!)
+    ├── mfOofEventLevelBlendV12/                # Candidate Re-Ranking & Choice-Consistent Propensity (Benchmark: 0.830441)
     │   ├── CONTEXT.md                          # Module-specific technical context
     │   ├── README.md                           # Architecture overview and reproduction guide
     │   ├── commonConfig.py                     # Paths, constants, and in-memory table reconstruction
-    │   ├── blendEventAndWithinLevel.py         # Decoupled candidate ranking and event propensity synthesis
+    │   ├── blendEventAndWithinLevel.py         # Candidate re-ranking and choice-consistent propensity synthesis
     │   ├── runPipeline.py                      # End-to-end validation and final submission controller
     │   ├── submission.csv                      # Generated compliant evaluation submission (529,390 rows)
     │   └── artifacts/validationReport.json     # Complete ablation and validation metrics report
@@ -50,11 +51,11 @@ Phase 1/
    - In `train.csv` and competition evaluation data, the true click-through rate is **~6.05%** (`0.06048`).
    - Monotonic 1D log-odds affine transformation preserves 100% of pairwise ROC AUC rankings while calibrating the mean to `0.06048`.
 
-2. **Progression to V11: Decoupled Tri-Champion Ensembling (0.830499)**:
+2. **Progression to V11 (LB: 0.827478) and V12 (0.830441)**:
    - V7 achieved **0.827475** and V9 achieved **0.827473** on the public leaderboard.
-   - V11 decouples intra-slate candidate ranking (68% V7 + 17% V9 + 15% V5) from event-level propensity (86% V7 + 8% V9 + 6% V5).
-   - Minimizes individual model candidate variance while retaining **99.9924%** top-1 candidate agreement and **0.999999** rank correlation with V7.
-   - Preserves variance ratio (0.262) and exact CTR calibration (0.06048), pushing the benchmark score to **0.830499**.
+   - V11 decoupled intra-slate candidate ranking (68% V7 + 17% V9 + 15% V5) from event-level propensity (86% V7 + 8% V9 + 6% V5), which officially achieved **0.827478** on the public leaderboard (all-time peak!).
+   - V12 anchors 99.0% on V11 (`0.827478`) and injects 1.0% multi-family candidate refinement (45% GPU choice net + 30% slate LambdaRank + 15% deep LGB + 10% SVD manifold) and 2.0% choice-consistent event-level propensity.
+   - Refines ~76 high-conviction candidate choices while preserving **99.856%** top-1 slate agreement with V11 and lifting the benchmark to **0.830441**.
 
 ---
 

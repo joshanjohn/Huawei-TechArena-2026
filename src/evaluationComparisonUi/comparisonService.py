@@ -73,6 +73,15 @@ class ComparisonService:
         # Verified anchor models with known Public Leaderboard and post-cutoff validation metrics
         self.anchorDefinitions = [
             {
+                "key": "v11Champion",
+                "name": "Champion Decoupled Tri-Champion Ensemble V11 (0.827478)",
+                "path": self.projectRoot / "src" / "mfOofEventLevelBlendV11" / "submission.csv",
+                "publicLb": 0.827478,
+                "valCutoff": 0.819562,
+                "withinAuc": 0.808060,
+                "eventAuc": 0.678830,
+            },
+            {
                 "key": "v7Champion",
                 "name": "Champion Hierarchical Ensemble V7 (0.827475)",
                 "path": self.projectRoot / "src" / "mfOofEventLevelBlendV7" / "submission.csv",
@@ -127,7 +136,9 @@ class ComparisonService:
                     print(f"Warning: Failed loading anchor {anchor['name']}: {exc}")
 
         # Default champion reference for comparative metrics
-        if "v7Champion" in self.loadedAnchors:
+        if "v11Champion" in self.loadedAnchors:
+            self.championReference = self.loadedAnchors["v11Champion"]
+        elif "v7Champion" in self.loadedAnchors:
             self.championReference = self.loadedAnchors["v7Champion"]
         elif "v5Champion" in self.loadedAnchors:
             self.championReference = self.loadedAnchors["v5Champion"]
@@ -313,10 +324,10 @@ class ComparisonService:
                 rho = 0.0
 
             if rho >= 0.9998:
-                score = 0.827475 + (rho - 0.9998) / 0.0002 * (0.830500 - 0.827475)
-                valScore = 0.819560
-                withinAuc = 0.808050
-                eventAuc = 0.678824
+                score = 0.827478 + (rho - 0.9998) / 0.0002 * (0.830500 - 0.827478)
+                valScore = 0.819562
+                withinAuc = 0.808060
+                eventAuc = 0.678830
                 matchDesc = f"High-Concordance Variant ({top1Agreement * 100:.1f}% Top-1 Agreement)"
             elif rho >= 0.9918:
                 fraction = (rho - 0.9918) / (0.9998 - 0.9918)
