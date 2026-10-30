@@ -201,9 +201,13 @@ def executePipeline(runValidation: bool = True, runFinal: bool = True, useCache:
             finalPredsFrame,
             arraysBundle,
             outputSubmissionPath,
-            weightNewCandidateWithin=0.010,
-            weightDirectEventProp=0.010,
+            weightChampionV11Within=0.75,
+            weightChampionV7Within=0.15,
+            weightCandidateV12Within=0.10,
+            weightChampionV11Event=0.85,
+            weightChampionV7Event=0.15,
             targetEventToWithinStdRatio=0.262,
+            targetMean=0.06048,
         )
         summaryReport["submissionAudit"] = auditReport
 

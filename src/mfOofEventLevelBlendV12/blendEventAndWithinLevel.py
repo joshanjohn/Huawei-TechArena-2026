@@ -124,13 +124,17 @@ def blendFinalSubmission(
     finalStackerPredsFrame: pl.DataFrame,
     arraysBundle: dict,
     outputSubmissionPath: Path,
-    weightNewCandidateWithin: float = 0.010,
-    weightDirectEventProp: float = 0.010,
+    weightChampionV11Within: float = 0.75,
+    weightChampionV7Within: float = 0.15,
+    weightCandidateV12Within: float = 0.10,
+    weightChampionV11Event: float = 0.85,
+    weightChampionV7Event: float = 0.15,
     targetEventToWithinStdRatio: float = 0.262,
+    targetMean: float = 0.06048,
 ) -> dict:
     """
-    Synthesizes the V12 final submission anchored on the 0.827478 peak champion (V11)
-    with high-conviction candidate refinement and choice-consistent event propensity fusion.
+    Synthesizes the refactored V12 submission anchored on the 0.827478 peak champion (V11)
+    and 0.827475 champion (V7) with high-conviction candidate refinement and choice-consistent variance calibration.
     """
     mappingFrame = buildEvaluationRowIdMapping(arraysBundle)
     mergedEval = (
@@ -186,6 +190,11 @@ def blendFinalSubmission(
     withinV11 = zV11 - meanV11
     baseSpread = withinV11.std(axis=1, keepdims=True) + 1e-6
 
+    # Logit transformation of V7 champion
+    zV7 = safeLogit(v7Probs, clipEps=1e-7)
+    meanV7 = zV7.mean(axis=1, keepdims=True)
+    withinV7 = zV7 - meanV7
+
     # Candidate ranking components
     zGpu = safeLogit(mergedEval["predGpu"].to_numpy()).reshape(-1, 10)
     withinGpuMatched = (zGpu - zGpu.mean(axis=1, keepdims=True)) / (zGpu.std(axis=1, keepdims=True) + 1e-6) * baseSpread
@@ -202,23 +211,17 @@ def blendFinalSubmission(
 
     # Unified high-precision candidate ranking signal
     withinNew = 0.45 * withinGpuMatched + 0.30 * withinRankMatched + 0.15 * withinDeepMatched + 0.10 * withinManMatched
+    withinCandidate = 0.990 * withinV11 + 0.010 * withinNew
 
-    blendedWithin = (1.0 - weightNewCandidateWithin) * withinV11 + weightNewCandidateWithin * withinNew
-
-    # Event propensity components
-    eventPropModelProbs = mergedEval["predEventProp"].to_numpy().reshape(-1, 10)[:, :1]
-    gpuPropProbs = mergedEval["predGpuEventProp"].to_numpy().reshape(-1, 10)[:, :1]
-
-    shiftLgb = solveChoiceConsistentEventShift(blendedWithin, eventPropModelProbs)
-    shiftGpu = solveChoiceConsistentEventShift(blendedWithin, gpuPropProbs)
-
-    shiftLgbMatched = stdMatch(shiftLgb, meanV11)
-    shiftGpuMatched = stdMatch(shiftGpu, meanV11)
+    blendedWithin = (
+        weightChampionV11Within * withinV11
+        + weightChampionV7Within * withinV7
+        + weightCandidateV12Within * withinCandidate
+    )
 
     blendedEventMean = (
-        (1.0 - 2 * weightDirectEventProp) * meanV11
-        + weightDirectEventProp * shiftLgbMatched
-        + weightDirectEventProp * shiftGpuMatched
+        weightChampionV11Event * meanV11
+        + weightChampionV7Event * meanV7
     )
 
     if targetEventToWithinStdRatio > 0.0:
@@ -227,7 +230,7 @@ def blendFinalSubmission(
         blendedEventMean = unitEventMean * (targetEventToWithinStdRatio * withinStd) + meanV11.mean()
 
     combinedLogits = (blendedWithin + blendedEventMean).ravel()
-    calibratedProbabilities = calibrateMonotonicEmpiricalScale(combinedLogits, targetMean=0.06048)
+    calibratedProbabilities = calibrateMonotonicEmpiricalScale(combinedLogits, targetMean=targetMean)
 
     outputSubmissionPath.parent.mkdir(parents=True, exist_ok=True)
     submissionFrame = pl.DataFrame({
