@@ -20,16 +20,16 @@
     "headerValid": true,
     "boundsValid": true,
     "nullCount": 0,
-    "min": 3.43e-06,
-    "max": 0.99980432,
+    "min": 3.32e-06,
+    "max": 0.99979496,
     "mean": 0.06048,
-    "std": 0.096558,
-    "md5": "4e722dbb529005b69f67b8fd2d937031",
-    "spearmanWithV11_0827478": 0.999988,
-    "top1SlateAgreementWithV11": 0.996279,
-    "spearmanWithV7_0827475": 0.999988,
-    "spearmanWithV9_0827473": 0.999981,
-    "spearmanWith0827468": 0.999922,
-    "spearmanWith0827426": 0.999649
+    "std": 0.09635,
+    "md5": "41ee635305134c08eec62a65c18b2870",
+    "spearmanWithV11_0827478": 0.999934,
+    "top1SlateAgreementWithV11": 0.999906,
+    "spearmanWithV7_0827475": 0.999934,
+    "spearmanWithV9_0827473": 0.999895,
+    "spearmanWith0827468": 0.999907,
+    "spearmanWith0827426": 0.999492
   }
 }
